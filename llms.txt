@@ -10,3 +10,4 @@
 
 - Prompts: https://g-e-l-w-a-v-e.github.io/prompts.html
 - Snippets: https://g-e-l-w-a-v-e.github.io/snippets.html
+- About: https://g-e-l-w-a-v-e.github.io/about.html — GELWAVE started for AI music generation exclusively; now used for everything to rebuild a career.
