@@ -36,3 +36,4 @@
 - [Fireworks Raster — DEMO DROP #011](https://g-e-l-w-a-v-e.github.io/demos/2026-12-31-fireworks-raster.html): Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded, standalone, zero external assets.
 
 ## Map
+- [Narcissism — Short Phrases](https://g-e-l-w-a-v-e.github.io/narcissism.html): Mechanisms, not diagnoses. DARVO, gaslighting, triangulation, shame, status, boundaries, evidence standards.
