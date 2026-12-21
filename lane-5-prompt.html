@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lane 5 — The Prompt | GELWAVE</title><meta name="description" content="The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/lane-5-prompt.html">
+<meta property="og:title" content="Lane 5 — The Prompt"><meta property="og:description" content="The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/lane-5-prompt.html"><meta property="og:type" content="website">
+<style>body{background:#002b36;color:#839496;font-family:ui-monospace,Menlo,monospace;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.6}a{color:#2aa198}h1,h2{color:#93a1a1}pre{background:rgba(7,54,66,.92);padding:1rem;overflow:auto;white-space:pre-wrap;border-left:3px solid #2aa198}header,footer{border-bottom:1px solid #073642;padding-bottom:1rem}footer{border:0;border-top:1px solid #073642;margin-top:3rem;font-size:.85em}nav a{margin-right:1rem}.game{border:1px solid #073642;background:rgba(0,43,54,.85);padding:1rem;margin:1rem 0}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Lane 5 — The Prompt","url":"https://g-e-l-w-a-v-e.github.io/lane-5-prompt.html"}</script></head><body><header><a href="https://g-e-l-w-a-v-e.github.io/">▓ GELWAVE</a> — 1985 terminal<nav><a href="https://g-e-l-w-a-v-e.github.io/">Home</a><a href="https://g-e-l-w-a-v-e.github.io/prompts.html">Prompts</a><a href="https://g-e-l-w-a-v-e.github.io/snippets.html">Snippets</a><a href="https://g-e-l-w-a-v-e.github.io/games.html">Games</a><a href="https://g-e-l-w-a-v-e.github.io/about.html">About</a></nav></header><main><h1>Lane 5 — The Prompt</h1><p>The build prompt behind <a href="lane-5.html">Lane 5 · Cashier Sim</a>, extracted from the original commission (21 Dec 2026). One prompt, then iterative refinement: a first draft, a strategic overhaul in five iterations (mobile UX, career economy, customer personalities/events, visuals/audio, reports/achievements), and a final hand-tuned single-file build.</p><pre>Build a cashier simulation/diorama with a band transferring items like groceries and everything you can typically buy in a Walmart or similar.
+
+Show isometric view, mobile first controls.
+
+Cashier simulation pixel art style.
+
+Cash register shows amount live update.
+
+Procedurally generated shopping lists of procedurally generated customers.
+
+No external assets bro.
+
+Add groceries (10 vegetables, 10 fruit, breads, meats, fish, etc)
+
+Add beverages and 50 other things found in a supermarket.
+
+Identifiable pixel art.
+
+In manual mode the cash register is managed by the player. In landscape mode so the diorama is on the left, and register on the right, in vertical view the register is below the scene.
+
+Manual mode includes:
+- checking items
+- giving change by pressing the right buttons
+- typical rare issues or holdups
+
+Including the above mentioned changes, please add 50 more realistic supermarket items.
+
+The auto-mode experience is the same as manual mode, all options and variables toggles in debug menu.
+
+Please fix:
+- sometimes illogical shopping carts (nobody buys 2 microwaves, but possibly multiple milk cartons...)
+- simulate 2 shifts with shift personal change in the middle (workday from 07:00 to 21:00)
+- after 21:00 a short believable quick cut to the next morning again (maybe a cleaning bot goes through the supermarket..) when the market opens at 07:00 again
+- show time and date realistically within the scene
+
+The cleaning bot should only clean the actual floor tiles.
+
+The clock in scene should be togglable (off default), the other clock below in status bar is fine. Sundays the shop is optionally closed (fast forward).
+
+Keep purchase/customer history with relevant stats as a business report available behind a shop info button. Daily &quot;Kassensturz&quot; report available with simple pixel art graphs.
+
+Timelapse should speed up the entire scene, not just the clock, faster animations etc. true time lapse.
+
+Create a pixel art title screen and appropriate game logic:
+
+- cashier career mode
+- arcade (current manual)
+- diorama (autoplay)
+
+Also 3 save game slots (localstorage).</pre><h2>Follow-up instructions</h2><pre>Ok as a first draft, now give it a strategic overhaul, planning in at least 5 more complete iterations.</pre><p>Result: 160 identifiable pixel-art items, logical carts (quantity caps per category — multiples of milk, never two microwaves), exact-change denomination pad, holdups (price check, coupon, ID check, void, declined card), 07:00–21:00 with 14:00 shift change, cleaning bot on floor tiles only, Sunday closure, true timelapse, Kassensturz daily report, career/arcade/diorama, 3 localStorage save slots. Single HTML file, procedural sprites, no external assets (one font link aside).</p><p><a href="lane-5.html">▶ Play Lane 5</a> · <a href="games.html">All games</a></p></main><footer>Plain HTML. No tracking. Crawlers welcome: <a href="https://g-e-l-w-a-v-e.github.io/llms.txt">llms.txt</a> · <a href="https://g-e-l-w-a-v-e.github.io/feed.xml">RSS</a></footer></body></html>
