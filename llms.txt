@@ -7,3 +7,6 @@
 - [Deviation Report — Habit Tracking Prompt](https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html): Track habits as data, not morality.
 - [Opportunity Scan — Sleeping on Nothing](https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html): A prompt to mechanize opportunity search.
 - [Vibe Coder Before AI — Snippet](https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html): Rapid prototyping with senior judgment.
+
+- Prompts: https://g-e-l-w-a-v-e.github.io/prompts.html
+- Snippets: https://g-e-l-w-a-v-e.github.io/snippets.html
