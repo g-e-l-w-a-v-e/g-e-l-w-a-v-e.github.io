@@ -25,3 +25,6 @@
 - [DEMO DROP](https://g-e-l-w-a-v-e.github.io/demos/): One micro-demo a day, old-school demoscene on odd days, Gen Z on even days.
 - [Copper Dawn — DEMO DROP #001](https://g-e-l-w-a-v-e.github.io/demos/2026-12-21-copper-dawn.html): Plasma, copper bars, starfield warp, sine scroller, chiptune synth. Single HTML file, zero external assets.
 - [DEMO DROP 30-Day Backlog](https://g-e-l-w-a-v-e.github.io/demos/backlog.html): 30 queued demos, 2026-12-22 to 2027-01-20.
+
+## Map
+- [Windeck 51570 — Offline Map](https://g-e-l-w-a-v-e.github.io/windeck-map.html): Clickable OpenStreetMap snapshot of Windeck, 17,191 buildings, 5,602 road segments, 2,183 POIs, single offline HTML file, ODbL.
