@@ -1,0 +1,29 @@
+/* GELWAVE terminal/matrix theme v1 */
+:root{--bg:#020604;--panel:rgba(2,18,8,.88);--grn:#33ff66;--dim:#1fa84a;--mut:#7fd99a;--amb:#ffb000;--line:#14532d}
+html{background:var(--bg)}
+body{background:transparent!important;color:#b7ffc9!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;text-shadow:0 0 6px rgba(51,255,102,.35);line-height:1.65}
+body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;z-index:9997;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+#matrix{position:fixed;inset:0;z-index:-2;opacity:.5}
+header,main,footer{background:var(--panel);border:1px solid var(--line);box-shadow:0 0 0 1px #000,0 0 24px rgba(51,255,102,.12),inset 0 0 40px rgba(51,255,102,.04);padding:1rem 1.1rem;margin-bottom:1rem;position:relative}
+header::before{content:"gelwave@1985:~$ ./boot --matrix";display:block;color:var(--amb);font-size:.78em;margin-bottom:.6rem;letter-spacing:.04em}
+h1,h2,h3{color:var(--grn)!important;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 0 10px rgba(51,255,102,.6)}
+h1::before{content:"> "}h2::before{content:"## ";color:var(--dim)}
+h1::after{content:"▊";margin-left:.35em;animation:blink 1.1s steps(1) infinite;color:var(--grn)}
+@keyframes blink{50%{opacity:0}}
+a{color:#5cff8a!important;text-decoration:none;border-bottom:1px dotted var(--dim)}
+a:hover,a:focus{background:var(--grn);color:#021206!important;text-shadow:none}
+nav{display:flex;flex-wrap:wrap;gap:.45rem .9rem;max-width:100%}
+nav a::before{content:"["}nav a::after{content:"]"}
+pre,code{background:#010a04!important;color:#8dffb0!important;border:1px solid var(--line)}
+pre{border-left:3px solid var(--grn)!important;padding:1rem;overflow-x:auto;max-width:100%}
+li::marker{color:var(--amb)}
+::selection{background:var(--grn);color:#021206}
+.pxstrip{display:flex;gap:10px;align-items:center;margin:.7rem 0 .2rem;flex-wrap:wrap}
+.pxstrip canvas{image-rendering:pixelated;width:48px;height:48px;border:1px solid var(--line);background:#010a04}
+.pxstrip span{color:var(--mut);font-size:.78em}
+.skills,.card,section{border-color:var(--line)!important}
+html,body{max-width:100%;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}
+img,video,table{max-width:100%;height:auto}
+@media(max-width:480px){header,main,footer{padding:.85rem}nav{gap:.5rem .7rem;font-size:.95em}.pxstrip canvas{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){h1::after{animation:none}}
