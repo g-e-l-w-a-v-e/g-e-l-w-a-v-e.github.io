@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slime ASMR — DEMO DROP #006 | GELWAVE</title><meta name="description" content="Slime ASMR: Glossy pastel slime. Poke, stretch, snap back. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-26-slime-asmr.html">
+
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#0a0a14;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
+#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#7df9ff}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
+body.hide #ui,body.hide #bar{display:none}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Slime ASMR","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-26-slime-asmr.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Slime ASMR — DEMO DROP #006 | GELWAVE"><meta property="og:description" content="Slime ASMR: Glossy pastel slime. Poke, stretch, snap back. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-26-slime-asmr.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Slime ASMR — DEMO DROP #006 | GELWAVE"><meta name="twitter:description" content="Slime ASMR: Glossy pastel slime. Poke, stretch, snap back. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."></head><body>
+<canvas id="c"></canvas><div id="ui"><div><h1>▓ Slime ASMR</h1><p>Glossy pastel slime. Poke, stretch, snap back.</p></div><div><a href="./">DEMOS</a></div></div>
+<div id="bar"><button id="act">POKE</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
+<script>
+"use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',fit);fit();
+const DEFSEED=2601;let seed=(+new URLSearchParams(location.search).get('seed'))||DEFSEED;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(seed);document.getElementById('sv').textContent=seed;
+const P={x:W/2,y:H/2,down:false,px:W/2,py:H/2,vx:0,vy:0};
+cv.addEventListener('pointerdown',e=>{P.down=true;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY;tap&&tap(e)});
+cv.addEventListener('pointermove',e=>{P.vx=e.clientX-P.x;P.vy=e.clientY-P.y;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY});
+addEventListener('pointerup',()=>P.down=false);
+let paused=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE'};
+document.getElementById('hide').onclick=()=>document.body.classList.toggle('hide');
+document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init&&init()};
+document.getElementById('act').onclick=()=>action&&action();
+addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.body.classList.toggle('hide');if(e.key==' ' ){e.preventDefault();document.getElementById('pause').click()}});
+let tap=null,action=null,init=null;const T0=performance.now();
+
+let pts=[],hue=150;
+init=()=>{pts=[];for(let i=0;i<26;i++){let a=i/26*Math.PI*2;pts.push({a,r:1,v:0})}hue=120+R()*180};
+function poke(){pts.forEach(p=>{let px=W/2+Math.cos(p.a)*Math.min(W,H)*.3,py=H/2+Math.sin(p.a)*Math.min(W,H)*.3;let d=Math.hypot(px-P.x,py-P.y);p.v+=Math.max(0,1-d/220)*.55})}tap=poke;action=()=>{P.x=W/2+(R()-.5)*W*.5;P.y=H/2+(R()-.5)*H*.4;poke()};
+function frame(t){let g=x.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H));g.addColorStop(0,'#fff0f6');g.addColorStop(1,'#cdb4ff');x.fillStyle=g;x.fillRect(0,0,W,H);
+if(P.down)poke();
+let base=Math.min(W,H)*.31,coords=pts.map(p=>{p.v+=(1-p.r)*.055;p.v*=.86;p.r+=p.v;let wob=1+Math.sin(t*3+p.a*4)*.035;return[W/2+Math.cos(p.a)*base*p.r*wob,H/2+Math.sin(p.a)*base*p.r*wob]});
+x.beginPath();coords.forEach((c,i)=>{let n=coords[(i+1)%coords.length];x[i?'lineTo':'moveTo']((c[0]+n[0])/2,(c[1]+n[1])/2)});x.closePath();
+let sg=x.createRadialGradient(W/2-base*.35,H/2-base*.45,10,W/2,H/2,base*1.35);sg.addColorStop(0,'rgba(255,255,255,.96)');sg.addColorStop(.28,`hsla(${hue},92%,76%,.94)`);sg.addColorStop(.78,`hsla(${(hue+55)%360},88%,58%,.96)`);sg.addColorStop(1,`hsla(${(hue+90)%360},85%,42%,1)`);x.fillStyle=sg;x.shadowColor=`hsla(${hue},90%,55%,.55)`;x.shadowBlur=42;x.fill();x.shadowBlur=0;
+for(let i=0;i<24;i++){x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(W/2+Math.sin(i*2.7+t)*base*.62,H/2+Math.cos(i*3.1)*base*.55,2+(i%4),0,7);x.fill()}
+x.fillStyle='#3b185e';x.font='900 22px ui-monospace';x.textAlign='center';x.fillText('slime asmr 🫠',W/2,88)}
+
+init&&init();(function loop(n){requestAnimationFrame(loop);if(paused)return;frame((n-T0)/1000*(RM?.35:1))})(T0);
+</script></body></html>

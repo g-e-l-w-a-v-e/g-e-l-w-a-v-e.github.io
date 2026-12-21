@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vectorballs Tree — DEMO DROP #005 | GELWAVE</title><meta name="description" content="Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html">
+
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#0a0a14;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
+#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#7df9ff}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
+body.hide #ui,body.hide #bar{display:none}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Vectorballs Tree","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Vectorballs Tree — DEMO DROP #005 | GELWAVE"><meta property="og:description" content="Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Vectorballs Tree — DEMO DROP #005 | GELWAVE"><meta name="twitter:description" content="Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."></head><body>
+<canvas id="c"></canvas><div id="ui"><div><h1>▓ Vectorballs Tree</h1><p>Rotating 3D Christmas tree of shaded vector balls. Drag to spin.</p></div><div><a href="./">DEMOS</a></div></div>
+<div id="bar"><button id="act">BURST</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
+<script>
+"use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',fit);fit();
+const DEFSEED=2501;let seed=(+new URLSearchParams(location.search).get('seed'))||DEFSEED;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(seed);document.getElementById('sv').textContent=seed;
+const P={x:W/2,y:H/2,down:false,px:W/2,py:H/2,vx:0,vy:0};
+cv.addEventListener('pointerdown',e=>{P.down=true;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY;tap&&tap(e)});
+cv.addEventListener('pointermove',e=>{P.vx=e.clientX-P.x;P.vy=e.clientY-P.y;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY});
+addEventListener('pointerup',()=>P.down=false);
+let paused=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE'};
+document.getElementById('hide').onclick=()=>document.body.classList.toggle('hide');
+document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init&&init()};
+document.getElementById('act').onclick=()=>action&&action();
+addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.body.classList.toggle('hide');if(e.key==' ' ){e.preventDefault();document.getElementById('pause').click()}});
+let tap=null,action=null,init=null;const T0=performance.now();
+
+let balls=[],spin=0,burst=0;
+init=()=>{balls=[];for(let i=0;i<260;i++){let y=i/260,a=R()*Math.PI*2,r=(1-y)*.95*Math.sqrt(R());balls.push({x:Math.cos(a)*r,z:Math.sin(a)*r,y:y*2.5-1.25,c:R()<.12?'#ffcf3f':R()<.2?'#d33682':'#2f9e44',s:5+R()*8})}
+for(let i=0;i<36;i++){let a=i/36*Math.PI*2;balls.push({x:Math.cos(a)*.06,z:Math.sin(a)*.06,y:1.35+Math.sin(a*3)*.05,c:'#ffe66d',s:7})}};
+action=()=>burst=1;tap=action;
+function frame(t){x.fillStyle='#04121f';x.fillRect(0,0,W,H);for(let i=0;i<140;i++){x.fillStyle=`rgba(255,255,255,${.35+.6*Math.abs(Math.sin(t*2+i))})`;x.fillRect((i*97)%W,(i*61)%H,2,2)}
+spin+=.008+(P.down?P.vx*.0006:0);burst*=.96;let bob=Math.sin(t*2)*12,cx=W/2,cy=H*.52,sc=Math.min(W,H)*.34;
+let proj=balls.map(b=>{let ca=Math.cos(spin+t*.25),sa=Math.sin(spin+t*.25),X=b.x*ca-b.z*sa,Z=b.x*sa+b.z*ca;let f=3/(3+Z);return{x:cx+X*sc*f*(1+burst*.5),y:cy-(b.y*sc*f)+bob,z:Z,s:b.s*f,c:b.c}}).sort((a,b)=>b.z-a.z);
+proj.forEach(b=>{let g=x.createRadialGradient(b.x-b.s*.35,b.y-b.s*.4,1,b.x,b.y,b.s);g.addColorStop(0,'#fff');g.addColorStop(.35,b.c);g.addColorStop(1,'#000');x.fillStyle=g;x.beginPath();x.arc(b.x,b.y,b.s,0,7);x.fill()});
+x.fillStyle='#7a4a21';x.fillRect(cx-16,cy+sc*1.28+bob,32,42);
+x.fillStyle='#ffcf3f';x.font='900 24px monospace';x.textAlign='center';x.fillText('★ VECTORBALLS ★',cx,88)}
+
+init&&init();(function loop(n){requestAnimationFrame(loop);if(paused)return;frame((n-T0)/1000*(RM?.35:1))})(T0);
+</script></body></html>

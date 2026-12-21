@@ -1,56 +1,53 @@
 # GELWAVE
-> AI prompts and Linux snippets, 1985 terminal style.
+> Portfolio, posts, about. 1985 terminal style, coded subtle.
 
-- [Home](https://g-e-l-w-a-v-e.github.io/): Prompt/snippet garden, FDE skills.
+## Home
+- [Prompt / Snippet Garden](https://g-e-l-w-a-v-e.github.io/): AI prompts and Linux snippets. Linux-native generalist: 20+ years IT, 15 years Linux, rapid AI prototyping. Forward-deployed engineering skills, live artifacts.
+
+## Portfolio
+- [AI Music](https://g-e-l-w-a-v-e.github.io/portfolio/ai-music.html): GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
+- [Copper Dawn — DEMO DROP #001](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html): DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — multi-layer plasma, copper raster bars, tunnel, vectorballs, starfield warp, sine scroller, beat-synced chiptune. Zero external assets.
+- [Chrome Blob Pet — DEMO DROP #002](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html): Chrome Blob Pet: Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Rotozoomer '85 — DEMO DROP #003](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html): Rotozoomer '85: Chunky texture rotating and zooming forever. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Digicam Flash — DEMO DROP #004](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-24-digicam-flash.html): Digicam Flash: Fake 2000s digicam. Tap anywhere to flash-freeze confetti. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Vectorballs Tree — DEMO DROP #005](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html): Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Slime ASMR — DEMO DROP #006](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-26-slime-asmr.html): Slime ASMR: Glossy pastel slime. Poke, stretch, snap back. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Mode 7 Floor — DEMO DROP #007](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-27-mode-7-floor.html): Mode 7 Floor: Endless chequered plane under a horizon. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Aura Reader — DEMO DROP #008](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-28-aura-reader.html): Aura Reader: Hold your thumb down. The screen reads your aura. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Sine Bobs — DEMO DROP #009](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-29-sine-bobs.html): Sine Bobs: Hundreds of glowing bobs on Lissajous paths, phosphor trails. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Notification Rain — DEMO DROP #010](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-30-notification-rain.html): Notification Rain: Notifications rain and pile up. Swipe / tap to dismiss. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [Fireworks Raster — DEMO DROP #011](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-31-fireworks-raster.html): Fireworks Raster: Chunky pixel fireworks over a dithered skyline. Tap to launch. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+- [DEMO DROP 30-Day Backlog](https://g-e-l-w-a-v-e.github.io/portfolio/demos/backlog.html): 30 days of DEMO DROP queued: old-school demoscene on odd days, Gen Z on even days, 2026-12-22 to 2027-01-20.
+- [DEMO DROP — Daily Micro-Demos](https://g-e-l-w-a-v-e.github.io/portfolio/demos/): DEMO DROP: one standalone micro-demo a day. Old-school demoscene on odd days, Gen Z on even days. Canvas, mobile-first, zero external assets.
+- [Games](https://g-e-l-w-a-v-e.github.io/portfolio/games.html): Single-file browser games by GELWAVE: Lane 5 cashier sim.
+- [Portfolio](https://g-e-l-w-a-v-e.github.io/portfolio/): Case studies: Lane 5 cashier sim, Engine Moonshot 26, GELWAVE site, Felines growth system, Kleinanzeigen outlier hunt. Forward-deployed engineering, live artifacts.
+- [Lane 5 Docs](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html): Lane 5 Cashier Sim documentation: architecture, 238 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- [Lane 5 — The Prompt](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html): The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
+- [Lane 5 · Cashier Sim](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html): Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conveyor, procedural customers, manual register, career and arcade modes.
 
 ## Posts
-- [Truth, Cold and Complete — AI Prompt](https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html): A system prompt that forces evidence-first, unsentimental answers.
-- [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five shell snippets from 15 years of Linux.
+- [Daily life](https://g-e-l-w-a-v-e.github.io/posts/daily-life/): Anonymized daily life notes from GELWAVE.
 - [Deviation Report — Habit Tracking Prompt](https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html): Track habits as data, not morality.
+- [Posts](https://g-e-l-w-a-v-e.github.io/posts/): GELWAVE posts: daily life, snippets, narcissism, prompts.
+- [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five shell snippets from 15 years of Linux.
+- [Narcissism — Short Phrases, Mechanisms, Examples](https://g-e-l-w-a-v-e.github.io/posts/narcissism.html): Narcissistic dynamics in short phrases: grandiose and vulnerable narcissism, DARVO, gaslighting, triangulation, projection, scapegoating, hoovering, silent treatment, shame, status, boundaries, evidence. Mechanisms, not diagnoses.
+- [Boundaries — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/boundaries.html): Boundaries in short phrases: disengagement is removing access, not defeat. Fictional examples. Mechanisms, not diagnoses.
+- [DARVO — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/darvo.html): DARVO explained in short phrases: deny, attack, reverse victim and offender. Fictional conversation and message examples. Mechanisms, not diagnoses.
+- [Evidence Standards — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/evidence-standards.html): Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate. Mechanisms, not diagnoses.
+- [Gaslighting — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/gaslighting.html): Gaslighting in short phrases: denying the record until memory negotiates. Fictional examples, clearly labeled. Mechanisms, not diagnoses.
+- [Grandiose Narcissism — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/grandiose-narcissism.html): Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel. Fictional examples. Mechanisms, not diagnoses.
+- [Hoovering — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/hoovering.html): Hoovering in short phrases: the door reopens only when control is lost. Fictional message examples. Mechanisms, not diagnoses.
+- [Projection — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/projection.html): Projection in short phrases: accuse first, confess by description. Fictional examples. Mechanisms, not diagnoses.
+- [Scapegoating — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/scapegoating.html): Scapegoating in short phrases: group cohesion bought with one person&#x27;s reputation. Fictional examples. Mechanisms, not diagnoses.
+- [Shame and Status — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/shame-and-status.html): Shame and status in short phrases: narcissistic injury, rage, humiliation feared more than guilt. Fictional examples. Mechanisms, not diagnoses.
+- [Silent Treatment — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/silent-treatment.html): Silent treatment in short phrases: absence used as leverage. Fictional examples. Mechanisms, not diagnoses.
+- [Triangulation — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/triangulation.html): Triangulation in short phrases: two people, one ventriloquist. Fictional conversation and message examples. Mechanisms, not diagnoses.
+- [Vulnerable Narcissism — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/vulnerable-narcissism.html): Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight. Fictional examples. Mechanisms, not diagnoses.
 - [Opportunity Scan — Sleeping on Nothing](https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html): A prompt to mechanize opportunity search.
+- [AI Prompts](https://g-e-l-w-a-v-e.github.io/posts/prompts.html): Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
+- [Snippets](https://g-e-l-w-a-v-e.github.io/posts/snippets.html): Linux and vibe-coding snippets from 15 years of Linux.
+- [Truth, Cold and Complete — AI Prompt](https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html): A system prompt that forces evidence-first, unsentimental answers.
 - [Vibe Coder Before AI — Snippet](https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html): Rapid prototyping with senior judgment.
 
-- Prompts: https://g-e-l-w-a-v-e.github.io/prompts.html
-- Snippets: https://g-e-l-w-a-v-e.github.io/snippets.html
-- AI Music: https://g-e-l-w-a-v-e.github.io/ai-music.html — GELWAVE origin: AI music generation, experiments, machine-made sound.
-- About: https://g-e-l-w-a-v-e.github.io/about.html — GELWAVE started for AI music generation exclusively; now used for everything to rebuild a career.
-
-## Games
-- [Games](https://g-e-l-w-a-v-e.github.io/games.html): Single-file browser games.
-- [Lane 5 · Cashier Sim](https://g-e-l-w-a-v-e.github.io/lane-5.html): Isometric pixel-art supermarket cashier simulation, career/arcade/diorama.
-- [Lane 5 — The Prompt](https://g-e-l-w-a-v-e.github.io/lane-5-prompt.html): The prompt used to build Lane 5.
-- Portfolio case studies: https://g-e-l-w-a-v-e.github.io/portfolio.html
-
-- Lane 5 documentation: https://g-e-l-w-a-v-e.github.io/lane-5-docs.html
-
-## Demos
-- [DEMO DROP](https://g-e-l-w-a-v-e.github.io/demos/): One micro-demo a day, old-school demoscene on odd days, Gen Z on even days.
-- [Copper Dawn — DEMO DROP #001](https://g-e-l-w-a-v-e.github.io/demos/2026-12-21-copper-dawn.html): Plasma, copper bars, starfield warp, sine scroller, chiptune synth. Single HTML file, zero external assets.
-- [DEMO DROP 30-Day Backlog](https://g-e-l-w-a-v-e.github.io/demos/backlog.html): 30 queued demos, 2026-12-22 to 2027-01-20.
-- [Chrome Blob Pet — DEMO DROP #002](https://g-e-l-w-a-v-e.github.io/demos/2026-12-22-chrome-blob-pet.html): Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Seeded, standalone, zero external assets.
-- [Rotozoomer '85 — DEMO DROP #003](https://g-e-l-w-a-v-e.github.io/demos/2026-12-23-rotozoomer-85.html): Chunky texture rotating and zooming forever. Drag to steer. Seeded, standalone, zero external assets.
-- [Digicam Flash — DEMO DROP #004](https://g-e-l-w-a-v-e.github.io/demos/2026-12-24-digicam-flash.html): Fake 2000s digicam. Tap anywhere to flash-freeze confetti. Seeded, standalone, zero external assets.
-- [Vectorballs Tree — DEMO DROP #005](https://g-e-l-w-a-v-e.github.io/demos/2026-12-25-vectorballs-tree.html): Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Seeded, standalone, zero external assets.
-- [Slime ASMR — DEMO DROP #006](https://g-e-l-w-a-v-e.github.io/demos/2026-12-26-slime-asmr.html): Glossy pastel slime. Poke, stretch, snap back. Seeded, standalone, zero external assets.
-- [Mode 7 Floor — DEMO DROP #007](https://g-e-l-w-a-v-e.github.io/demos/2026-12-27-mode-7-floor.html): Endless chequered plane under a horizon. Drag to steer. Seeded, standalone, zero external assets.
-- [Aura Reader — DEMO DROP #008](https://g-e-l-w-a-v-e.github.io/demos/2026-12-28-aura-reader.html): Hold your thumb down. The screen reads your aura. Seeded, standalone, zero external assets.
-- [Sine Bobs — DEMO DROP #009](https://g-e-l-w-a-v-e.github.io/demos/2026-12-29-sine-bobs.html): Hundreds of glowing bobs on Lissajous paths, phosphor trails. Seeded, standalone, zero external assets.
-- [Notification Rain — DEMO DROP #010](https://g-e-l-w-a-v-e.github.io/demos/2026-12-30-notification-rain.html): Notifications rain and pile up. Swipe / tap to dismiss. Seeded, standalone, zero external assets.
-- [Fireworks Raster — DEMO DROP #011](https://g-e-l-w-a-v-e.github.io/demos/2026-12-31-fireworks-raster.html): Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded, standalone, zero external assets.
-
-## Map
-
-## Narcissism
-- [Narcissism — Short Phrases](https://g-e-l-w-a-v-e.github.io/narcissism.html): Index of mechanism pages.
-- [Grandiose Narcissism](https://g-e-l-w-a-v-e.github.io/narcissism/grandiose-narcissism.html): Status displayed. Doubt outsourced.
-- [Vulnerable Narcissism](https://g-e-l-w-a-v-e.github.io/narcissism/vulnerable-narcissism.html): Status defended. Resentment archived.
-- [DARVO](https://g-e-l-w-a-v-e.github.io/narcissism/darvo.html): Deny the act. Attack the witness. Inherit the victim role.
-- [Gaslighting](https://g-e-l-w-a-v-e.github.io/narcissism/gaslighting.html): Deny the record until memory negotiates.
-- [Triangulation](https://g-e-l-w-a-v-e.github.io/narcissism/triangulation.html): Two people, one ventriloquist.
-- [Projection](https://g-e-l-w-a-v-e.github.io/narcissism/projection.html): Accuse first. Confess by description.
-- [Scapegoating](https://g-e-l-w-a-v-e.github.io/narcissism/scapegoating.html): Group cohesion, bought with one person's reputation.
-- [Hoovering](https://g-e-l-w-a-v-e.github.io/narcissism/hoovering.html): The door reopens only when control is lost.
-- [Silent Treatment](https://g-e-l-w-a-v-e.github.io/narcissism/silent-treatment.html): Absence, used as leverage.
-- [Shame and Status](https://g-e-l-w-a-v-e.github.io/narcissism/shame-and-status.html): Correction arrives as attack when shame runs security.
-- [Boundaries](https://g-e-l-w-a-v-e.github.io/narcissism/boundaries.html): Disengagement is not defeat. It is removing access.
-- [Evidence Standards](https://g-e-l-w-a-v-e.github.io/narcissism/evidence-standards.html): Observed. Reported. Interpreted. Speculated. Keep them separate.
+## About
+- [About](https://g-e-l-w-a-v-e.github.io/about.html): GELWAVE started as an AI music account. Now it is everything: prompts, snippets, demos, and rebuilding a career in public.
