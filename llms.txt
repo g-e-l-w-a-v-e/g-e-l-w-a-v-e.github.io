@@ -27,6 +27,7 @@
 
 ## Posts
 - [Daily life](https://g-e-l-w-a-v-e.github.io/posts/daily-life/): Anonymized daily life notes from GELWAVE.
+- [Publish Less, Verify More — Daily Life, 2026-12-21](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-21-publish-less-verify-more.html): Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
 - [Deviation Report — Habit Tracking Prompt](https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html): Track habits as data, not morality.
 - [Posts](https://g-e-l-w-a-v-e.github.io/posts/): GELWAVE posts: daily life, snippets, narcissism, prompts.
 - [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five shell snippets from 15 years of Linux.
