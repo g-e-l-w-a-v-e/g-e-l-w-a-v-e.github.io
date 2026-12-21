@@ -1,48 +1,163 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chrome Blob Pet — DEMO DROP #002 | GELWAVE</title><meta name="description" content="Chrome Blob Pet: Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html">
-
+<title>Chrome Blob Pet — DEMO DROP #002 | GELWAVE</title><meta name="description" content="Chrome Blob Pet: liquid-chrome blobs with minds of their own. They wander, seek, avoid, sleep and think in bubbles. Tap a blob or SPLIT to split it. Standalone canvas demo, seeded (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html">
 <style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#0a0a14;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
-#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#7df9ff}
+#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#7df9ff;pointer-events:auto}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
-body.hide #ui,body.hide #bar{display:none}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Chrome Blob Pet","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta property="og:description" content="Chrome Blob Pet: Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta name="twitter:description" content="Chrome Blob Pet: Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."></head><body>
-<canvas id="c"></canvas><div id="ui"><div><h1>▓ Chrome Blob Pet</h1><p>Liquid-chrome Y2K blob pet. Drag to lead it, tap to split.</p></div><div><a href="./">DEMOS</a></div></div>
-<div id="bar"><button id="act">SPLIT</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
+body.hide #ui,body.hide #bar{display:none}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Chrome Blob Pet","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta property="og:description" content="Liquid-chrome blobs with minds of their own: wander, seek, avoid, sleep, thought bubbles. Tap to split."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta name="twitter:description" content="Liquid-chrome blobs with minds of their own: wander, seek, avoid, sleep, thought bubbles. Tap to split."></head><body>
+<canvas id="c"></canvas><div id="ui"><div><h1>▓ Chrome Blob Pet</h1><p>They have minds now. Tap a blob to split · tap space for snacks · drag to lead / scare.</p></div><div><a href="./">DEMOS</a></div></div>
+<div id="bar"><button id="act">SPLIT</button><button id="merge">MERGE</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
 <script>
-"use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
-function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',fit);fit();
-const DEFSEED=2201;let seed=(+new URLSearchParams(location.search).get('seed'))||DEFSEED;
+"use strict";
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;
+function fit(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',fit);fit();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=(+new URLSearchParams(location.search).get('seed'))||2201;
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let R=rng(seed);document.getElementById('sv').textContent=seed;
-const P={x:W/2,y:H/2,down:false,px:W/2,py:H/2,vx:0,vy:0};
-cv.addEventListener('pointerdown',e=>{P.down=true;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY;tap&&tap(e)});
-cv.addEventListener('pointermove',e=>{P.vx=e.clientX-P.x;P.vy=e.clientY-P.y;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY});
-addEventListener('pointerup',()=>P.down=false);
-let paused=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={x:W/2,y:H/2,down:false,speed:0,last:0,downAt:0,moved:0};
+cv.addEventListener('pointerdown',e=>{P.down=true;P.x=e.clientX;P.y=e.clientY;P.downAt=performance.now();P.moved=0;P.speed=0});
+cv.addEventListener('pointermove',e=>{const dx=e.clientX-P.x,dy=e.clientY-P.y;P.moved+=Math.hypot(dx,dy);P.speed=Math.hypot(dx,dy);P.x=e.clientX;P.y=e.clientY});
+addEventListener('pointerup',e=>{P.down=false;if(performance.now()-P.downAt<350&&P.moved<14)tap(e.clientX,e.clientY)});
+let paused=false;
 document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE'};
 document.getElementById('hide').onclick=()=>document.body.classList.toggle('hide');
-document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init&&init()};
-document.getElementById('act').onclick=()=>action&&action();
-addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.body.classList.toggle('hide');if(e.key==' ' ){e.preventDefault();document.getElementById('pause').click()}});
-let tap=null,action=null,init=null;const T0=performance.now();
+document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init()};
+document.getElementById('act').onclick=()=>splitLargest();
+document.getElementById('merge').onclick=()=>mergePair();
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('hide');if(e.key===' '){e.preventDefault();document.getElementById('pause').click()}if(e.key==='s'||e.key==='S')splitLargest()});
 
-let drops=[],trail=[];init=()=>{drops=[];trail=[]};
-tap=()=>{for(let i=0;i<14;i++)drops.push({x:P.x,y:P.y,vx:(R()-.5)*9,vy:(R()-.5)*9,r:6+R()*22})};
-action=tap;
-function frame(t){let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a0533');g.addColorStop(.5,'#3b0f5e');g.addColorStop(1,'#062a4a');x.fillStyle=g;x.fillRect(0,0,W,H);
-for(let i=0;i<70;i++){x.fillStyle=`hsla(${(i*47+t*40)%360},90%,75%,.7)`;x.fillRect((i*137)%W,(i*89+t*22)%H,2,2)}
-trail.push({x:P.x,y:P.y});if(trail.length>46)trail.shift();
-let blobs=trail.map((p,i)=>({x:p.x,y:p.y,r:8+i*1.15})).concat(drops);
-drops.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.vx+=(P.x-d.x)*.004;d.vy+=(P.y-d.y)*.004;d.vx*=.94;d.vy*=.94});
-x.globalCompositeOperation='lighter';
-blobs.forEach((b,i)=>{let rg=x.createRadialGradient(b.x-b.r*.35,b.y-b.r*.4,1,b.x,b.y,b.r);let h=(t*70+i*9)%360;rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.35,`hsla(${h},95%,72%,.75)`);rg.addColorStop(.75,`hsla(${(h+90)%360},95%,55%,.45)`);rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()});
-x.globalCompositeOperation='source-over';
-let sq=1+Math.sin(t*7)*.06;x.save();x.translate(P.x,P.y);x.scale(sq,2-sq);
-x.fillStyle='#111';x.beginPath();x.arc(-13,-8,5,0,7);x.arc(13,-8,5,0,7);x.fill();x.fillStyle='#fff';x.fillRect(-15,-11,3,3);x.fillRect(11,-11,3,3);
-x.strokeStyle='#111';x.lineWidth=3;x.beginPath();x.arc(0,4,11,.15*Math.PI,.85*Math.PI);x.stroke();x.restore();
-x.fillStyle='#fff';x.font='700 13px ui-monospace';x.textAlign='center';x.fillText('it follows u 🫧 seed '+seed,W/2,H-76)}
-
-init&&init();(function loop(n){requestAnimationFrame(loop);if(paused)return;frame((n-T0)/1000*(RM?.35:1))})(T0);
+const THOUGHTS={
+ wander:["vibing…","where to?","shiny floor","just chrome things","ooh, that way","no thoughts, head empty","drifting~"],
+ seek:["snack!!","mine mine","almost there","smells like pixels","gimme","target locked"],
+ follow:["wait for me!","you lead, i blob","best human","following~","don't leave"],
+ avoid:["too fast!!","nope nope","personal space!","scary hand","retreat!"],
+ sleep:["z z z","five more min","dreaming in chrome","…zzz","low battery"],
+ play:["wheee!","again again!","boing","spinny!","best day"],
+ social:["hi hi","you come here often?","same blob energy","squad","we are legion"],
+ split:["i am two now","mitosis!!","double trouble","hello, me","we multiplied"],
+ hungry:["tummy rumbles","any snacks?","feed the chrome","so hungry…"]};
+const pick=a=>a[Math.floor(R()*a.length)];
+let blobs=[],snacks=[],idc=0;
+function makeBlob(px,py,r,hue){return{id:idc++,x:px,y:py,vx:(R()-.5)*1.4,vy:(R()-.5)*1.4,r,hue,
+ mood:'wander',moodT:2+R()*4,think:'',thinkT:0,thinkCd:R()*5,energy:.55+R()*.45,hunger:R()*.5,
+ curiosity:R(),shyness:R(),sociability:R(),wa:R()*6.28,wob:R()*6.28,blink:R()*4,cool:0}}
+function init(){idc=0;blobs=[makeBlob(W/2,H/2,54,190)];snacks=[];for(let i=0;i<5;i++)spawnSnack();blobs[0].think='i exist. split me?';blobs[0].thinkT=3}
+function spawnSnack(px,py){snacks.push({x:px??(40+R()*(W-80)),y:py??(90+R()*(H-200)),r:5+R()*4,hue:R()*360,t:R()*6.28});if(snacks.length>14)snacks.shift()}
+function say(b,mood,dur){b.think=pick(THOUGHTS[mood]||THOUGHTS.wander);b.thinkT=dur||2.4;b.thinkCd=4+R()*7}
+function split(b){
+ if(blobs.length>=12){b.think='too many of us!';b.thinkT=2;return false}
+ if(b.r<26){b.think='too small to split';b.thinkT=2;return false}
+ if(b.cool>0)return false;
+ const nr=b.r/Math.SQRT2,a=R()*6.28,sp=2.6;
+ const c=makeBlob(b.x+Math.cos(a)*nr*.8,b.y+Math.sin(a)*nr*.8,nr,(b.hue+40+R()*60)%360);
+ c.vx=b.vx+Math.cos(a)*sp;c.vy=b.vy+Math.sin(a)*sp;c.energy=b.energy;c.hunger=b.hunger;c.cool=1.2;
+ b.x-=Math.cos(a)*nr*.8;b.y-=Math.sin(a)*nr*.8;b.vx-=Math.cos(a)*sp;b.vy-=Math.sin(a)*sp;
+ b.r=nr;b.cool=1.2;b.mood='play';b.moodT=2;c.mood='play';c.moodT=2;
+ blobs.push(c);say(b,'split',2.6);say(c,'split',2.6);return true}
+function splitLargest(){const b=[...blobs].sort((a,c)=>c.r-a.r)[0];if(b)split(b)}
+function mergePair(){if(blobs.length<2)return;let best=null,bd=1e9;
+ for(let i=0;i<blobs.length;i++)for(let j=i+1;j<blobs.length;j++){const d=Math.hypot(blobs[i].x-blobs[j].x,blobs[i].y-blobs[j].y);if(d<bd){bd=d;best=[blobs[i],blobs[j]]}}
+ const[a,b]=best;a.r=Math.min(72,Math.sqrt(a.r*a.r+b.r*b.r));a.x=(a.x+b.x)/2;a.y=(a.y+b.y)/2;
+ blobs=blobs.filter(o=>o!==b);a.think='we are one again';a.thinkT=2.6;a.mood='play';a.moodT=2}
+function tap(px,py){const b=blobs.find(b=>Math.hypot(b.x-px,b.y-py)<b.r+14);
+ if(b){split(b)}else{for(let i=0;i<3;i++)spawnSnack(px+(R()-.5)*50,py+(R()-.5)*50);
+  blobs.forEach(o=>{if(o.hunger>.35||o.curiosity>.6){o.mood='seek';o.moodT=4}})}}
+function decide(b,dt){
+ b.moodT-=dt;b.energy=Math.max(0,Math.min(1,b.energy+(b.mood==='sleep'?.06:-.008)*dt));
+ b.hunger=Math.min(1,b.hunger+.012*dt);b.cool=Math.max(0,b.cool-dt);
+ const pd=Math.hypot(P.x-b.x,P.y-b.y);
+ if(P.down&&P.speed>16&&pd<170&&b.shyness>.25){if(b.mood!=='avoid')say(b,'avoid');b.mood='avoid';b.moodT=.8;return}
+ if(b.moodT>0)return;
+ if(b.energy<.18){b.mood='sleep';b.moodT=4+R()*4;say(b,'sleep',3);return}
+ if(b.hunger>.62&&snacks.length){b.mood='seek';b.moodT=5;if(R()<.6)say(b,'hungry');return}
+ if(P.down&&pd<300&&b.curiosity>.35&&b.shyness<.75){b.mood='follow';b.moodT=2.5;if(R()<.5)say(b,'follow');return}
+ if(blobs.length>1&&b.sociability>.55&&R()<.45){b.mood='social';b.moodT=3+R()*3;if(R()<.5)say(b,'social');return}
+ if(R()<.22){b.mood='play';b.moodT=1.6+R()*2;if(R()<.6)say(b,'play');return}
+ if(snacks.length&&R()<.4){b.mood='seek';b.moodT=4;return}
+ b.mood='wander';b.moodT=2.5+R()*4;if(R()<.35)say(b,'wander')}
+function steer(b,tx,ty,f){const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy)||1;b.vx+=dx/d*f;b.vy+=dy/d*f;return d}
+function step(b,dt,t){
+ decide(b,dt);
+ b.wa+=(R()-.5)*.14*(RM?.4:1);
+ if(b.mood==='wander'){b.vx+=Math.cos(b.wa)*.035;b.vy+=Math.sin(b.wa)*.035}
+ else if(b.mood==='seek'){let s=null,sd=1e9;for(const k of snacks){const d=Math.hypot(k.x-b.x,k.y-b.y);if(d<sd){sd=d;s=k}}
+   if(s){steer(b,s.x,s.y,.09);if(sd<b.r*.75){snacks=snacks.filter(k=>k!==s);b.hunger=Math.max(0,b.hunger-.45);b.energy=Math.min(1,b.energy+.12);b.r=Math.min(72,b.r+1.6);say(b,'seek',1.8);b.mood='play';b.moodT=1.4;setTimeout(()=>spawnSnack(),1200)}}
+   else{b.mood='wander';b.moodT=1}}
+ else if(b.mood==='follow'){const d=steer(b,P.x,P.y,.07);if(d<b.r+46){b.vx*=.9;b.vy*=.9}}
+ else if(b.mood==='avoid'){steer(b,b.x+(b.x-P.x),b.y+(b.y-P.y),.16)}
+ else if(b.mood==='social'){let o=null,od=1e9;for(const q of blobs){if(q===b)continue;const d=Math.hypot(q.x-b.x,q.y-b.y);if(d<od){od=d;o=q}}
+   if(o){if(od>b.r+o.r+26)steer(b,o.x,o.y,.05);else{b.vx+=Math.cos(t*2+b.wob)*.02;b.vy+=Math.sin(t*2+b.wob)*.02}}}
+ else if(b.mood==='play'){b.vx+=Math.cos(t*3.1+b.wob)*.06;b.vy+=Math.sin(t*2.7+b.wob)*.06}
+ else if(b.mood==='sleep'){b.vx*=.94;b.vy*=.94}
+ for(const q of blobs){if(q===b)continue;const dx=b.x-q.x,dy=b.y-q.y,d=Math.hypot(dx,dy),min=(b.r+q.r)*.82;
+   if(d>0&&d<min){b.vx+=dx/d*.05;b.vy+=dy/d*.05}}
+ const max=b.mood==='avoid'?4.4:b.mood==='sleep'?.25:2.3,sp=Math.hypot(b.vx,b.vy);
+ if(sp>max){b.vx*=max/sp;b.vy*=max/sp}
+ b.vx*=.965;b.vy*=.965;b.x+=b.vx*(RM?.6:1);b.y+=b.vy*(RM?.6:1);
+ const top=84,bot=H-84;
+ if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);b.wa=Math.PI-b.wa}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);b.wa=Math.PI-b.wa}
+ if(b.y<top+b.r*.5){b.y=top+b.r*.5;b.vy=Math.abs(b.vy)}if(b.y>bot-b.r*.5){b.y=bot-b.r*.5;b.vy=-Math.abs(b.vy)}
+ b.thinkT-=dt;b.thinkCd-=dt;b.blink-=dt;if(b.blink<-.12)b.blink=2+R()*3.5;
+ if(b.thinkT<=0&&b.thinkCd<=0&&R()<.008)say(b,b.mood)}
+function bubble(b){
+ if(b.thinkT<=0||!b.think)return;
+ x.font='600 12px ui-monospace,monospace';const w=x.measureText(b.think).width+18,h=24;
+ let bx=Math.max(6,Math.min(W-w-6,b.x-w/2)),by=b.y-b.r-h-16;if(by<70)by=b.y+b.r+14;
+ x.globalAlpha=Math.min(1,b.thinkT/.4);
+ x.fillStyle='rgba(255,255,255,.94)';x.strokeStyle='rgba(20,20,40,.35)';x.lineWidth=1;
+ x.beginPath();x.roundRect(bx,by,w,h,11);x.fill();x.stroke();
+ x.beginPath();x.arc(b.x-6,by+(by<b.y?h+5:-5),4,0,7);x.fill();
+ x.beginPath();x.arc(b.x-11,by+(by<b.y?h+12:-12),2.4,0,7);x.fill();
+ x.fillStyle='#14142a';x.textAlign='center';x.textBaseline='middle';x.fillText(b.think,bx+w/2,by+h/2+1);
+ x.globalAlpha=1}
+function drawBlob(b,t){
+ const sq=1+Math.sin(t*5+b.wob)*(b.mood==='play'?.1:.045),r=b.r;
+ x.save();x.translate(b.x,b.y);x.scale(sq,2-sq>1.12?1.12:2-sq);
+ const g=x.createRadialGradient(-r*.38,-r*.42,r*.08,0,0,r*1.15),h=(b.hue+t*26)%360;
+ g.addColorStop(0,'rgba(255,255,255,.98)');g.addColorStop(.32,`hsla(${h},95%,76%,.92)`);
+ g.addColorStop(.68,`hsla(${(h+95)%360},95%,56%,.88)`);g.addColorStop(1,`hsla(${(h+180)%360},90%,34%,.95)`);
+ x.fillStyle=g;x.beginPath();
+ for(let i=0;i<=28;i++){const a=i/28*6.283,rr=r*(1+Math.sin(a*3+t*3.4+b.wob)*.045);
+   const px=Math.cos(a)*rr,py=Math.sin(a)*rr*.92;i?x.lineTo(px,py):x.moveTo(px,py)}
+ x.closePath();x.fill();
+ x.fillStyle='rgba(255,255,255,.85)';x.beginPath();x.ellipse(-r*.36,-r*.46,r*.2,r*.1,-.6,0,7);x.fill();
+ const look=b.mood==='sleep'?0:Math.max(-1,Math.min(1,b.vx*.5)),lookY=b.mood==='sleep'?0:Math.max(-1,Math.min(1,b.vy*.5));
+ const er=Math.max(3,r*.1),ex=r*.3,ey=-r*.14,closed=b.mood==='sleep'||b.blink<0;
+ x.strokeStyle='#14142a';x.fillStyle='#14142a';x.lineWidth=Math.max(2,r*.05);x.lineCap='round';
+ for(const s of[-1,1]){if(closed){x.beginPath();x.arc(s*ex,ey,er,0.15*Math.PI,0.85*Math.PI);x.stroke()}
+  else{x.beginPath();x.arc(s*ex+look*3,ey+lookY*3,er,0,7);x.fill();
+   x.fillStyle='#fff';x.fillRect(s*ex+look*3-er*.4,ey+lookY*3-er*.55,er*.45,er*.45);x.fillStyle='#14142a'}}
+ x.beginPath();
+ if(b.mood==='avoid')x.arc(0,r*.3,r*.11,0,7);
+ else if(b.mood==='sleep'){x.arc(0,r*.26,r*.07,0,7)}
+ else if(b.mood==='seek'||b.mood==='play')x.arc(0,r*.14,r*.2,.1*Math.PI,.9*Math.PI);
+ else x.arc(0,r*.18,r*.15,.2*Math.PI,.8*Math.PI);
+ x.stroke();
+ x.fillStyle='rgba(255,120,180,.5)';
+ for(const s of[-1,1]){x.beginPath();x.ellipse(s*r*.52,r*.12,r*.13,r*.07,0,0,7);x.fill()}
+ x.restore()}
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(paused)return;
+ const t=now/1000*(RM?.45:1);
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1a0533');g.addColorStop(.5,'#3b0f5e');g.addColorStop(1,'#062a4a');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<70;i++){x.fillStyle=`hsla(${(i*47+t*40)%360},90%,75%,.7)`;x.fillRect((i*137)%W,(i*89+t*22)%H,2,2)}
+ for(const s of snacks){const pu=1+Math.sin(t*4+s.t)*.25;
+  x.fillStyle=`hsla(${(s.hue+t*90)%360},95%,74%,.95)`;x.beginPath();x.arc(s.x,s.y,s.r*pu,0,7);x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(s.x-s.r*.3,s.y-s.r*.3,s.r*.32,0,7);x.fill()}
+ blobs.forEach(b=>step(b,dt,t));
+ x.globalCompositeOperation='lighter';x.lineCap='round';
+ for(let i=0;i<blobs.length;i++)for(let j=i+1;j<blobs.length;j++){const a=blobs[i],b=blobs[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+  if(d<a.r+b.r+42){x.strokeStyle=`hsla(${(a.hue+b.hue)/2},90%,70%,${.34*(1-d/(a.r+b.r+42))})`;
+   x.lineWidth=Math.min(a.r,b.r)*.85;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+ x.globalCompositeOperation='source-over';
+ [...blobs].sort((a,b)=>a.r-b.r).forEach(b=>drawBlob(b,t));
+ blobs.forEach(bubble);
+ x.fillStyle='rgba(255,255,255,.9)';x.font='700 12px ui-monospace';x.textAlign='center';
+ x.fillText(blobs.length+' blob'+(blobs.length>1?'s':'')+' · moods: '+[...new Set(blobs.map(b=>b.mood))].join(' ')+' 🫧',W/2,H-72)}
+init();requestAnimationFrame(frame);
 </script></body></html>
