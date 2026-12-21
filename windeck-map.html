@@ -18,7 +18,7 @@ button.on{color:#002b36;background:var(--ac);border-color:var(--ac)}
 #results{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 58px);width:min(92vw,380px);max-height:55vh;overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:4px;z-index:6;display:none}
 #results div{padding:9px 12px;border-bottom:1px solid #073642;cursor:pointer}#results div:hover,#results div.sel{background:#0e4b5c;color:#eee8d5}
 #results small{color:var(--mu);display:block}
-#cats{position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 58px);display:flex;flex-wrap:wrap;gap:5px;max-width:min(94vw,640px);z-index:4}
+#cats{position:fixed;left:8px;right:60px;top:calc(env(safe-area-inset-top,0px) + 58px);display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;z-index:4;scrollbar-width:none}#cats button{flex:none}
 #cats button{padding:6px 9px;min-height:34px;font-size:12px;border-radius:99px}
 #panel{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:12px 14px;z-index:7;display:none;max-height:46vh;overflow:auto}
 @media(min-width:760px){#panel{left:auto;width:380px}}
@@ -35,7 +35,7 @@ button.on{color:#002b36;background:var(--ac);border-color:var(--ac)}
 #scale{position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:3;color:#eee8d5;font-size:11px;text-align:center}
 #scale i{display:block;height:5px;border:1px solid #eee8d5;border-top:0;background:rgba(0,43,54,.5)}
 #title{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);z-index:3;color:#eee8d5;text-shadow:0 1px 4px #002b36;pointer-events:none}
-#title b{font-size:20px;letter-spacing:2px}#title span{display:block;color:var(--mu);font-size:11px}
+#title b{font-size:20px;letter-spacing:2px}@media(max-width:640px){#title span{display:none}#title{bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}#title b{font-size:15px}}#title span{display:block;color:var(--mu);font-size:11px}
 </style></head><body>
 <canvas id="map" aria-label="Offline map of Windeck"></canvas>
 <div class="bar"><input id="q" type="search" placeholder="Search POI, village, street… (e.g. Rosbach, REWE, Bahnhof)" autocomplete="off"><button id="loc" title="My location">◎</button><button id="layers" title="Toggle labels">Aa</button></div>
@@ -82,16 +82,16 @@ DATA.pois.forEach(p=>p.cat=catOf(p[2]));
 const catsEl=document.getElementById('cats');
 CATS.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;if(k==='all')b.className='on';
 b.onclick=()=>{activeCat=k;[...catsEl.children].forEach(c=>c.className=c.dataset.k===k?'on':'');draw()};catsEl.appendChild(b)});
-const LANDCOL={forest:'#14402a',wood:'#14402a',meadow:'#1d4d33',grass:'#1d4d33',grassland:'#1d4d33',farmland:'#274d2e',orchard:'#1d4d33',vineyard:'#2a4d3a',residential:'#0a3d4d',commercial:'#0d4256',industrial:'#123c4a',retail:'#0d4256',cemetery:'#1a4038',park:'#175233',garden:'#175233',pitch:'#1d6b3a',playground:'#1d6b3a',sports_centre:'#175233',stadium:'#1d6b3a',quarry:'#3a3f3a',scrub:'#1a4630',heath:'#2a4d33',wetland:'#14424d',basin:'#14424d',reservoir:'#12607d',allotments:'#1d4d33',brownfield:'#33413d',construction:'#3d3a2a',railway:'#0a3542',village_green:'#175233',common:'#175233',nature_reserve:'#14402a',golf_course:'#1d6b3a',track:'#5a4a3a',recreation_ground:'#175233'};
+const LANDCOL={forest:'#14532d',wood:'#14532d',meadow:'#2f6b35',grass:'#2f6b35',grassland:'#2f6b35',farmland:'#4a6b2a',orchard:'#2f6b35',vineyard:'#3a6b3a',residential:'#4d4232',commercial:'#5c4a32',industrial:'#4a4238',retail:'#5c4a32',cemetery:'#1f5c46',park:'#1e7a3c',garden:'#1e7a3c',pitch:'#2e9e4f',playground:'#2e9e4f',sports_centre:'#1e7a3c',stadium:'#2e9e4f',quarry:'#6b6f66',scrub:'#256b3a',heath:'#3a6b33',wetland:'#166b6b',basin:'#166b6b',reservoir:'#0e7ab5',allotments:'#2f6b35',brownfield:'#5c5548',construction:'#6b5a2a',railway:'#3d3830',village_green:'#1e7a3c',common:'#1e7a3c',nature_reserve:'#14532d',golf_course:'#2e9e4f',track:'#8a6a4a',recreation_ground:'#1e7a3c'};
 const ROADW={motorway:5,trunk:4.5,primary:4,secondary:3.4,tertiary:2.8,unclassified:2.2,residential:2,living_street:1.6,service:1.2,track:1,path:1,footway:1,cycleway:1.2,pedestrian:1.6,steps:1,bridleway:1};
 const ROADCOL={motorway:'#d33682',trunk:'#cb4b16',primary:'#b58900',secondary:'#cb8a16',tertiary:'#93a1a1',residential:'#657b83',unclassified:'#657b83',living_street:'#586e75',service:'#465e66',track:'#4a5d3a',path:'#4a5d4a',footway:'#3d5a55',cycleway:'#2aa198',pedestrian:'#586e75'};
 function path(g,close){const p=g.p;ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));for(let i=2;i<p.length;i+=2)ctx.lineTo(X(p[i]),Y(p[i+1]));if(close)ctx.closePath()}
 function vis(b){return X(b[2])>-20&&X(b[0])<W+20&&Y(b[1])>-20&&Y(b[3])<H+20}
 let raf=0;function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;render()})}
-function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#073642';ctx.fillRect(0,0,W,H);
+function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#10281f';ctx.fillRect(0,0,W,H);
 const mpp=111320/(view.s*100000); // meters per px (lat)
 for(const f of LAYERS.land){if(!vis(f.g.b))continue;ctx.fillStyle=LANDCOL[f.kind]||'#0d4256';path(f.g,true);ctx.fill()}
-for(const f of LAYERS.water){if(!vis(f.g.b))continue;if(f.kind==='area'){ctx.fillStyle='#12607d';path(f.g,true);ctx.fill()}else{ctx.strokeStyle='#268bd2';ctx.lineWidth=f.kind==='river'?Math.max(2,900/view.s):1.4;ctx.lineJoin='round';path(f.g);ctx.stroke()}}
+for(const f of LAYERS.water){if(!vis(f.g.b))continue;if(f.kind==='area'){ctx.fillStyle='#0e7ab5';path(f.g,true);ctx.fill()}else{ctx.strokeStyle='#29b6f6';ctx.lineWidth=f.kind==='river'?Math.max(2,900/view.s):1.4;ctx.lineJoin='round';path(f.g);ctx.stroke()}}
 // boundary
 ctx.strokeStyle='rgba(181,137,0,.85)';ctx.lineWidth=1.6;ctx.setLineDash([7,5]);
 for(const f of LAYERS.boundary){path(f.g,true);ctx.stroke()}ctx.setLineDash([]);
@@ -103,9 +103,9 @@ const order=['track','path','footway','steps','bridleway','cycleway','service','
 for(const k of order){ctx.strokeStyle=ROADCOL[k]||'#657b83';ctx.lineWidth=Math.max(.7,(ROADW[k]||1.5)*Math.min(2.2,Math.max(.55,view.s/900)));ctx.lineCap='round';ctx.lineJoin='round';
 for(const f of LAYERS.roads){if(f.kind!==k&&!(k==='residential'&&!ROADW[f.kind]))continue;if(mpp>9&&(k==='track'||k==='path'||k==='footway'||k==='service'))continue;if(!vis(f.g.b))continue;path(f.g);ctx.stroke()}}
 // places
-ctx.textAlign='center';
-for(const p of DATA.places){const t=p[2],x=X(p[0]),y=Y(p[1]);if(x<-60||x>W+60||y<-30||y>H+30)continue;
-const big=t.place==='town'||t.place==='village';if(!big&&mpp>16)continue;if(t.place==='hamlet'&&mpp>7)continue;
+ctx.textAlign='center';const drawnLbl=[];
+for(const p of [...DATA.places].sort((a,b)=>(a[2].place==='town'?0:a[2].place==='village'?1:2)-(b[2].place==='town'?0:b[2].place==='village'?1:2))){const t=p[2],x=X(p[0]),y=Y(p[1]);if(x<-60||x>W+60||y<-30||y>H+30)continue;
+const big=t.place==='town'||t.place==='village';if(!big&&mpp>9)continue;if(mpp>14&&t.place!=='town'&&!['Rosbach','Dattenfeld','Herchen','Schladern','Au','Leuscheid','Altwindeck','Dreisel','Wilberhofen'].includes(t.name))continue;if(drawnLbl.some(d=>Math.abs(d[0]-x)<86&&Math.abs(d[1]-y)<20))continue;drawnLbl.push([x,y]);
 ctx.font=(big?'700 15px':'12px')+' ui-monospace,monospace';ctx.fillStyle='rgba(0,43,54,.75)';
 const w=ctx.measureText(t.name||'').width;ctx.fillRect(x-w/2-4,y-11,w+8,16);ctx.fillStyle='#eee8d5';ctx.fillText(t.name||'',x,y+2)}
 // POIs
@@ -144,7 +144,7 @@ document.getElementById('layers').onclick=e=>{labels=!labels;e.target.classList.
 document.getElementById('layers').classList.add('on');
 document.getElementById('loc').onclick=()=>{if(!navigator.geolocation)return;
 navigator.geolocation.getCurrentPosition(p=>{myLoc=[p.coords.longitude*100000,p.coords.latitude*100000];
-view.cx=myLoc[0];view.cy=myLoc[1];view.s=Math.max(view.s,9000);draw()},()=>alert('Location unavailable'),{timeout:8000})};
+view.cx=myLoc[0];view.cy=myLoc[1];view.s=Math.max(view.s,9000);draw()},()=>{document.getElementById('stats').textContent='Location unavailable'},{timeout:8000})};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const st=90/view.s;
 if(e.key==='ArrowLeft')view.cx-=st;else if(e.key==='ArrowRight')view.cx+=st;else if(e.key==='ArrowUp')view.cy+=st;
 else if(e.key==='ArrowDown')view.cy-=st;else if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.3);else if(e.key==='-')zoomAt(W/2,H/2,1/1.3);else return;draw()});
