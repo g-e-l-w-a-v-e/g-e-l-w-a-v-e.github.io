@@ -17,3 +17,4 @@
 - [Lane 5 · Cashier Sim](https://g-e-l-w-a-v-e.github.io/lane-5.html): Isometric pixel-art supermarket cashier simulation, career/arcade/diorama.
 - [Lane 5 — The Prompt](https://g-e-l-w-a-v-e.github.io/lane-5-prompt.html): The prompt used to build Lane 5.
 - [Engine Moonshot 26](https://g-e-l-w-a-v-e.github.io/engine-moonshot-26.html): 2.5D browser game engine demo, GELWAVE KNIGHT.
+- Portfolio case studies: https://g-e-l-w-a-v-e.github.io/portfolio.html
