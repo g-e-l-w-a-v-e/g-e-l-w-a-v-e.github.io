@@ -24,5 +24,15 @@
 - [DEMO DROP](https://g-e-l-w-a-v-e.github.io/demos/): One micro-demo a day, old-school demoscene on odd days, Gen Z on even days.
 - [Copper Dawn — DEMO DROP #001](https://g-e-l-w-a-v-e.github.io/demos/2026-12-21-copper-dawn.html): Plasma, copper bars, starfield warp, sine scroller, chiptune synth. Single HTML file, zero external assets.
 - [DEMO DROP 30-Day Backlog](https://g-e-l-w-a-v-e.github.io/demos/backlog.html): 30 queued demos, 2026-12-22 to 2027-01-20.
+- [Chrome Blob Pet — DEMO DROP #002](https://g-e-l-w-a-v-e.github.io/demos/2026-12-22-chrome-blob-pet.html): Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Seeded, standalone, zero external assets.
+- [Rotozoomer '85 — DEMO DROP #003](https://g-e-l-w-a-v-e.github.io/demos/2026-12-23-rotozoomer-85.html): Chunky texture rotating and zooming forever. Drag to steer. Seeded, standalone, zero external assets.
+- [Digicam Flash — DEMO DROP #004](https://g-e-l-w-a-v-e.github.io/demos/2026-12-24-digicam-flash.html): Fake 2000s digicam. Tap anywhere to flash-freeze confetti. Seeded, standalone, zero external assets.
+- [Vectorballs Tree — DEMO DROP #005](https://g-e-l-w-a-v-e.github.io/demos/2026-12-25-vectorballs-tree.html): Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Seeded, standalone, zero external assets.
+- [Slime ASMR — DEMO DROP #006](https://g-e-l-w-a-v-e.github.io/demos/2026-12-26-slime-asmr.html): Glossy pastel slime. Poke, stretch, snap back. Seeded, standalone, zero external assets.
+- [Mode 7 Floor — DEMO DROP #007](https://g-e-l-w-a-v-e.github.io/demos/2026-12-27-mode-7-floor.html): Endless chequered plane under a horizon. Drag to steer. Seeded, standalone, zero external assets.
+- [Aura Reader — DEMO DROP #008](https://g-e-l-w-a-v-e.github.io/demos/2026-12-28-aura-reader.html): Hold your thumb down. The screen reads your aura. Seeded, standalone, zero external assets.
+- [Sine Bobs — DEMO DROP #009](https://g-e-l-w-a-v-e.github.io/demos/2026-12-29-sine-bobs.html): Hundreds of glowing bobs on Lissajous paths, phosphor trails. Seeded, standalone, zero external assets.
+- [Notification Rain — DEMO DROP #010](https://g-e-l-w-a-v-e.github.io/demos/2026-12-30-notification-rain.html): Notifications rain and pile up. Swipe / tap to dismiss. Seeded, standalone, zero external assets.
+- [Fireworks Raster — DEMO DROP #011](https://g-e-l-w-a-v-e.github.io/demos/2026-12-31-fireworks-raster.html): Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded, standalone, zero external assets.
 
 ## Map
