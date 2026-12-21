@@ -36,4 +36,18 @@
 - [Fireworks Raster — DEMO DROP #011](https://g-e-l-w-a-v-e.github.io/demos/2026-12-31-fireworks-raster.html): Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded, standalone, zero external assets.
 
 ## Map
-- [Narcissism — Short Phrases](https://g-e-l-w-a-v-e.github.io/narcissism.html): Mechanisms, not diagnoses. DARVO, gaslighting, triangulation, shame, status, boundaries, evidence standards.
+
+## Narcissism
+- [Narcissism — Short Phrases](https://g-e-l-w-a-v-e.github.io/narcissism.html): Index of mechanism pages.
+- [Grandiose Narcissism](https://g-e-l-w-a-v-e.github.io/narcissism/grandiose-narcissism.html): Status displayed. Doubt outsourced.
+- [Vulnerable Narcissism](https://g-e-l-w-a-v-e.github.io/narcissism/vulnerable-narcissism.html): Status defended. Resentment archived.
+- [DARVO](https://g-e-l-w-a-v-e.github.io/narcissism/darvo.html): Deny the act. Attack the witness. Inherit the victim role.
+- [Gaslighting](https://g-e-l-w-a-v-e.github.io/narcissism/gaslighting.html): Deny the record until memory negotiates.
+- [Triangulation](https://g-e-l-w-a-v-e.github.io/narcissism/triangulation.html): Two people, one ventriloquist.
+- [Projection](https://g-e-l-w-a-v-e.github.io/narcissism/projection.html): Accuse first. Confess by description.
+- [Scapegoating](https://g-e-l-w-a-v-e.github.io/narcissism/scapegoating.html): Group cohesion, bought with one person's reputation.
+- [Hoovering](https://g-e-l-w-a-v-e.github.io/narcissism/hoovering.html): The door reopens only when control is lost.
+- [Silent Treatment](https://g-e-l-w-a-v-e.github.io/narcissism/silent-treatment.html): Absence, used as leverage.
+- [Shame and Status](https://g-e-l-w-a-v-e.github.io/narcissism/shame-and-status.html): Correction arrives as attack when shame runs security.
+- [Boundaries](https://g-e-l-w-a-v-e.github.io/narcissism/boundaries.html): Disengagement is not defeat. It is removing access.
+- [Evidence Standards](https://g-e-l-w-a-v-e.github.io/narcissism/evidence-standards.html): Observed. Reported. Interpreted. Speculated. Keep them separate.
