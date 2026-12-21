@@ -1,6 +1,8 @@
 # GELWAVE
 > AI prompts and Linux snippets, 1985 terminal style.
 
+- [Home](https://g-e-l-w-a-v-e.github.io/): Prompt/snippet garden, FDE skills.
+
 ## Posts
 - [Truth, Cold and Complete — AI Prompt](https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html): A system prompt that forces evidence-first, unsentimental answers.
 - [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five shell snippets from 15 years of Linux.
