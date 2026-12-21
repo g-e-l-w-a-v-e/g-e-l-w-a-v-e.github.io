@@ -28,3 +28,4 @@
 
 ## Map
 - [Windeck 51570 — Offline Map](https://g-e-l-w-a-v-e.github.io/windeck-map.html): Clickable OpenStreetMap snapshot of Windeck, 17,191 buildings, 5,602 road segments, 2,183 POIs, single offline HTML file, ODbL.
+- [Crypto Coaster](https://g-e-l-w-a-v-e.github.io/crypto-coaster.html): Rollercoaster diorama on live crypto price charts, 2D + 3D ego, auto-updating.
