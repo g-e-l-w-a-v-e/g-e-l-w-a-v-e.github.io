@@ -34,7 +34,7 @@ select{flex:1;font:inherit;font-size:11px;background:var(--pn);color:var(--tx);b
 <option value="LINK">⬡ Chainlink</option><option value="LTC">Ł Litecoin</option></select>
 <select id="tf" aria-label="Timeframe"><option value="900">15m · ~3 days</option><option value="3600">1h · 12 days</option>
 <option value="21600" selected>6h · 75 days</option><option value="86400">1d · 300 days</option></select></div>
-<div class="row"><button id="go">▶ RIDE</button><button id="view" class="on">3D EGO</button><button id="view2">2D SIDE</button></div>
+<div class="row"><button id="go">⏸ PAUSE</button><button id="view" class="on">3D EGO</button><button id="view2">2D SIDE</button></div>
 <div class="row"><button id="slow">🐢 SLOW</button><button id="fast">🚀 FAST</button><button id="snd">🔇 SOUND</button><button id="fs">⛶ FULL</button></div>
 <div id="st">drag = look around · wheel/pinch = speed · auto-refresh 60s</div>
 </div>
@@ -88,7 +88,7 @@ function buildTrack(){
   pos=Math.min(pos,pts.length-2);
 }
 const at=u=>{const f=u*(pts.length-1),i=Math.min(pts.length-2,Math.floor(f)),t=f-i,a=pts[i],b=pts[i+1];
-  return{h:a.h+(b.h-a.h)*t,p:a.p+(b.p-a.p)*t,t:a.t+(b.t-a.t)*t,slope:(b.h-a.h)* (pts.length-1)}};
+  return{h:a.h+(b.h-a.h)*t,p:a.p+(b.p-a.p)*t,t:a.t+(b.t-a.t)*t,slope:(b.h-a.h)*6}};
 
 /* ---------- ride state ---------- */
 let mode='3d',riding=true,pos=0,speedMul=1,lookX=0,lookY=0,sndOn=false,AC=null,t0=performance.now();
@@ -97,7 +97,7 @@ function step(dt){
   if(!pts.length||!riding)return;
   const cur=at(pos/(pts.length-1));
   // physics flavour: downhill accelerates, uphill bleeds speed; volatility scales everything
-  const grav=1-cur.slope*0.55;
+  const grav=1-cur.slope*4;
   const v=BASE()*speedMul*Math.max(.35,Math.min(2.6,grav));
   pos+=v*dt*8;
   if(pos>=pts.length-1){pos=0;flash('🏁 END OF CHART — looping to the start');}
@@ -156,7 +156,7 @@ function draw2D(now){
     x.fillStyle='#222';[-11,11].forEach(dx=>{x.beginPath();x.arc(dx,2,5,0,7);x.fill()});
     x.fillStyle=col;x.fillRect(-19,-13,38,12);x.fillStyle='#0006';x.fillRect(-19,-5,38,4);
     x.fillStyle='#fff';x.font='bold 11px monospace';x.fillText(COINS[coin].sym,-4,-3);
-    [-11,0,11].forEach((dx,i)=>{const bob=Math.sin(now/140+i*2)*1.6,up=cur.slope<-.25;
+    [-11,0,11].forEach((dx,i)=>{const bob=Math.sin(now/140+i*2)*1.6,up=cur.slope<-.04;
       x.fillStyle=['#f1c7a0','#a8703f','#fadcc0'][i];x.beginPath();x.arc(dx,-19+bob,5,0,7);x.fill();
       x.strokeStyle='#333';x.lineWidth=2.4;x.beginPath();
       x.moveTo(dx-3,-14+bob);x.lineTo(dx-7,up?-26+bob:-11+bob);x.moveTo(dx+3,-14+bob);x.lineTo(dx+7,up?-26+bob:-11+bob);x.stroke()});
@@ -171,7 +171,9 @@ function draw3D(now){
   const sx=W*.78+lookX*-30,sy=H*.15;x.fillStyle=day>.5?'#ffd23f':'#f4f4ea';x.beginPath();x.arc(sx,sy,24,0,7);x.fill();
   if(day<=.5){x.fillStyle='#fff';for(let i=0;i<90;i++)x.fillRect(hash(i)*W,hash(i+55)*H*.55,2,2)}
   clouds(pos*3,.8);
-  const horizon=H*.52+lookY*40+cur.slope*H*.05;
+  // pitch follows the slope, clamped so the track never leaves the frame
+  const pitch=Math.max(-.12,Math.min(.12,cur.slope*1.4));
+  const horizon=H*(.47+pitch)+lookY*36;
   // distant mountains
   x.fillStyle=day>.5?'#5a6fa8':'#2c2c5a';x.beginPath();x.moveTo(0,horizon);
   for(let px=0;px<=W;px+=10)x.lineTo(px,horizon-Math.abs(Math.sin(px*.006+pos*.002))*H*.20-8);
@@ -179,33 +181,40 @@ function draw3D(now){
   // ground plane
   const gg=x.createLinearGradient(0,horizon,0,H);gg.addColorStop(0,day>.5?'#3f9e5a':'#17402a');gg.addColorStop(1,day>.5?'#256b3a':'#0d2a1a');
   x.fillStyle=gg;x.fillRect(0,horizon,W,H-horizon);
-  // project track segments ahead: pseudo-3D, height = price
+  // project track segments ahead: pseudo-3D, height = price.
+  // persp is 1 at the cart and ~0.13 at the far end; every size derives
+  // from it (clamped by construction), so near objects can't fill the screen.
   const SEG=90,span=.16,camH=cur.h,proj=[];
   for(let i=0;i<=SEG;i++){const uu=Math.min(1,u+span*i/SEG),p=at(uu),z=i/SEG;
-    const scale=1/(0.06+z*2.6),sx2=W/2+lookX*-W*.25+Math.sin((uu-u)*40)*0; // centred, curve via height diff
-    const sy2=horizon+(camH-p.h)*H*.55*scale+ (z*z)*H*.34;
-    proj.push({x:sx2,y:sy2,scale,p,uu,z})}
-  // side scenery: trees/lamps/signs anchored to segments (draw far->near)
-  for(let i=SEG;i>2;i-=3){const s=proj[i],side=hash(Math.floor(s.uu*400))>.5?1:-1;
-    const tx=s.x+side*(70*s.scale+26),ty=s.y+30*s.scale,ts=26*s.scale;
-    if(ts>2){x.fillStyle='#5a3a1e';x.fillRect(tx-1.5*s.scale,ty-ts*.4,3*s.scale,ts*.4);
+    const persp=1/(1+z*6.5);
+    const dh=Math.max(-.38,Math.min(.38,p.h-camH));
+    const yBase=horizon+(H*1.04-horizon)*persp;
+    proj.push({x:W/2+lookX*-W*.22,y:yBase-dh*H*1.25*persp,scale:persp,p,uu,z,gy:yBase+H*.05*persp})}
+  // side scenery: trees anchored to segments, kept clear of the track (far->near)
+  for(let i=SEG;i>8;i-=3){const s=proj[i],side=hash(Math.floor(s.uu*400))>.5?1:-1;
+    const ts=H*.30*s.scale,tx=s.x+side*(W*.46*s.scale+ts*.55+14),ty=s.gy+ts*.15;
+    if(ts>3&&tx>-ts&&tx<W+ts){x.fillStyle='#5a3a1e';x.fillRect(tx-2*s.scale,ty-ts*.4,4*s.scale,ts*.4);
       x.fillStyle=day>.5?'#1f7a3a':'#0f4a24';x.beginPath();x.moveTo(tx,ty-ts);x.lineTo(tx-ts*.45,ty-ts*.3);x.lineTo(tx+ts*.45,ty-ts*.3);x.fill()}}
-  // supports
+  // supports down to the ground line
   x.strokeStyle='#6b4a2b';
-  for(let i=SEG;i>0;i-=4){const s=proj[i];x.lineWidth=Math.max(1,4*s.scale);
-    x.beginPath();x.moveTo(s.x-26*s.scale,s.y+8*s.scale);x.lineTo(s.x-30*s.scale,H);x.moveTo(s.x+26*s.scale,s.y+8*s.scale);x.lineTo(s.x+30*s.scale,H);x.stroke()}
+  for(let i=SEG;i>2;i-=4){const s=proj[i],off=W*.33*s.scale+3;x.lineWidth=Math.max(1,7*s.scale);
+    const gy=Math.min(H,Math.max(s.gy,s.y+16*s.scale));
+    x.beginPath();x.moveTo(s.x-off,s.y+6*s.scale);x.lineTo(s.x-off*1.06,gy);
+    x.moveTo(s.x+off,s.y+6*s.scale);x.lineTo(s.x+off*1.06,gy);x.stroke()}
   // ties
-  for(let i=SEG;i>0;i-=2){const s=proj[i],w=30*s.scale;x.fillStyle=i%4?'#8a5a3b':'#6b4a2b';
-    x.fillRect(s.x-w,s.y+6*s.scale,w*2,Math.max(1,4*s.scale))}
-  // rails as filled ribbons far->near
-  for(const off of[-26,26]){for(let i=SEG;i>0;i--){const a=proj[i],b=proj[i-1];
-    x.strokeStyle=col;x.lineWidth=Math.max(1.5,5*b.scale);x.beginPath();
-    x.moveTo(a.x+off*a.scale,a.y+4*a.scale);x.lineTo(b.x+off*b.scale,b.y+4*b.scale);x.stroke()}}
+  for(let i=SEG;i>0;i-=2){const s=proj[i],w=W*.40*s.scale+4;x.fillStyle=i%4?'#8a5a3b':'#6b4a2b';
+    x.fillRect(s.x-w,s.y+5*s.scale,w*2,Math.max(1,7*s.scale))}
+  // rails as ribbons far->near
+  for(const side of[-1,1]){for(let i=SEG;i>0;i--){const a=proj[i],b=proj[i-1];
+    x.strokeStyle=col;x.lineWidth=Math.max(1.5,8*b.scale);x.beginPath();
+    x.moveTo(a.x+side*(W*.33*a.scale+3),a.y+3*a.scale);
+    x.lineTo(b.x+side*(W*.33*b.scale+3),b.y+3*b.scale);x.stroke()}}
   // price signposts ahead
-  for(let i=18;i<SEG;i+=24){const s=proj[i];if(s.scale<.25)continue;
-    x.fillStyle='#000b';const label=fmt$(s.p.p);x.font=`bold ${Math.max(9,15*s.scale)}px monospace`;
-    const w=x.measureText(label).width+10;x.fillRect(s.x+34*s.scale,s.y-34*s.scale,w,20*s.scale+6);
-    x.fillStyle=col;x.fillText(label,s.x+39*s.scale,s.y-18*s.scale)}
+  for(let i=20;i<SEG;i+=24){const s=proj[i];if(s.scale<.18)continue;
+    x.fillStyle='#000b';const label=fmt$(s.p.p);x.font=`bold ${Math.max(9,34*s.scale)}px monospace`;
+    const w=x.measureText(label).width+10,sx3=s.x+W*.36*s.scale+10;
+    x.fillRect(sx3,s.y-30*s.scale-8,w,26*s.scale+8);
+    x.fillStyle=col;x.fillText(label,sx3+5,s.y-8*s.scale-2)}
   // cart nose + hands + speed lines
   const v=BASE()*speedMul;
   if(v>1.5){x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;
@@ -221,7 +230,7 @@ function draw3D(now){
   hud(cur,u);
 }
 function hud(cur,u){
-  const d=new Date(cur.t),dir=cur.slope>.08?'▲ CLIMBING':cur.slope<-.08?'▼ DROPPING!':'➡ CRUISING';
+  const d=new Date(cur.t),dir=cur.slope>.012?'▲ CLIMBING':cur.slope<-.012?'▼ DROPPING!':'➡ CRUISING';
   $('hud').innerHTML=`<b>${coin}</b> ${fmt$(cur.p)} · ${dir}<br>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${(u*100).toFixed(0)}% of chart · vol ${(vol*100).toFixed(2)}%${flashT>0?'<br><b>'+flashMsg+'</b>':''}`;
 }
 
@@ -237,7 +246,7 @@ function audio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioCont
 function wind(v,slope){if(!AC)return;windGain.gain.value=Math.min(.16,v*.05);
   const now=performance.now();
   if(now-lastClick>420/Math.max(.4,v)){lastClick=now;
-    const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=slope<-.2?180:120;
+    const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=slope<-.04?180:120;
     g.gain.setValueAtTime(.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.05);
     o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.06)}}
 
