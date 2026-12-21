@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Copper Dawn — DEMO DROP #001 | GELWAVE</title>
+<meta name="description" content="DEMO DROP #001: Copper Dawn. An old-school demoscene micro-demo in one HTML file — plasma, copper bars, starfield warp, sine scroller and a chiptune synth. No external assets.">
+<link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/demos/2026-12-21-copper-dawn.html">
+<meta property="og:title" content="Copper Dawn — DEMO DROP #001">
+<meta property="og:description" content="Plasma, copper bars, starfield warp, sine scroller, chiptune. One HTML file, zero external assets.">
+<meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/demos/2026-12-21-copper-dawn.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Copper Dawn — DEMO DROP #001","url":"https://g-e-l-w-a-v-e.github.io/demos/2026-12-21-copper-dawn.html","datePublished":"2026-12-21","genre":"demoscene","author":{"@type":"Person","name":"gelwave"}}</script>
+<style>
+:root{color-scheme:dark;--ink:#fdf6e3;--dim:#93a1a1;--ac:#ffcf3f;--cy:#2aa198;--pn:rgba(0,20,28,.78);--ln:#175263}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
+#crt{position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+header{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.tag{background:var(--pn);border:1px solid var(--ln);padding:8px 10px;line-height:1.35;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.tag b{color:var(--ac);letter-spacing:.08em;font-size:13px}
+.tag span{display:block;color:var(--dim);font-size:10px;letter-spacing:.14em}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+button,a.btn{font:inherit;font-size:11px;letter-spacing:.08em;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-bottom:3px solid var(--ln);padding:10px 11px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:active{transform:translateY(2px);border-bottom-width:1px}
+button.on{color:#002b36;background:var(--ac);border-color:#8a6a00}
+#hint{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--pn);border:1px solid var(--ln);color:var(--dim);font-size:10px;letter-spacing:.12em;padding:7px 10px;white-space:nowrap;pointer-events:none}
+#fps{position:fixed;z-index:5;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 44px);color:var(--cy);font-size:10px;pointer-events:none;text-shadow:1px 1px #000}
+#info{position:fixed;z-index:6;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 52px);max-width:620px;margin:auto;background:rgba(0,26,36,.94);border:1px solid var(--ln);padding:14px;line-height:1.55;font-size:13px;display:none;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+#info.open{display:block}
+#info h1{font-size:16px;color:var(--ac);margin-bottom:6px;letter-spacing:.06em}
+#info p{color:#c8d3d3;margin:6px 0}
+#info a{color:var(--cy)}
+body.hideui header,body.hideui #hint,body.hideui #fps{display:none}
+@media(max-width:560px){.tag span{display:none}button,a.btn{padding:9px 8px;font-size:10px}#hint{font-size:9px;max-width:94vw;overflow:hidden;text-overflow:ellipsis}}
+</style></head><body>
+<canvas id="c" aria-label="Copper Dawn demoscene animation: plasma, copper bars, starfield and sine scroller"></canvas>
+<div id="crt"></div><div id="vig"></div>
+<header>
+  <div class="tag"><b>▓ DEMO DROP #001</b><span>COPPER DAWN · 2026-12-21 · OLD-SCHOOL</span></div>
+  <nav aria-label="Demo controls">
+    <button id="snd" type="button">♪ SOUND</button>
+    <button id="fx" type="button">FX: DAWN</button>
+    <button id="warp" type="button">WARP</button>
+    <button id="pause" type="button">II</button>
+    <button id="infoBtn" type="button">INFO</button>
+    <a class="btn" href="index.html">ALL DEMOS</a>
+  </nav>
+</header>
+<section id="info" aria-label="About this demo">
+  <h1>Copper Dawn</h1>
+  <p>The first DEMO DROP: a love letter to the Amiga/C64 era, built as one standalone HTML file with zero external assets. A low-resolution plasma field, raster copper bars, a parallax starfield, a perspective checker floor and a sine-wave scroller — every pixel computed live.</p>
+  <p><strong>Controls:</strong> drag to bend the plasma and steer the stars · hold to warp · ♪ starts the chiptune synth · FX cycles palettes · H hides the UI for screenshots · double-tap for fullscreen.</p>
+  <p>DEMO DROP ships one micro-demo a day, alternating old-school demoscene and Gen Z styles. <a href="index.html">All demos</a> · <a href="backlog.html">30-day backlog</a> · <a href="../">GELWAVE home</a></p>
+</section>
+<div id="fps"></div>
+<div id="hint">DRAG = BEND · HOLD = WARP · ♪ = CHIPTUNE · H = HIDE UI</div>
+<noscript><p style="position:fixed;inset:auto 1rem 4rem 1rem;z-index:9;background:#002b36;padding:1rem">Copper Dawn needs JavaScript — the whole demo is computed live in your browser.</p></noscript>
+<script>
+'use strict';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPEED=reduced?0.22:1;
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+
+/* ---------- palettes ---------- */
+const PALETTES=[
+ {name:'DAWN', stops:[[0,16,38],[0,64,84],[18,120,110],[242,166,60],[255,214,90],[255,244,214]]},
+ {name:'C64',  stops:[[10,10,40],[52,40,140],[104,84,200],[160,140,240],[210,200,255],[255,255,255]]},
+ {name:'AMIGA',stops:[[16,0,32],[90,10,80],[200,40,90],[245,110,50],[255,190,70],[255,240,200]]},
+ {name:'MATRIX',stops:[[0,8,0],[0,40,10],[0,110,35],[40,220,90],[170,255,190],[245,255,245]]}
+];
+let palIdx=0;
+function palColor(p,t){ // t 0..1 -> [r,g,b]
+  t=Math.max(0,Math.min(1,t));const s=p.stops,x=t*(s.length-1),i=Math.min(s.length-2,Math.floor(x)),f=x-i;
+  return [0,1,2].map(k=>Math.round(s[i][k]+(s[i+1][k]-s[i][k])*f));
+}
+const css=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+
+/* ---------- plasma (low-res, scaled up pixelated) ---------- */
+const PW=160,PH=100,plasma=document.createElement('canvas');plasma.width=PW;plasma.height=PH;
+const pctx=plasma.getContext('2d'),pimg=pctx.createImageData(PW,PH);
+let hueBend=0;
+function drawPlasma(t){
+  const d=pimg.data,p=PALETTES[palIdx];
+  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){
+    const u=x/PW-.5,v=y/PH-.5;
+    let n=Math.sin(x*.11+t*1.4)+Math.sin(y*.13-t*1.1)
+         +Math.sin((x+y)*.07+t*.8)
+         +Math.sin(Math.hypot(u,v)*14-t*2.2+hueBend*6)
+         +Math.sin(Math.atan2(v,u)*3+t*.6+hueBend*3);
+    const c=palColor(p,(n/5+1)/2),i=(y*PW+x)*4;
+    d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;
+  }
+  pctx.putImageData(pimg,0,0);
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(plasma,0,0,W,H);
+}
+
+/* ---------- starfield ---------- */
+const stars=Array.from({length:240},()=>({a:Math.random()*6.283,r:Math.random(),s:.35+Math.random()}));
+let warpBoost=0,steerX=0,steerY=0;
+function drawStars(dt,t){
+  const cx=W/2+steerX*W*.16,cy=H*.42+steerY*H*.12,maxR=Math.hypot(W,H)/2;
+  ctx.lineCap='round';
+  for(const st of stars){
+    st.r+=dt*(.05+warpBoost*.85)*st.s*SPEED;
+    if(st.r>1){st.r=.02;st.a=Math.random()*6.283}
+    const r0=st.r*maxR,r1=Math.max(0,r0-(2+warpBoost*46*st.r)*st.s);
+    const x0=cx+Math.cos(st.a)*r0,y0=cy+Math.sin(st.a)*r0*.72;
+    const x1=cx+Math.cos(st.a)*r1,y1=cy+Math.sin(st.a)*r1*.72;
+    ctx.strokeStyle=`rgba(255,250,230,${.25+st.r*.75})`;
+    ctx.lineWidth=st.r*2.4*st.s;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x0,y0);ctx.stroke();
+  }
+}
+
+/* ---------- copper bars ---------- */
+function drawCopper(t){
+  const p=PALETTES[palIdx],bars=7,cy=H*.34;
+  for(let i=0;i<bars;i++){
+    const y=cy+Math.sin(t*1.5+i*.85)*H*.11+(i-bars/2)*10;
+    const h=15+Math.sin(t*2.3+i)*4,g=ctx.createLinearGradient(0,y-h/2,0,y+h/2);
+    const c1=palColor(p,.25+i*.1),c2=palColor(p,.95),c3=palColor(p,.2+i*.08);
+    g.addColorStop(0,css(c1));g.addColorStop(.5,css(c2));g.addColorStop(1,css(c3));
+    ctx.globalAlpha=.82;ctx.fillStyle=g;ctx.fillRect(0,y-h/2,W,h);ctx.globalAlpha=1;
+  }
+}
+
+/* ---------- checker floor ---------- */
+function drawFloor(t){
+  const horizon=H*.74,p=PALETTES[palIdx];
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,horizon,W,H-horizon);
+  const rows=9,cols=14,off=(t*.9)%1;
+  for(let r=0;r<rows;r++){
+    const z0=(r+off)/rows,z1=(r+1+off)/rows;
+    const y0=horizon+Math.pow(z0,2.1)*(H-horizon),y1=horizon+Math.pow(z1,2.1)*(H-horizon);
+    for(let cix=0;cix<cols;cix++){
+      if((r+cix)%2)continue;
+      const spread=z=>W*(.18+z*1.15);
+      const x0=W/2-spread(z0)/2+spread(z0)*cix/cols,x1=W/2-spread(z0)/2+spread(z0)*(cix+1)/cols;
+      const x2=W/2-spread(z1)/2+spread(z1)*(cix+1)/cols,x3=W/2-spread(z1)/2+spread(z1)*cix/cols;
+      ctx.fillStyle=css(palColor(p,.28+z0*.55));
+      ctx.globalAlpha=.5+z0*.5;
+      ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.lineTo(x2,y1);ctx.lineTo(x3,y1);ctx.closePath();ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+  const g=ctx.createLinearGradient(0,horizon,0,H);
+  g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.35,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');
+  ctx.fillStyle=g;ctx.fillRect(0,horizon,W,H-horizon);
+}
+
+/* ---------- logo ---------- */
+function drawLogo(t){
+  const size=Math.min(W*.155,118),y=H*.34+Math.sin(t*1.5)*8;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font=`900 ${size}px ui-monospace,Menlo,Consolas,monospace`;
+  const g=ctx.createLinearGradient(0,y-size/2,0,y+size/2);
+  g.addColorStop(0,'#fffbe8');g.addColorStop(.42,'#ffcf3f');g.addColorStop(.55,'#8a4b00');g.addColorStop(.72,'#ffd76a');g.addColorStop(1,'#fff3c4');
+  ctx.lineWidth=size*.14;ctx.strokeStyle='rgba(20,0,40,.9)';ctx.lineJoin='round';
+  ctx.strokeText('GELWAVE',W/2,y+size*.06);
+  ctx.fillStyle=g;ctx.fillText('GELWAVE',W/2,y);
+  ctx.font=`700 ${Math.max(11,size*.17)}px ui-monospace,Menlo,monospace`;
+  ctx.fillStyle='#fdf6e3';ctx.shadowColor='#000';ctx.shadowBlur=6;
+  ctx.fillText('· D E M O   D R O P ·',W/2,y+size*.72);
+  ctx.shadowBlur=0;
+}
+
+/* ---------- sine scroller ---------- */
+const MSG='+++ GREETINGS, TRAVELLER +++ DEMO DROP NUMBER ONE +++ COPPER DAWN +++ PLASMA + COPPER BARS + STARFIELD + CHECKER FLOOR, ALL COMPUTED LIVE IN ONE HTML FILE +++ ZERO EXTERNAL ASSETS +++ DRAG TO BEND REALITY, HOLD TO WARP +++ PRESS SOUND FOR THE CHIPTUNE +++ A NEW MICRO-DEMO EVERY DAY: OLD-SCHOOL ON ODD DAYS, GEN Z ON EVEN DAYS +++ RESPECT TO EVERYONE WHO EVER WAITED FOR A TAPE TO LOAD +++ GELWAVE 2026 +++   ';
+let scrollX=0;
+function drawScroller(dt,t){
+  const size=Math.max(17,Math.min(W*.045,34));
+  ctx.font=`900 ${size}px ui-monospace,Menlo,Consolas,monospace`;
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  const cw=size*.62,total=MSG.length*cw;
+  scrollX=(scrollX+dt*size*5.2*SPEED)%total;
+  const baseY=H*.665,p=PALETTES[palIdx];
+  for(let i=0;i<MSG.length;i++){
+    const x=W-scrollX+i*cw;
+    if(x<-cw||x>W+cw)continue;
+    const y=baseY+Math.sin(t*3.2+i*.42)*size*.42;
+    ctx.fillStyle='rgba(0,0,0,.85)';ctx.fillText(MSG[i],x+2,y+3);
+    ctx.fillStyle=css(palColor(p,.72+.28*Math.sin(t*2+i*.3)));
+    ctx.fillText(MSG[i],x,y);
+  }
+}
+
+/* ---------- chiptune ---------- */
+let AC=null,sndOn=false,seqTimer=null,step=0;
+const BPM=142,STEP=60/BPM/2; // 8th notes
+const LEAD=[57,0,60,64, 67,64,60,0, 65,0,69,72, 69,65,64,0, 57,0,60,64, 67,72,69,64, 62,0,59,62, 64,0,0,0];
+const BASS=[33,33,45,33, 36,36,48,36, 29,29,41,29, 31,31,43,31];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(freq,dur,type,vol,when=0,slideTo=null){
+  const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+when;
+  o.type=type;o.frequency.setValueAtTime(freq,t0);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+dur+.02);
+}
+function noise(dur,vol,hp){
+  const n=Math.floor(AC.sampleRate*dur),buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  const src=AC.createBufferSource();src.buffer=buf;
+  const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;
+  const g=AC.createGain();g.gain.value=vol;
+  src.connect(f).connect(g).connect(AC.destination);src.start();
+}
+function seqTick(){
+  const s=step%32;
+  if(LEAD[s]){tone(mf(LEAD[s]),STEP*.92,'square',.045);tone(mf(LEAD[s]+12),STEP*.5,'square',.012);}
+  if(s%2===0)tone(mf(BASS[(s/2)%16]),STEP*1.7,'triangle',.11);
+  if(s%4===0)tone(120,STEP*.9,'sine',.22,0,42);          // kick
+  if(s%4===2)noise(STEP*.7,.06,1800);                     // snare-ish
+  noise(STEP*.32,s%2?.018:.03,6500);                      // hat
+  step++;
+}
+function setSound(on){
+  sndOn=on;document.getElementById('snd').classList.toggle('on',on);
+  document.getElementById('snd').textContent=on?'♪ ON':'♪ SOUND';
+  if(on){
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    step=0;seqTick();seqTimer=setInterval(seqTick,STEP*1000);
+  }else if(seqTimer){clearInterval(seqTimer);seqTimer=null;}
+}
+
+/* ---------- interaction ---------- */
+let paused=false,holding=false,dragging=false,lastPX=0,lastPY=0,downAt=0,moved=0;
+cv.addEventListener('pointerdown',e=>{dragging=true;holding=true;moved=0;downAt=performance.now();lastPX=e.clientX;lastPY=e.clientY;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const dx=e.clientX-lastPX,dy=e.clientY-lastPY;moved+=Math.abs(dx)+Math.abs(dy);
+  hueBend+=dx*.004;steerX=Math.max(-1,Math.min(1,steerX+dx/W*2.2));steerY=Math.max(-1,Math.min(1,steerY+dy/H*2.2));
+  lastPX=e.clientX;lastPY=e.clientY;
+});
+const endPointer=()=>{dragging=false;holding=false};
+cv.addEventListener('pointerup',endPointer);cv.addEventListener('pointercancel',endPointer);
+cv.addEventListener('dblclick',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+const warpBtn=document.getElementById('warp');
+warpBtn.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;warpBtn.classList.add('on')});
+addEventListener('pointerup',()=>{if(!dragging){holding=false;warpBtn.classList.remove('on')}});
+document.getElementById('snd').onclick=()=>setSound(!sndOn);
+document.getElementById('fx').onclick=e=>{palIdx=(palIdx+1)%PALETTES.length;e.target.textContent='FX: '+PALETTES[palIdx].name};
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶':'II';e.target.classList.toggle('on',paused)};
+document.getElementById('infoBtn').onclick=()=>document.getElementById('info').classList.toggle('open');
+addEventListener('keydown',e=>{
+  if(e.key===' '){e.preventDefault();document.getElementById('pause').click()}
+  else if(e.key==='s'||e.key==='S')setSound(!sndOn);
+  else if(e.key==='f'||e.key==='F')document.getElementById('fx').click();
+  else if(e.key==='h'||e.key==='H')document.body.classList.toggle('hideui');
+  else if(e.key==='i'||e.key==='I')document.getElementById('info').classList.toggle('open');
+});
+
+/* ---------- main loop ---------- */
+let last=performance.now(),t=0,fpsN=0,fpsT=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  fpsN++;fpsT+=dt;
+  if(fpsT>=.5){document.getElementById('fps').textContent=Math.round(fpsN/fpsT)+' FPS · '+PALETTES[palIdx].name;fpsN=0;fpsT=0}
+  if(paused)return;
+  t+=dt*SPEED;
+  warpBoost+= ((holding?1:0)-warpBoost)*Math.min(1,dt*4);
+  steerX*=.995;steerY*=.995;
+  drawPlasma(t);
+  ctx.fillStyle='rgba(0,8,18,.34)';ctx.fillRect(0,0,W,H);
+  drawStars(dt,t);
+  drawCopper(t);
+  drawFloor(t);
+  drawLogo(t);
+  drawScroller(dt,t);
+}
+requestAnimationFrame(frame);
+</script></body></html>
