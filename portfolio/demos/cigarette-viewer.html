@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080a">
 <title>Cigarette Viewer — Procedural Raymarched Demo | GELWAVE</title>
-<meta name="description" content="Cigarette Viewer: a procedural cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind, gusts and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets, mobile-first.">
+<meta name="description" content="Cigarette Viewer: a procedural cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind, gusts, humidity, optional ashtray with accumulating ash and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets, mobile-first.">
 <link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cigarette Viewer — Procedural Raymarched Demo | GELWAVE">
 <meta name="twitter:description" content="Procedural cigarette, analytic ray intersection. 8 brands, seeded burn, smoke, wind. Standalone, mobile-first.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind, gusts and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind, gusts, humidity, optional ashtray with accumulating ash and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets."}</script>
 <style>
   :root{--bg:#08080a;--panel-bg:rgba(18,18,22,.94);--panel-border:rgba(255,255,255,.09);--text:#e8e6e1;--muted:#9a978f;--accent:#ff7a2e}
   *{box-sizing:border-box}
@@ -143,6 +143,10 @@
     <input type="range" id="s-windstr" min="0" max="2" step="0.01" value="0.80">
   </div>
   <button class="toggle-row" id="t-gusts" type="button" role="switch" aria-checked="false"><span>Gusts</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <div class="control-group">
+    <div class="control-label"><label for="s-humidity">Humidity</label><span class="control-value" id="v-humidity">45%</span></div>
+    <input type="range" id="s-humidity" min="0" max="1" step="0.01" value="0.45">
+  </div>
   <div class="divider"></div>
   <div class="section-title">Render</div>
   <div class="control-group">
@@ -150,6 +154,13 @@
     <input type="range" id="s-exp" min="0.4" max="2.5" step="0.01" value="1.05">
   </div>
   <button class="toggle-row" id="t-ash" type="button" role="switch" aria-checked="true"><span>Ash Displacement</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <button class="toggle-row" id="t-tray" type="button" role="switch" aria-checked="false"><span>Ashtray</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <div class="control-group" style="margin-top:10px">
+    <div class="control-label"><span id="tray-style-label">Ashtray Style</span></div>
+    <div class="segmented" id="tray-style-seg" role="group" aria-labelledby="tray-style-label">
+      <button data-style="0" type="button" aria-pressed="true">Glass</button><button data-style="1" type="button" aria-pressed="false">Ceramic</button><button data-style="2" type="button" aria-pressed="false">Metal</button><button data-style="3" type="button" aria-pressed="false">Stone</button>
+    </div>
+  </div>
   <button class="toggle-row" id="t-rotate" type="button" role="switch" aria-checked="false"><span>Auto-Rotate</span><span class="toggle-switch" aria-hidden="true"></span></button>
   <div class="control-group" style="margin-top:14px">
     <div class="control-label"><span id="quality-label">Quality</span></div>
@@ -226,7 +237,10 @@ const cfg = {
   rim: numParam('rim', 0.5, 0, 1),
   autoBurn: params.get('autoburn') === '1',
   speed: numParam('speed', 1, 0.1, 240), /* QA accelerator, 1 = real time */
-  wind: false, windAngle: 0, windStrength: 0.8, gusts: false,
+  wind: params.get('wind') === '1', windAngle: numParam('winddir', 0, 0, 360),
+  windStrength: numParam('windstr', 0.8, 0, 2), gusts: params.get('gusts') === '1',
+  humidity: numParam('humidity', 0.45, 0, 1),
+  tray: params.get('ashtray') === '1', trayStyle: Math.round(numParam('traystyle', 0, 0, 3)),
   seed: Number.isFinite(seedParam) ? seedParam : Math.random() * 100
 };
 /* Scale is relative to CSS pixels. The old medium (0.75 x DPR 2 = 1.5x CSS)
@@ -276,6 +290,7 @@ function setAutoBurn(on){
   if (on){
     if (cfg.burn >= BURN_MAX - 0.001 || cfg.burn < BURN_START){
       cfg.burn = BURN_START; autoState.alive = 0; /* lighting moment */
+      resetEnv(true);
       toast('Lit \u2014 auto-burn ~5 min.');
     } else autoState.alive = 1;
     autoState.finished = false;
@@ -333,8 +348,292 @@ function forcePull(){
     window.addEventListener('pointercancel', endDrag);
     bs.addEventListener('input', () => {
       autoState.alive = 1; autoState.finished = false; anchorAuto(); syncBurnUI(true);
+      envState.pile = clamp(cfg.burn * 0.55, 0, 1); envState.lastBurn = cfg.burn;
     });
   }
+}
+
+
+/* ---- Environment simulator: wind/gusts/humidity/pull drive heat, ember
+   front, ash growth/droop/crumble, spark+flake shedding and ash-fall.
+   CPU state -> uniforms; particles are one capped point pass (<=64). ---- */
+const ENV_KIND = 'cig';
+const envState = { time:0, heat:0.55, windEff:0, gustBurst:0, windSide:0,
+  hotDir:[0,1], frontPhase:0, ashLoad:0.45, ashThreshold:0.92, breakPulse:0,
+  crumble:0, pile:0, scatter:0, trayBlend:cfg.tray?1:0, particles:[],
+  spawnAcc:0, flakeAcc:0, lastBurn:cfg.burn, chunkCount:0, sparkCount:0,
+  rng:123456789, settled:0 };
+function envRand(){ envState.rng=(envState.rng*1664525+1013904223)>>>0; return envState.rng/4294967296; }
+function resetEnv(full){
+  envState.ashLoad=0.30; envState.ashThreshold=0.82+envRand()*0.30;
+  envState.breakPulse=0; envState.crumble=0; envState.particles.length=0;
+  if(full){ envState.pile=0; envState.scatter=0; envState.chunkCount=0; envState.settled=0; }
+  envState.lastBurn=cfg.burn;
+}
+function trayTransform(){
+  const b=envState.trayBlend;
+  return { blend:b, tilt:(ENV_KIND==='cig'?-0.10:-0.085)*b,
+    lift:(ENV_KIND==='cig'?0.13:0.155)*b, shiftX:0.01*b,
+    pivotX:ENV_KIND==='cig'?-0.35:-0.38 };
+}
+function objToWorld(p){
+  const tr=trayTransform(), c=Math.cos(tr.tilt), s=Math.sin(tr.tilt);
+  const x=p[0]-tr.pivotX, y=p[1];
+  return [tr.pivotX+tr.shiftX+c*x-s*y, tr.lift+s*x+c*y, p[2]];
+}
+function emberObjPos(){
+  if(ENV_KIND==='cig') return [0.90+( -0.41-0.90)*cfg.burn,0,0];
+  const b=BRANDS[cfg.brandIndex], fresh=0.95*b.len, butt=-0.95*b.len;
+  const buttEnd=butt+(b.tipType>0.5?0.40:0.12);
+  const x=fresh+(buttEnd-fresh)*cfg.burn, t=(x-butt)/Math.max(fresh-butt,0.001);
+  const ph=cfg.seed*0.61803;
+  const cy=b.bend*(Math.sin(ph)*0.23*t*t+Math.cos(ph*1.31)*0.10*t*t*t-0.03*t);
+  const cz=b.bend*(Math.cos(ph*0.83)*0.18*t*t+Math.sin(ph*1.73)*0.09*t*t*t);
+  return [x,cy,cz];
+}
+function tipWorldPos(){
+  const e=emberObjPos(); e[0]+=0.10+0.10*envState.ashLoad; return objToWorld(e);
+}
+function spawnParticle(type, pos, vel, size, life){
+  const cap=64;
+  if(envState.particles.length>=cap){
+    const i=envState.particles.findIndex(p=>p.type!==2);
+    if(i>=0) envState.particles.splice(i,1); else return;
+  }
+  envState.particles.push({type,pos:pos.slice(),vel:vel.slice(),size,life,maxLife:life,
+    seed:envRand()*20,heat:type===0?1:0,settled:0});
+  if(type===0) envState.sparkCount++;
+}
+function triggerChunk(){
+  const tip=tipWorldPos(), tr=trayTransform();
+  const wind=[Math.cos(cfg.windAngle*Math.PI/180),0,Math.sin(cfg.windAngle*Math.PI/180)];
+  spawnParticle(2,tip,[wind[0]*envState.windEff*0.22+0.03,-0.03,wind[2]*envState.windEff*0.22],
+    ENV_KIND==='cig'?0.052:0.068,4.5);
+  for(let i=0;i<5;i++) spawnParticle(1,[tip[0]+(envRand()-0.5)*0.05,tip[1]+(envRand()-0.5)*0.05,tip[2]+(envRand()-0.5)*0.05],
+    [wind[0]*envState.windEff*0.35+(envRand()-0.5)*0.12,envRand()*0.08,wind[2]*envState.windEff*0.35+(envRand()-0.5)*0.12],
+    0.018+envRand()*0.020,2.8);
+  envState.ashLoad=0.20; envState.ashThreshold=0.82+envRand()*0.32;
+  envState.breakPulse=1; envState.crumble=1; envState.chunkCount++;
+}
+function updateEnv(rawDt){
+  const dt=Math.min(rawDt*(cfg.speed>1?Math.min(cfg.speed,20):1),0.25);
+  if(dt<=0) return;
+  envState.time+=dt;
+  const lit=(cfg.burn>0.001&&autoState.alive>0.02)?1:0;
+  const baseWind=cfg.wind?cfg.windStrength:0;
+  let gust=1;
+  if(cfg.gusts){
+    const t=envState.time;
+    gust=0.55+0.85*(0.5+0.5*Math.sin(t*0.55+Math.sin(t*0.23)*3.0));
+    gust+=0.35*Math.max(0,Math.sin(t*1.7+Math.sin(t*0.41)*4.0))**3;
+  }
+  const targetWind=baseWind*gust;
+  envState.windEff+=(targetWind-envState.windEff)*Math.min(1,dt*3.5);
+  envState.gustBurst=cfg.gusts?clamp((gust-0.95)/0.75,0,1):0;
+  const ang=cfg.windAngle*Math.PI/180;
+  envState.windSide=Math.abs(Math.sin(ang))*clamp(envState.windEff,0,1.6);
+  const phase=cfg.seed*0.61803;
+  let hx=Math.cos(phase*2.7), hy=Math.sin(phase*2.7);
+  if(envState.windSide>0.03){ hx=0; hy=-Math.sign(Math.sin(ang)); }
+  const mixK=Math.min(1,dt*(0.6+envState.windSide*1.8));
+  envState.hotDir[0]+=(hx-envState.hotDir[0])*mixK;
+  envState.hotDir[1]+=(hy-envState.hotDir[1])*mixK;
+  /* state stays unnormalized so wind reversal can cross zero; upload normalizes */
+  const axial=Math.cos(ang)*envState.windEff; /* +x flow feeds tip, head-on flares */
+  const heatTarget=lit*clamp(0.52+envState.windEff*0.34+Math.abs(axial)*0.16+
+    autoState.pullEnv*1.25+envState.gustBurst*0.38,0,2.4)*(1-cfg.humidity*0.34);
+  const tau=heatTarget>envState.heat?1.1:3.8; /* thermal lag */
+  envState.heat+=(heatTarget-envState.heat)*Math.min(1,dt/tau);
+  envState.frontPhase+=dt*lit*(0.22+envState.heat*0.85+envState.windEff*0.35);
+  envState.breakPulse=Math.max(0,envState.breakPulse-dt*0.55);
+  envState.crumble=Math.max(0,envState.crumble-dt*0.35);
+  if(lit){
+    const grow=(ENV_KIND==='cig'?1/58:1/98)*(0.35+envState.heat*0.75+
+      autoState.pullEnv*1.5+envState.gustBurst*0.7)*(1-cfg.humidity*0.38);
+    envState.ashLoad+=grow*dt;
+    if(envState.ashLoad>envState.ashThreshold&&
+       (envState.gustBurst>0.45||autoState.pullEnv>0.45||envState.ashLoad>1.16)) triggerChunk();
+  }
+  /* accumulation: burn progress + landed ash; gusts scatter a little */
+  const dBurn=cfg.burn-envState.lastBurn;
+  if(cfg.tray&&dBurn>0) envState.pile=clamp(envState.pile+dBurn*0.85,0,1);
+  envState.lastBurn=cfg.burn;
+  if(cfg.tray){
+    envState.scatter=clamp(envState.scatter+envState.gustBurst*envState.windEff*dt*0.025,0,1);
+    envState.pile=clamp(envState.pile-envState.gustBurst*envState.windEff*dt*0.0015,0,1);
+  }
+  envState.trayBlend+=((cfg.tray?1:0)-envState.trayBlend)*Math.min(1,dt*3.2);
+  if(Math.abs(envState.trayBlend-(cfg.tray?1:0))<0.002) envState.trayBlend=cfg.tray?1:0;
+  /* shedding: sparks in dry/gusty/pull conditions, flakes in gusts/pulls */
+  if(lit){
+    const qScale=cfg.quality==='low'?0.5:cfg.quality==='medium'?0.8:1;
+    const sparkRate=qScale*(envState.gustBurst*envState.windEff*14+autoState.pullEnv*7+
+      Math.max(0,envState.heat-0.9)*3)*(1-cfg.humidity*0.82);
+    envState.spawnAcc+=sparkRate*dt;
+    const tip=tipWorldPos();
+    const wind=[Math.cos(ang),0,Math.sin(ang)];
+    while(envState.spawnAcc>=1){
+      envState.spawnAcc-=1;
+      spawnParticle(0,[tip[0]+(envRand()-0.5)*0.06,tip[1]+(envRand()-0.5)*0.06,tip[2]+(envRand()-0.5)*0.06],
+        [wind[0]*(0.25+envState.windEff*0.55)+(envRand()-0.5)*0.22,0.18+envRand()*0.30,
+         wind[2]*(0.25+envState.windEff*0.55)+(envRand()-0.5)*0.22],
+        0.010+envRand()*0.012,0.45+envRand()*0.8);
+    }
+    const flakeRate=qScale*(envState.gustBurst*envState.windEff*3.2+autoState.pullEnv*1.6);
+    envState.flakeAcc+=flakeRate*dt;
+    while(envState.flakeAcc>=1){
+      envState.flakeAcc-=1;
+      spawnParticle(1,tip,[wind[0]*envState.windEff*0.4+(envRand()-0.5)*0.10,0.02,
+        wind[2]*envState.windEff*0.4+(envRand()-0.5)*0.10],0.016+envRand()*0.018,2.6);
+    }
+  }
+  /* particle physics: gravity, wind drag, tray/table landing */
+  const trayC=ENV_KIND==='cig'?[0.28,0]:[0.30,0];
+  const tableY=ENV_KIND==='cig'?-0.36:-0.40;
+  for(let i=envState.particles.length-1;i>=0;i--){
+    const p=envState.particles[i];
+    p.life-=dt;
+    if(p.life<=0){ envState.particles.splice(i,1); continue; }
+    if(p.settled){ p.life-=dt*0.7; continue; }
+    const grav=p.type===0?-0.55:p.type===2?-1.65:-0.38;
+    p.vel[1]+=grav*dt;
+    const drag=p.type===0?0.55:p.type===2?0.12:0.85;
+    const wind=[Math.cos(ang)*envState.windEff*0.55,0,Math.sin(ang)*envState.windEff*0.55];
+    for(let k=0;k<3;k++) p.vel[k]+=(wind[k]-p.vel[k])*drag*dt;
+    if(p.type===1) p.vel[0]+=Math.sin(envState.time*7+p.seed)*0.10*dt;
+    p.pos[0]+=p.vel[0]*dt; p.pos[1]+=p.vel[1]*dt; p.pos[2]+=p.vel[2]*dt;
+    if(p.type===0) p.heat=Math.max(0,p.life/p.maxLife);
+    const dx=p.pos[0]-trayC[0], dz=p.pos[2]-trayC[1];
+    const inTray=cfg.tray&&Math.hypot(dx,dz)<0.54*(ENV_KIND==='cig'?1:1.12);
+    const floorY=inTray?(ENV_KIND==='cig'?-0.205:-0.235)+envState.pile*0.07:tableY;
+    if(p.type!==0&&p.pos[1]<=floorY&&p.vel[1]<0){
+      p.pos[1]=floorY+0.006; p.settled=1; p.life=Math.min(p.life,2.2);
+      envState.settled++;
+      if(inTray) envState.pile=clamp(envState.pile+(p.type===2?0.055:0.006),0,1);
+      else if(cfg.tray) envState.scatter=clamp(envState.scatter+0.02,0,1);
+    }
+  }
+}
+/* ---- Particle point pass (sparks / ash flakes / falling chunk) ---- */
+const P_VERT=`
+attribute vec3 aPos; attribute vec4 aData;
+uniform vec3 uCamPos; uniform vec3 uCamTarget; uniform float uFovTan;
+uniform vec2 uResolution; uniform vec3 uAxisA; uniform vec3 uAxisB; uniform float uBodyR;
+varying vec4 vData; varying float vOccl;
+vec2 proj(vec3 p, vec3 uu, vec3 vv, vec3 ww, out float z){
+  vec3 rel=p-uCamPos; z=dot(rel,ww);
+  return vec2(dot(rel,uu),dot(rel,vv))/max(z*uFovTan,0.001);
+}
+void main(){
+  vec3 ww=normalize(uCamTarget-uCamPos);
+  vec3 uu=normalize(cross(ww,vec3(0.0,1.0,0.0)));
+  vec3 vv=cross(uu,ww);
+  float z; vec2 uv=proj(aPos,uu,vv,ww,z);
+  vec3 ab=uAxisB-uAxisA;
+  float h=clamp(dot(aPos-uAxisA,ab)/max(dot(ab,ab),0.001),0.0,1.0);
+  float az; vec2 auv=proj(uAxisA+ab*h,uu,vv,ww,az);
+  float radUv=uBodyR/max(az*uFovTan,0.001);
+  vOccl=(z>az+uBodyR&&length(uv-auv)<radUv)?0.10:1.0;
+  vData=aData;
+  gl_Position=vec4(uv.x*uResolution.y/uResolution.x,uv.y,z*0.01,1.0);
+  gl_PointSize=clamp(aData.x*uResolution.y/max(z*uFovTan,0.001),1.0,72.0);
+}`;
+const P_FRAG=`
+precision mediump float;
+uniform float uTime;
+varying vec4 vData; varying float vOccl;
+void main(){
+  vec2 q=gl_PointCoord*2.0-1.0;
+  float ca=cos(vData.w+uTime*(vData.y<-1.5?5.0:2.0));
+  float sa=sin(vData.w+uTime*(vData.y<-1.5?5.0:2.0));
+  q=mat2(ca,-sa,sa,ca)*q;
+  float shape=vData.y>=-0.5?length(q):length(q*vec2(1.0,0.72))*(0.88+0.18*sin(vData.w+q.x*4.0+q.y*3.0));
+  float a=smoothstep(1.0,0.35,shape)*vData.z*vOccl;
+  if(a<0.01) discard;
+  vec3 col;
+  if(vData.y>=-0.5) col=mix(vec3(0.85,0.16,0.01),vec3(1.0,0.78,0.28),vData.y);
+  else if(vData.y<-1.5) col=vec3(0.42,0.40,0.38)*(0.75+0.35*q.y);
+  else col=vec3(0.55,0.53,0.50)*(0.75+0.35*q.y);
+  gl_FragColor=vec4(col,a);
+}`;
+let pProgram=null,pBuffer=null,pUniforms={},pAttribs={},mainBuffer=null;
+function initParticles(){
+  const vs=compileShader(gl.VERTEX_SHADER,P_VERT);
+  const fs=compileShader(gl.FRAGMENT_SHADER,P_FRAG);
+  pProgram=gl.createProgram();
+  gl.attachShader(pProgram,vs); gl.attachShader(pProgram,fs);
+  gl.linkProgram(pProgram); gl.deleteShader(vs); gl.deleteShader(fs);
+  if(!gl.getProgramParameter(pProgram,gl.LINK_STATUS))
+    throw new Error('Particle shader link failed: '+(gl.getProgramInfoLog(pProgram)||''));
+  pBuffer=gl.createBuffer(); pUniforms={}; pAttribs={};
+  const n=gl.getProgramParameter(pProgram,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){const inf=gl.getActiveUniform(pProgram,i);
+    if(inf)pUniforms[inf.name]=gl.getUniformLocation(pProgram,inf.name);}
+  pAttribs.aPos=gl.getAttribLocation(pProgram,'aPos');
+  pAttribs.aData=gl.getAttribLocation(pProgram,'aData');
+}
+const pData=new Float32Array(64*7);
+function drawParticles(time){
+  if(!pProgram||!envState.particles.length) return;
+  let n=0;
+  for(const p of envState.particles){
+    if(n>=64)break;
+    const fade=clamp(p.life/Math.min(p.maxLife,1.2),0,1);
+    const alpha=p.type===0?0.95*fade:0.92*clamp(p.life/0.8,0,1);
+    pData.set([p.pos[0],p.pos[1],p.pos[2],p.size,
+      p.type===0?p.heat:(p.type===2?-2:-1),alpha,p.seed],n*7);
+    n++;
+  }
+  gl.useProgram(pProgram);
+  gl.bindBuffer(gl.ARRAY_BUFFER,pBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER,pData.subarray(0,n*7),gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(pAttribs.aPos);
+  gl.vertexAttribPointer(pAttribs.aPos,3,gl.FLOAT,false,28,0);
+  gl.enableVertexAttribArray(pAttribs.aData);
+  gl.vertexAttribPointer(pAttribs.aData,4,gl.FLOAT,false,28,12);
+  const pos=camPos(),tg=target();
+  gl.uniform3f(pUniforms.uCamPos,pos[0],pos[1],pos[2]);
+  gl.uniform3f(pUniforms.uCamTarget,tg[0],tg[1],tg[2]);
+  gl.uniform1f(pUniforms.uFovTan,fovTan);
+  gl.uniform2f(pUniforms.uResolution,renderW,renderH);
+  gl.uniform1f(pUniforms.uTime,time);
+  const a=objToWorld(ENV_KIND==='cig'?[-0.90,0,0]:[-0.95*BRANDS[cfg.brandIndex].len,0,0]);
+  const b=tipWorldPos();
+  gl.uniform3f(pUniforms.uAxisA,a[0],a[1],a[2]);
+  gl.uniform3f(pUniforms.uAxisB,b[0],b[1],b[2]);
+  gl.uniform1f(pUniforms.uBodyR,ENV_KIND==='cig'?0.115:BRANDS[cfg.brandIndex].radius);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArrays(gl.POINTS,0,n);
+  gl.disable(gl.BLEND);
+  gl.disableVertexAttribArray(pAttribs.aPos);
+  gl.disableVertexAttribArray(pAttribs.aData);
+  gl.useProgram(program);
+  /* restore fullscreen triangle binding */
+  gl.bindBuffer(gl.ARRAY_BUFFER,mainBuffer);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+}
+function envSummary(){
+  return {heat:+envState.heat.toFixed(3),windEff:+envState.windEff.toFixed(3),
+    gustBurst:+envState.gustBurst.toFixed(3),windSide:+envState.windSide.toFixed(3),
+    hotDir:(()=>{const hl=Math.hypot(envState.hotDir[0],envState.hotDir[1])||1;return envState.hotDir.map(v=>+(v/hl).toFixed(3));})(),frontPhase:+envState.frontPhase.toFixed(2),
+    ashLoad:+envState.ashLoad.toFixed(3),pile:+envState.pile.toFixed(3),
+    scatter:+envState.scatter.toFixed(3),particles:envState.particles.length,
+    chunks:envState.chunkCount,sparks:envState.sparkCount,settled:envState.settled,
+    trayBlend:+envState.trayBlend.toFixed(3)};
+}
+function setEnvQA(o){
+  if(!o)return envSummary();
+  for(const k of ['wind','gusts','windAngle','windStrength','humidity','tray','trayStyle','burn'])
+    if(o[k]!==undefined)cfg[k]=o[k];
+  for(const k of ['heat','ashLoad','pile','scatter','frontPhase','gustBurst','windEff'])
+    if(o[k]!==undefined)envState[k]=o[k];
+  if(o.tray!==undefined)envState.trayBlend=cfg.tray?1:0;
+  if(o.pull)forcePull();
+  if(o.chunk)triggerChunk();
+  if(o.sparks)for(let i=0;i<o.sparks;i++){const tip=tipWorldPos();
+    spawnParticle(0,tip,[(envRand()-0.5)*0.5,0.25+envRand()*0.3,(envRand()-0.5)*0.5],0.014,1.2);}
+  syncBurnUI();
+  return envSummary();
 }
 
 const QUALITY = { low:{scale:0.55, smokeSteps:7}, medium:{scale:0.7, smokeSteps:9}, high:{scale:1.0, smokeSteps:12} };
@@ -366,6 +665,12 @@ uniform float uWindAngle;
 uniform float uWindStrength;
 uniform float uGusts;
 uniform float uSmokeSteps;
+uniform vec4 uEnv;      /* windEff, gustBurst, heat, humidity */
+uniform vec4 uAshState; /* ashLoad, droop, breakPulse, crumble */
+uniform vec4 uHot;      /* hotDir yz, windSide, frontPhase */
+uniform vec2 uFrontDir; /* travelling hotspot direction */
+uniform vec4 uTray;     /* on, style, pile, scatter */
+uniform vec4 uObj;      /* tilt, lift, shiftX, pivotX */
 uniform vec3  uFilterBase;
 uniform vec3  uFilterSpeckle1;
 uniform vec3  uFilterSpeckle2;
@@ -449,14 +754,16 @@ float computeEdge(vec3 p){
     vec2 c = angCoord(p);
     float e1 = vnoise(vec3(c * 3.0, uSeed * 3.7));
     float e2 = vnoise(vec3(c * 9.0, uSeed * 3.7 + 1.7));
+    vec2 canoeRaw = uCanoe * (1.0 - 0.65 * clamp(uHot.z,0.0,1.0)) + uHot.xy * clamp(uHot.z,0.0,1.0) * 1.25;
+    float canoeLen = length(canoeRaw);
+    vec2 canoe = canoeLen > 0.001 ? canoeRaw / canoeLen : uHot.xy;
+    float hotSpot = max(dot(c, uFrontDir), 0.0); hotSpot *= hotSpot; hotSpot *= hotSpot;
     float edge = gXEmber + (e1 - 0.5) * 0.09 + (e2 - 0.5) * 0.04
-               + dot(c, uCanoe) * 0.030; /* one side burns faster (canoe) */
+               + dot(c, canoe) * (0.030 + 0.038 * clamp(uHot.z,0.0,1.0))
+               + hotSpot * 0.020 * clamp(uEnv.z,0.0,1.6); /* front surges on hot side */
     return clamp(edge, X_FILTER_END + 0.02, gXTip - 0.015);
 }
-float gustFactor(){
-    float g = 0.55 + 0.85 * (0.5 + 0.5 * sin(uTime * 0.55 + sin(uTime * 0.23) * 3.0));
-    return mix(1.0, g, uGusts);
-}
+float gustFactor(){ return 1.0; } /* effective wind arrives via uWindStrength/uEnv */
 
 
 /* ---- Irregular ash tip -------------------------------------------------
@@ -479,7 +786,8 @@ float ashRadius(float x, vec2 dir){
     float r = R * (1.0 - 0.20 * a);
     r *= 1.0 + (0.055 * cos3 + 0.038 * cos5) * a * ashAmt();
     r *= 1.0 - 0.10 * a * max(dot(dir, uCanoe), 0.0);
-    float seg = abs(fract((x - gXEmber) * 20.0 + gPhase) - 0.5);
+    r *= 1.0 - 0.09 * a * max(dot(dir, uHot.xy), 0.0) * clamp(uHot.z,0.0,1.0);
+    float seg = abs(fract((x - gXEmber) * 20.0 + gPhase - uHot.w * 0.35) - 0.5);
     r -= 0.0075 * smoothstep(0.40, 0.5, seg) * a * ashAmt();
     return max(r, 0.018);
 }
@@ -490,19 +798,25 @@ float tipEndX(vec2 dir, float rf){
     float cos5 = rd2.x * (16.0 * x2 * x2 - 20.0 * x2 + 5.0);
     float sp = max(cos3, 0.0); sp = sp * sp; sp = sp * sp * sp;
     float sp2 = max(-cos5, 0.0); sp2 = sp2 * sp2; sp2 = sp2 * sp2;
+    float grow = 0.55 + 0.75 * uAshState.x - 0.35 * uAshState.z;
+    float trav = max(dot(dir, uFrontDir), 0.0); trav *= trav; trav *= trav;
     return gXTip - 0.030
          - 0.048 * (1.0 - rf * rf) * gRimF               /* crater depth (rim slider) */
-         + (0.021 * cos3 + 0.014 * cos5) * ashAmt()      /* jagged rim */
-         + (0.048 * sp + 0.030 * sp2) * ashAmt()         /* spikes */
-         + dot(dir, uCanoe) * 0.030 * mix(0.4, 1.0, clamp(gRimF, 0.0, 1.0)); /* canoe tilt */
+         + (0.021 * cos3 + 0.014 * cos5) * ashAmt() * grow
+         + (0.048 * sp + 0.030 * sp2) * ashAmt() * grow  /* spikes grow/sag/crumble */
+         - cos3 * cos5 * 0.022 * uAshState.w * ashAmt()
+         + trav * 0.020 * clamp(uEnv.z,0.0,1.6)
+         - max(dot(dir, uHot.xy), 0.0) * clamp(uHot.z,0.0,1.0) * 0.038
+         + dot(dir, uCanoe) * 0.030 * mix(0.4, 1.0, clamp(gRimF, 0.0, 1.0));
 }
 float flakeSDF(vec3 p, vec3 off, vec3 rad){
-    vec3 q = (p - vec3(gXTip + off.x * gRimF, off.y, off.z)) / (rad * mix(0.45, 1.30, uRim));
+    vec3 q = (p - vec3(gXTip + off.x * gRimF, off.y - uAshState.y * 0.030, off.z + gWindVec.y * uAshState.y * 0.020)) / (rad * mix(0.45, 1.30, uRim) * (0.65 + 0.55 * uAshState.x));
     return (length(q) - 1.0) * 0.020;
 }
 float mapAsh(vec3 p){
     float a = clamp((p.x - gXEmber) / 0.16, 0.0, 1.0);
-    vec2 cen = vec2(-0.016 * a * a + gCenA.x * a, gCenA.y * a);
+    vec2 cen = vec2(-0.016 * a * a + gCenA.x * a - uAshState.y * 0.045 * a * a,
+                    gCenA.y * a + gWindVec.y * uAshState.y * 0.030 * a * a); /* droop + downwind lean */
     vec2 q = p.yz - cen;
     float rl = length(q);
     vec2 dir = rl > 1e-4 ? q / rl : vec2(1.0, 0.0);
@@ -713,7 +1027,7 @@ vec3 paperCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out fl
         col = mix(col, vec3(0.34, 0.18, 0.06), brown * 0.85);
         float heat = smoothstep(-0.05, 0.0, edgeDist) * gLit;
         col = mix(col, vec3(0.22, 0.13, 0.06), heat * 0.55);
-        emission += vec3(1.0, 0.34, 0.07) * heat * heat * 0.9 * uPaperGlow * gAlive;
+        emission += vec3(1.0, 0.34, 0.07) * heat * heat * 0.9 * uPaperGlow * gAlive * clamp(uEnv.z,0.1,2.0);
     }
     return col;
 }
@@ -729,12 +1043,17 @@ vec3 ashCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out floa
     float crack = smoothstep(0.80, 0.97, ridge);
     col = mix(col, vec3(0.06, 0.055, 0.05), crack * 0.85);
     vec2 c = angCoord(p);
-    float angMod = 0.5 + vnoise(vec3(c * 5.0, uSeed * 3.7 + 7.0)) * 1.1;
+    float trav = max(dot(c, uFrontDir), 0.0); trav *= trav; trav *= trav;
+    float windward = 0.55 + 1.15 * max(dot(c, uHot.xy), 0.0) * clamp(uHot.z,0.0,1.0);
+    float pulse = 0.78 + 0.42 * sin(edgeDist * 85.0 - uHot.w * 6.0 + dot(c, uFrontDir) * 3.0);
+    float angMod = (0.5 + vnoise(vec3(c * 5.0, uSeed * 3.7 + 7.0)) * 1.1)
+                 * windward * (0.65 + 0.85 * trav) * pulse
+                 * clamp(uEnv.z,0.15,2.0) * (1.0 - uEnv.w * 0.34);
     float prox = exp(-max(edgeDist, 0.0) * 16.0);
     emission = vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit * (1.0 + 0.6 * gPull);
     float emb = 1.0 - smoothstep(0.0, 0.06, max(edgeDist, 0.0));
     emission += vec3(1.0, 0.46, 0.11) * emb * emb * 3.4 * gFlick * uEmberIntensity * angMod * gLit;
-    float seg = abs(fract((p.x - gXEmber) * 20.0 + gPhase) - 0.5);
+    float seg = abs(fract((p.x - gXEmber) * 20.0 + gPhase - uHot.w * 0.35) - 0.5);
     float segCrack = smoothstep(0.44, 0.5, seg) * smoothstep(0.0, 0.05, edgeDist);
     col = mix(col, vec3(0.05, 0.045, 0.04), segCrack * 0.7);
     emission += vec3(1.0, 0.32, 0.06) * segCrack * prox * 0.9 * gFlick * uEmberIntensity * gLit;
@@ -782,16 +1101,18 @@ float rayBox(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax, out float t0, out float t1)
 /* Envelope test BEFORE any noise: most march steps exit here. */
 float smokeDensity(vec3 p, float t, out float shadeN){
     shadeN = 0.0;
-    float y = p.y;
+    vec3 upO = vec3(sin(uObj.x), cos(uObj.x), 0.0); /* world up in object space */
+    vec3 relE = p - vec3(gXEmber + 0.03, 0.0, 0.0);
+    float y = dot(relE, upO);
     if (y < 0.0 || y > 1.5) return 0.0;
     float W = gWindW;
     vec2 windVec = gWindVec;
     float bend = y * (0.35 + 0.65 * y) * W * 1.1;
-    float cx = gXEmber + 0.03 + y * 0.26 + windVec.x * bend;
-    cx -= gPull * 0.12 * (1.0 - clamp(y, 0.0, 1.0)); /* pull streams smoke toward butt */
-    float cz = windVec.y * bend;
-    float w  = (0.030 + y * 0.16 + W * 0.06) * (1.0 - 0.35 * gPull);
-    float rad = length(vec2(p.x - cx, p.z - cz));
+    vec3 windO = vec3(cos(uObj.x) * windVec.x, -sin(uObj.x) * windVec.x, windVec.y);
+    vec3 cen = vec3(gXEmber + 0.03, 0.0, 0.0) + upO * y + windO * bend
+             + vec3(y * 0.26 - gPull * 0.12 * (1.0 - clamp(y, 0.0, 1.0)), 0.0, 0.0);
+    float w  = (0.030 + y * 0.16 + W * 0.06) * (1.0 - 0.35 * gPull) * (1.0 + uEnv.w * 0.35);
+    float rad = length(p - cen);
     float env = 1.0 - smoothstep(w * 0.25, w, rad);
     env *= smoothstep(0.0, 0.06, y) * (1.0 - smoothstep(0.55, 1.25, y));
     if (env <= 0.001) return 0.0;
@@ -831,7 +1152,7 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
         float shadeN;
         float d = smokeDensity(p, t, shadeN);
         if (d > 0.001){
-            float a = 1.0 - exp(-d * dt * 3.2 * uSmokeDensity * gLit * gAlive);
+            float a = 1.0 - exp(-d * dt * 3.2 * uSmokeDensity * (0.70 + uEnv.w * 0.85) * gLit * gAlive);
             vec3 sc = mix(vec3(0.22, 0.215, 0.21), vec3(0.78, 0.77, 0.75), shadeN);
             float warm = exp(-length(p - vec3(gXEmber, 0.0, 0.0)) * 6.0);
             sc += vec3(0.55, 0.14, 0.02) * warm * 0.55 * uEmberIntensity;
@@ -843,6 +1164,133 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
     return vec4(acc, trans);
 }
 
+
+/* ---- Ashtray diorama (gated): lathe tray + notches + ash pile + old
+   butts + scattered flakes; table plane analytic. Style: 0 glass,
+   1 ceramic, 2 metal, 3 stone. ---- */
+float sdEll(vec3 p, vec3 r){ return (length(p/r)-1.0)*min(r.x,min(r.y,r.z)); }
+float sdCap2(vec3 p, vec3 a, vec3 b, float r){
+    vec3 pa=p-a, ba=b-a;
+    float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.0,1.0);
+    return length(pa-ba*h)-r;
+}
+vec3 trayCenter(){ return vec3(0.28,0.0,0.0); }
+float trayScale(){ return 1.0; }
+float pileDist(vec3 p){
+    vec3 c=trayCenter()+vec3(0.10*trayScale(),-0.205+0.015+uTray.z*0.045,0.05);
+    float s=trayScale()*(0.35+0.75*uTray.z);
+    return sdEll(p-c,vec3(0.34*s,0.035+0.085*uTray.z,0.30*s));
+}
+float traySDF(vec3 p){
+    vec3 q=(p-trayCenter())/trayScale();
+    float r=length(q.xz);
+    /* body: rounded cylinder shell with bowl cavity */
+    float body=max(r-0.62,abs(q.y+0.10)-0.10)-0.035;
+    float cavity=sdEll(q-vec3(0.0,0.045,0.0),vec3(0.50,0.19,0.50));
+    float d=max(body,-cavity);
+    /* rim torus + foot ring */
+    float rim=length(vec2(r-0.565,q.y+0.005))-0.055;
+    d=min(d,rim);
+    float foot=length(vec2(r-0.40,q.y+0.205))-0.032;
+    d=min(d,foot);
+    /* rest notches on the object axis (both sides) */
+    float notch=min(sdEll(q-vec3(0.585,0.035,0.0),vec3(0.10,0.075,0.085)),
+                    sdEll(q-vec3(-0.585,0.035,0.0),vec3(0.10,0.075,0.085)));
+    d=max(d,-notch);
+    d*=trayScale();
+    /* ash pile mound */
+    if(uTray.z>0.01) d=min(d,pileDist(p));
+    /* two old butts resting in the bowl */
+    vec3 tc=trayCenter();
+    float s=trayScale();
+    d=min(d,sdCap2(p,tc+vec3(-0.20*s,-0.205+0.035,0.24*s),tc+vec3(0.02*s,-0.205+0.055,0.34*s),0.038*s));
+    d=min(d,sdCap2(p,tc+vec3(0.28*s,-0.205+0.030,-0.28*s),tc+vec3(0.44*s,-0.205+0.050,-0.12*s),0.034*s));
+    /* scattered flakes across tray/table, scaled by gust scatter */
+    if(uTray.w>0.02){
+        for(int i=0;i<10;i++){
+            float fi=float(i);
+            float h1=fract(sin(fi*12.9898+uSeed)*43758.5453);
+            float h2=fract(sin(fi*78.233+uSeed*1.7)*12543.123);
+            float ang=h1*6.28318;
+            float rad=(0.18+h2*0.85)*s;
+            vec3 fp=tc+vec3(cos(ang)*rad,rad<0.52*s?-0.205+0.012:-0.36+0.008,sin(ang)*rad);
+            float fs=(0.018+0.020*h2)*clamp(uTray.w*1.6,0.0,1.0);
+            d=min(d,sdEll(p-fp,vec3(fs,fs*0.32,fs*0.8)));
+        }
+    }
+    return d;
+}
+vec3 trayNormal(vec3 p){
+    vec2 e=vec2(1.0,-1.0)*0.0022;
+    vec3 n=e.xyy*traySDF(p+e.xyy)+e.yyx*traySDF(p+e.yyx)+
+           e.yxy*traySDF(p+e.yxy)+e.xxx*traySDF(p+e.xxx);
+    float nl=length(n);
+    return nl>1e-6?n/nl:vec3(0.0,1.0,0.0);
+}
+float marchTray(vec3 ro, vec3 rd){
+    if(uTray.x<0.5) return 1e9;
+    vec3 center=trayCenter()+vec3(0.0,-0.10,0.0);
+    float boundR=0.95*trayScale();
+    vec3 oc=ro-center;
+    float b=dot(oc,rd);
+    float c=dot(oc,oc)-boundR*boundR;
+    float disc=b*b-c;
+    if(disc<0.0) return 1e9;
+    float sq=sqrt(disc);
+    float t=max(-b-sq,0.001);
+    float tEnd=-b+sq;
+    for(int i=0;i<30;i++){
+        if(t>=tEnd) break;
+        float d=traySDF(ro+rd*t);
+        if(d<0.0012) return t;
+        t+=max(d*0.72,0.0016);
+    }
+    return 1e9;
+}
+vec3 shadeTray(vec3 p, vec3 n, vec3 rd){
+    vec3 tc=trayCenter();
+    float s=trayScale();
+    float pileM=(uTray.z>0.01&&pileDist(p)<0.012)?1.0:0.0;
+    float buttM=0.0;
+    float bd=min(sdCap2(p,tc+vec3(-0.20*s,-0.205+0.035,0.24*s),tc+vec3(0.02*s,-0.205+0.055,0.34*s),0.038*s),
+                 sdCap2(p,tc+vec3(0.28*s,-0.205+0.030,-0.28*s),tc+vec3(0.44*s,-0.205+0.050,-0.12*s),0.034*s));
+    if(bd<0.010) buttM=1.0;
+    float nse=vnoise2(p.xz*38.0+uSeed);
+    vec3 albedo; float rough; float spec;
+    if(uTray.y<0.5){ albedo=vec3(0.36,0.46,0.48); rough=0.12; spec=1.2; }        /* glass */
+    else if(uTray.y<1.5){ albedo=vec3(0.10,0.30,0.32); rough=0.28; spec=0.9; }   /* ceramic */
+    else if(uTray.y<2.5){ albedo=vec3(0.42,0.43,0.45); rough=0.38; spec=1.1; }   /* metal */
+    else { albedo=vec3(0.30,0.29,0.27)*(0.82+0.36*nse); rough=0.95; spec=0.05; } /* stone */
+    if(uTray.y>1.5&&uTray.y<2.5) albedo*=0.92+0.16*sin(atan(p.z,p.x-tc.x)*90.0);
+    albedo=mix(albedo,vec3(0.46,0.45,0.43)*(0.72+0.55*nse),pileM);
+    albedo=mix(albedo,vec3(0.72,0.52,0.26),buttM);
+    rough=mix(rough,0.96,max(pileM,buttM));
+    vec3 L1=vec3(-0.424,0.735,0.518);
+    vec3 col=albedo*(0.20+1.25*max(dot(n,L1),0.0)+0.28*max(n.y,0.0));
+    vec3 h=normalize(L1-rd);
+    col+=vec3(1.0,0.98,0.95)*pow(max(dot(n,h),0.0),mix(14.0,240.0,1.0-rough))*spec*0.9;
+    float fres=1.0-max(dot(n,-rd),0.0);
+    col+=vec3(0.55,0.65,0.78)*fres*fres*fres*(uTray.y<0.5?0.55:0.22);
+    /* ash dusting inside bowl */
+    float bowl=smoothstep(0.55*s,0.25*s,length(p.xz-tc.xz))*smoothstep(0.02,-0.16,p.y);
+    col=mix(col,vec3(0.40,0.39,0.37),bowl*clamp(uTray.z*0.9+0.12,0.0,0.75)*(0.5+0.5*nse));
+    return col;
+}
+vec3 shadeTable(vec3 p){
+    float nse=vnoise2(vec2(p.x*7.0,p.z*46.0));
+    vec3 col=vec3(0.115,0.082,0.058)*(0.82+0.36*nse);
+    col*=0.94+0.10*sin(p.z*34.0+nse*5.0);
+    vec3 tc=trayCenter();
+    float dTray=length(p.xz-tc.xz);
+    col*=1.0-0.55*smoothstep(0.85*trayScale(),0.30*trayScale(),dTray); /* contact shadow */
+    vec2 sh=p.xz-vec2(-0.05,0.10);
+    col*=1.0-0.30*exp(-(sh.x*sh.x*0.55+sh.y*sh.y*7.0));                  /* object shadow */
+    float speck=step(0.986,vnoise2(p.xz*90.0+uSeed*3.0));
+    col=mix(col,vec3(0.45,0.44,0.42),speck*clamp(uTray.w,0.0,1.0)*0.8);
+    float vig=smoothstep(2.6,0.7,length(p.xz));
+    return col*(0.25+0.75*vig);
+}
+
 vec3 aces(vec3 x){
     const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
     return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
@@ -852,18 +1300,19 @@ void main(){
     float burn = clamp(uBurn, 0.0, 0.93);
     gLit = smoothstep(0.0, 0.025, burn);
     gXEmber = mix(X_FRESH, X_FILTER_END + 0.03, burn);
-    gXTip   = gXEmber + (0.108 + 0.012 * sin(uTime * 0.9)) * gLit;
+    gXTip   = gXEmber + (0.108 * (0.70 + 0.58 * uAshState.x - 0.16 * uAshState.z) + 0.006 * sin(uTime * 0.9)) * gLit;
     gPhase  = uSeed * 0.61803;
-    gRotC = cos(gPhase * 2.1); gRotS = sin(gPhase * 2.1);
+    float rotA = gPhase * 2.1 + uHot.w * 0.16 * gLit;
+    gRotC = cos(rotA); gRotS = sin(rotA);
     gCenA = vec2(0.007 * sin(gPhase * 3.0), 0.010 * cos(gPhase * 2.3));
     gWindVec = vec2(cos(uWindAngle), sin(uWindAngle));
     gWindW = uWindStrength * gustFactor();
     gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7))
-            * (1.0 + gWindW * 0.5);
+            * (0.45 + 0.62 * clamp(uEnv.z,0.0,2.2)) * (1.0 + uEnv.y * 0.35);
     gRimF = uRim * 2.0;
     gPull = uPull; gAlive = uAlive;
     /* idle smolder dimmer, pull flares bright; manual mode unchanged */
-    gFlick *= mix(1.0, 0.72 + 1.9 * gPull, uAutoBurn) * gAlive;
+    gFlick *= gAlive; /* heat state already carries pull/gust flare + lag */
     vec3 ro = uCamPos;
     vec3 ww = uCamTarget - uCamPos;
     float wwLen = length(ww);
@@ -873,7 +1322,13 @@ void main(){
     uu = uuLen > 1e-6 ? uu / uuLen : vec3(1.0, 0.0, 0.0);
     vec3 vv = cross(uu, ww);
     vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / (0.5 * uResolution.y);
-    vec3 rd = normalize(uv.x * uu * uFovTan + uv.y * vv * uFovTan + ww);
+    vec3 rdW = normalize(uv.x * uu * uFovTan + uv.y * vv * uFovTan + ww);
+    /* object rest transform (ashtray tilt): world ray -> object ray */
+    float oc = cos(uObj.x), os = sin(uObj.x);
+    vec3 relRo = ro - vec3(uObj.w + uObj.z, uObj.y, 0.0);
+    ro = vec3(uObj.w + oc * relRo.x + os * relRo.y, -os * relRo.x + oc * relRo.y, relRo.z);
+    vec3 rd = vec3(oc * rdW.x + os * rdW.y, -os * rdW.x + oc * rdW.y, rdW.z);
+    vec3 roW = uCamPos;
     float vy = gl_FragCoord.y / uResolution.y;
     vec3 bg = mix(vec3(0.0025, 0.0028, 0.0035), vec3(0.011, 0.013, 0.017), smoothstep(0.0, 1.0, vy));
     vec2 bgd = uv - vec2(0.15, 0.05);
@@ -928,20 +1383,46 @@ void main(){
         surfCol = lighting(p, nrm, rd, albedo, rough, spec, ao) + emission;
     }
 
-    /* Smoke marches only up to the surface hit: nothing behind the body
-       can composite over it. */
-    vec4 sm = marchSmoke(ro, rd, hit ? tHit : 12.0, uTime);
+    float tLimit = hit ? tHit : 12.0;
+    if (uTray.x > 0.5){
+        float tTray = marchTray(roW, rdW);
+        float tTable = rdW.y < -1e-5 ? (-0.36 - roW.y) / rdW.y : 1e9;
+        vec3 behindCol = surfCol;
+        float behindT = tLimit;
+        if (tTable > 0.001 && tTable < behindT){
+            behindCol = shadeTable(roW + rdW * tTable);
+            behindT = tTable;
+        }
+        if (tTray < 1e8 && tTray < behindT){
+            vec3 tp = roW + rdW * tTray;
+            vec3 tn = trayNormal(tp);
+            vec3 trayCol = shadeTray(tp, tn, rdW);
+            if (uTray.y < 0.5 && pileDist(tp) >= 0.012){
+                float fres = 1.0 - max(dot(tn, -rdW), 0.0);
+                surfCol = mix(behindCol, trayCol, 0.42 + 0.45 * fres * fres);
+            } else surfCol = trayCol;
+            tLimit = tTray;
+        } else {
+            surfCol = behindCol;
+            tLimit = behindT;
+        }
+    }
+    /* Smoke marches only up to the nearest surface hit. */
+    vec4 sm = marchSmoke(ro, rd, tLimit, uTime * (1.0 - uEnv.w * 0.32));
     vec3 col = sm.rgb + sm.a * surfCol;
 
     /* Ember halo: tight falloff, strongly attenuated when this pixel's
        surface is in front of the ember. */
-    vec3 rel = vec3(gXEmber + 0.01, 0.0, 0.0) - ro;
+    vec3 emberO = vec3(gXEmber + 0.01, 0.0, 0.0);
+    vec3 emberW = vec3(uObj.w + uObj.z + oc * (emberO.x - uObj.w) - os * emberO.y,
+                       uObj.y + os * (emberO.x - uObj.w) + oc * emberO.y, 0.0);
+    vec3 rel = emberW - roW;
     float zc = dot(rel, ww);
     if (zc > 0.0 && gLit > 0.001){
         vec2 sc = vec2(dot(rel, uu), dot(rel, vv)) / (zc * uFovTan);
         float d2 = dot(uv - sc, uv - sc);
         float glow = d2 < 0.30 ? (exp(-sqrt(d2) * 30.0) * 0.80 + exp(-sqrt(d2) * 9.0) * 0.10) * (1.0 - smoothstep(0.10, 0.30, d2)) : 0.0;
-        float occl = (hit && tHit < length(rel) - R * 0.5) ? 0.12 : 1.0;
+        float occl = (tLimit < length(rel) - R * 0.5) ? 0.12 : 1.0;
         col += vec3(1.0, 0.36, 0.08) * glow * 0.55 * min(gFlick, 1.7) * sm.a
              * uEmberIntensity * gLit * gAlive * occl;
     }
@@ -984,8 +1465,8 @@ function initGL(){
     throw new Error('Shader link failed:\n' + (gl.getProgramInfoLog(program) || 'unknown link error'));
   }
   gl.useProgram(program);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  mainBuffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, mainBuffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -996,12 +1477,16 @@ function initGL(){
     const info = gl.getActiveUniform(program, i);
     if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
   }
+  initParticles();
 }
 function U(name){ return uniforms[name] || null; }
 
 /* Camera: spherical orbit around a fixed target, with inertia. */
 const TARGET = [0.05, 0.12, 0];
-function target(){ return TARGET; }
+function target(){
+  const b=envState.trayBlend;
+  return [TARGET[0]*(1-b)+0.02*b, TARGET[1]*(1-b)-0.03*b, TARGET[2]];
+}
 function homeRadius(){ const a = innerWidth / Math.max(1, innerHeight); return a < 0.7 ? 2.55 : a < 1 ? 2.95 : 3.3; }
 const HOME = { theta: Math.atan2(2.2, 2.1), phi: Math.acos(1.23 / 3.3), radius: 3.3 };
 const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius(),
@@ -1009,9 +1494,10 @@ const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius(),
 function camPos(){
   const sp = Math.sin(cam.phi);
   const tg = target();
-  return [tg[0] + cam.radius * sp * Math.cos(cam.theta),
-          tg[1] + cam.radius * Math.cos(cam.phi),
-          tg[2] + cam.radius * sp * Math.sin(cam.theta)];
+  const rr = cam.radius * (1 + 0.24 * envState.trayBlend);
+  return [tg[0] + rr * sp * Math.cos(cam.theta),
+          tg[1] + rr * Math.cos(cam.phi),
+          tg[2] + rr * sp * Math.sin(cam.theta)];
 }
 function resetView(){
   cam.theta = HOME.theta; cam.phi = HOME.phi; cam.radius = homeRadius();
@@ -1104,9 +1590,18 @@ function setUniforms(time){
   gl.uniform1f(U('uAlive'), autoState.alive);
   gl.uniform1f(U('uSeed'), cfg.seed);
   gl.uniform1f(U('uWindAngle'), cfg.windAngle * Math.PI / 180);
-  gl.uniform1f(U('uWindStrength'), cfg.wind ? cfg.windStrength : 0);
+  gl.uniform1f(U('uWindStrength'), envState.windEff);
   gl.uniform1f(U('uGusts'), cfg.gusts ? 1 : 0);
   gl.uniform1f(U('uSmokeSteps'), (QUALITY[cfg.quality] || QUALITY.high).smokeSteps);
+  gl.uniform4f(U('uEnv'), envState.windEff, envState.gustBurst, envState.heat, cfg.humidity);
+  gl.uniform4f(U('uAshState'), envState.ashLoad, clamp(envState.ashLoad - 0.35, 0, 0.85), envState.breakPulse, envState.crumble);
+  { const hl=Math.hypot(envState.hotDir[0],envState.hotDir[1])||1;
+    gl.uniform4f(U('uHot'), envState.hotDir[0]/hl, envState.hotDir[1]/hl, envState.windSide, envState.frontPhase); }
+  { const fa = envState.frontPhase * 0.9 + cfg.seed;
+    gl.uniform2f(U('uFrontDir'), Math.cos(fa), Math.sin(fa)); }
+  gl.uniform4f(U('uTray'), envState.trayBlend > 0.02 ? 1 : 0, cfg.trayStyle, envState.pile, envState.scatter);
+  { const tr = trayTransform();
+    gl.uniform4f(U('uObj'), tr.tilt, tr.lift, tr.shiftX, tr.pivotX); }
   gl.uniform3fv(U('uFilterBase'), b.filter);
   gl.uniform3fv(U('uFilterSpeckle1'), b.speckle1);
   gl.uniform3fv(U('uFilterSpeckle2'), b.speckle2);
@@ -1123,13 +1618,15 @@ function setUniforms(time){
     const ang = phase * 2.1 + i * 2.35 + 0.7;
     const rr = 0.115 * (0.62 + 0.16 * Math.sin(phase * 1.3 + i * 1.9));
     gl.uniform3f(U('uFlake' + i),
-      -0.045 + 0.028 * Math.sin(phase + i * 1.7),
-      Math.cos(ang) * rr, Math.sin(ang) * rr);
+      -0.045 + 0.028 * Math.sin(phase + i * 1.7) + envState.ashLoad * 0.018,
+      Math.cos(ang + envState.frontPhase * 0.16) * rr - envState.ashLoad * 0.010,
+      Math.sin(ang + envState.frontPhase * 0.16) * rr);
   }
 }
 function draw(time){
   setUniforms(time);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
+  drawParticles(time);
 }
 function sampleNonBlack(){
   try {
@@ -1153,6 +1650,7 @@ function frame(now){
   const dt = clamp(dtMs / 1000, 0, 0.1);
   if (!document.hidden) shaderTime += dt * (reducedMotion ? 0.35 : 1);
   if (!document.hidden) updateAuto(dt * cfg.speed); /* visible time only: no jump after tab switch */
+  if (!document.hidden) updateEnv(dt);
   autoUiT += dt; if (autoUiT > 0.25){ autoUiT = 0; if (cfg.autoBurn) syncBurnUI(); }
   /* Inertia + auto-rotate */
   if (pointers.size === 0){
@@ -1190,7 +1688,8 @@ function frame(now){
     hudEl.textContent =
       BRANDS[cfg.brandIndex].name + ' · burn ' + cfg.burn.toFixed(2) + ' · seed ' + cfg.seed.toFixed(1) + '\n' +
       'FPS ' + fpsShown + ' · ' + renderW + '×' + renderH + ' · q:' + cfg.quality +
-      (adaptiveScale < 0.99 ? ' · auto ' + Math.round(adaptiveScale * 100) + '%' : '') + (cfg.autoBurn ? '\nauto-burn ' + (autoState.finished ? 'done' : fmtClock(remainingSec()) + ' left' + (autoState.pulling ? ' · pull' : ' · smolder')) : '');
+      (adaptiveScale < 0.99 ? ' · auto ' + Math.round(adaptiveScale * 100) + '%' : '') + (cfg.autoBurn ? '\nauto-burn ' + (autoState.finished ? 'done' : fmtClock(remainingSec()) + ' left' + (autoState.pulling ? ' · pull' : ' · smolder')) : '') +
+      ((cfg.wind || cfg.tray) ? '\nenv heat ' + envState.heat.toFixed(2) + ' · ash ' + Math.round(envState.ashLoad*100) + '%' + (cfg.tray ? ' · pile ' + Math.round(envState.pile*100) + '%' : '') : '');
   }
 }
 function startLoop(){
@@ -1220,7 +1719,7 @@ canvas.addEventListener('webglcontextrestored', () => {
 const pointers = new Map();
 let pinchDist = 0, lastTap = 0;
 canvas.addEventListener('pointerdown', e => {
-  canvas.setPointerCapture(e.pointerId);
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   cam.vTheta = cam.vPhi = cam.vRadius = 0;
   if (pointers.size === 2){
@@ -1320,8 +1819,9 @@ bindSlider('s-smoke', 'v-smoke', 'smoke', 2);
 bindSlider('s-ember', 'v-ember', 'ember', 2);
 bindSlider('s-glow', 'v-glow', 'glow', 2);
 bindSlider('s-exp', 'v-exp', 'exposure', 2);
-bindSlider('s-winddir', 'v-winddir', 'windAngle', 0, '°');
-bindSlider('s-windstr', 'v-windstr', 'windStrength', 2);
+bindSlider('s-winddir', 'v-winddir', 'windAngle', 0, '°', null, () => syncSeedUrl());
+bindSlider('s-windstr', 'v-windstr', 'windStrength', 2, '', null, () => syncSeedUrl());
+bindSlider('s-humidity', 'v-humidity', 'humidity', 2, '', v => Math.round(v * 100) + '%', () => syncSeedUrl());
 function setToggle(id, on){ $(id).setAttribute('aria-checked', on ? 'true' : 'false'); }
 function bindToggle(id, key, onChange){
   const el = $(id);
@@ -1333,11 +1833,22 @@ function bindToggle(id, key, onChange){
   });
 }
 bindToggle('t-rotate', 'autoRotate');
-bindToggle('t-wind', 'wind');
+bindToggle('t-wind', 'wind', () => syncSeedUrl());
 bindToggle('t-gusts', 'gusts', on => {
   if (on && !cfg.wind){ cfg.wind = true; setToggle('t-wind', true); toast('Wind on — gusts need wind.'); }
+  syncSeedUrl();
 });
 bindToggle('t-ash', 'ash');
+bindToggle('t-tray', 'tray', on => { syncSeedUrl(); if (on) toast('Ashtray on — ash will accumulate.'); });
+document.querySelectorAll('#tray-style-seg button').forEach(btn => {
+  btn.setAttribute('aria-pressed', +btn.dataset.style === cfg.trayStyle ? 'true' : 'false');
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tray-style-seg button').forEach(b =>
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    cfg.trayStyle = +btn.dataset.style;
+    syncSeedUrl();
+  });
+});
 bindToggle('t-autoburn', 'autoBurn', on => setAutoBurn(on));
 document.querySelectorAll('#quality-seg button').forEach(btn => {
   btn.setAttribute('aria-pressed', btn.dataset.q === cfg.quality ? 'true' : 'false');
@@ -1357,13 +1868,17 @@ function syncSeedUrl(){
     keep.set('brand', BRANDS[cfg.brandIndex].id);
     keep.set('rim', cfg.rim.toFixed(2));
     if (cfg.autoBurn) keep.set('autoburn', '1');
+    if (cfg.wind){ keep.set('wind', '1'); keep.set('winddir', String(Math.round(cfg.windAngle))); keep.set('windstr', cfg.windStrength.toFixed(2)); }
+    if (cfg.gusts) keep.set('gusts', '1');
+    if (Math.abs(cfg.humidity - 0.45) > 0.001) keep.set('humidity', cfg.humidity.toFixed(2));
+    if (cfg.tray){ keep.set('ashtray', '1'); keep.set('traystyle', String(cfg.trayStyle)); }
     if (params.get('quality')) keep.set('quality', params.get('quality'));
     if (cfg.speed > 1) keep.set('speed', String(cfg.speed));
     u.search = keep.toString();
     history.replaceState(null, '', u);
   } catch (e) { /* file:// etc. */ }
 }
-$('btn-newseed').addEventListener('click', () => { cfg.seed = Math.random() * 100; resetPullSchedule(); syncSeedUrl(); });
+$('btn-newseed').addEventListener('click', () => { cfg.seed = Math.random() * 100; resetPullSchedule(); resetEnv(true); syncSeedUrl(); });
 $('btn-reset').addEventListener('click', resetView);
 
 /* ---- PNG export: render off-size, always restore, null-blob safe ---- */
@@ -1439,8 +1954,9 @@ try {
 }
 /* Test/debug handle (state snapshot + auto-burn QA hooks). */
 window.__cig = () => ({ cfg: Object.assign({}, cfg), cam: Object.assign({}, cam),
-  auto: Object.assign({}, autoState), remaining: remainingSec(),
+  auto: Object.assign({}, autoState), remaining: remainingSec(), env: envSummary(),
   renderW, renderH, fps: fpsShown, adaptiveScale, contextLost, firstFrameChecked });
+window.__cigEnv = o => setEnvQA(o);
 window.__cigStep = s => { updateAuto(s); syncBurnUI(); return window.__cig(); };
 window.__cigPull = () => { forcePull(); return window.__cig(); };
 </script>
