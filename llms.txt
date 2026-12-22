@@ -21,7 +21,7 @@
 - [DEMO DROP — Daily Micro-Demos](https://g-e-l-w-a-v-e.github.io/portfolio/demos/): DEMO DROP: one standalone micro-demo a day. Old-school demoscene on odd days, Gen Z on even days. Canvas, mobile-first, zero external assets.
 - [Games](https://g-e-l-w-a-v-e.github.io/portfolio/games.html): Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
 - [Portfolio](https://g-e-l-w-a-v-e.github.io/portfolio/): Case studies: Lane 5 cashier sim, Engine Moonshot 26, GELWAVE site, Felines growth system, Kleinanzeigen outlier hunt. Forward-deployed engineering, live artifacts.
-- [Lane 5 Docs](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html): Lane 5 Cashier Sim documentation: architecture, 262 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- [Lane 5 Docs](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html): Lane 5 Cashier Sim documentation: architecture, 268 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
 - [Lane 5 — The Prompt](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html): The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
 - [Lane 5 · Cashier Sim](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html): Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conveyor, procedural customers, manual register, career and arcade modes.
 
