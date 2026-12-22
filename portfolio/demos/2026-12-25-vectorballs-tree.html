@@ -1,14 +1,14 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vectorballs Tree — DEMO DROP #005 | GELWAVE</title><meta name="description" content="Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vectorballs Tree — DEMO DROP #005 | GELWAVE</title><meta name="description" content="Vectorballs Tree: rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html">
 
 <style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#0a0a14;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
 #ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#7df9ff}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
-body.hide #ui,body.hide #bar{display:none}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Vectorballs Tree","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Vectorballs Tree — DEMO DROP #005 | GELWAVE"><meta property="og:description" content="Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Vectorballs Tree — DEMO DROP #005 | GELWAVE"><meta name="twitter:description" content="Vectorballs Tree: Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."></head><body>
-<canvas id="c"></canvas><div id="ui"><div><h1>▓ Vectorballs Tree</h1><p>Rotating 3D Christmas tree of shaded vector balls. Drag to spin.</p></div><div><a href="./">DEMOS</a></div></div>
+body.hide #ui{display:none}body.hide #bar{display:block;pointer-events:none}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);opacity:.6;pointer-events:auto}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Vectorballs Tree","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Vectorballs Tree — DEMO DROP #005 | GELWAVE"><meta property="og:description" content="Vectorballs Tree: rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Vectorballs Tree — DEMO DROP #005 | GELWAVE"><meta name="twitter:description" content="Vectorballs Tree: rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."></head><body>
+<canvas id="c" role="img" aria-label="Vectorballs Tree — DEMO DROP #005 interactive canvas demo"></canvas><div id="ui"><div><h1>▓ Vectorballs Tree</h1><p>Rotating 3D Christmas tree of shaded vector balls. Drag to spin.</p></div><div><a href="./">DEMOS</a></div></div>
 <div id="bar"><button id="act">BURST</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
 <script>
 "use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
@@ -19,13 +19,13 @@ let R=rng(seed);document.getElementById('sv').textContent=seed;
 const P={x:W/2,y:H/2,down:false,px:W/2,py:H/2,vx:0,vy:0};
 cv.addEventListener('pointerdown',e=>{P.down=true;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY;tap&&tap(e)});
 cv.addEventListener('pointermove',e=>{P.vx=e.clientX-P.x;P.vy=e.clientY-P.y;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY});
-addEventListener('pointerup',()=>P.down=false);
+addEventListener('pointerup',()=>P.down=false);addEventListener('pointercancel',()=>P.down=false);
 let paused=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE'};
-document.getElementById('hide').onclick=()=>document.body.classList.toggle('hide');
+document.getElementById('hide').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.textContent=h?'SHOW UI':'HIDE UI';e.target.setAttribute('aria-pressed',h)};
 document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init&&init()};
 document.getElementById('act').onclick=()=>action&&action();
-addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.body.classList.toggle('hide');if(e.key==' ' ){e.preventDefault();document.getElementById('pause').click()}});
+addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.getElementById('hide').click();if(e.key==' '&&!/BUTTON|INPUT/.test((e.target&&e.target.tagName)||'')){e.preventDefault();document.getElementById('pause').click()}});
 let tap=null,action=null,init=null;const T0=performance.now();
 
 let balls=[],spin=0,burst=0;

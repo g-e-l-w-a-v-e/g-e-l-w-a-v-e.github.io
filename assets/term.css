@@ -37,6 +37,10 @@ li::marker{color:var(--acc2)}
 .skills,.card,section{border-color:var(--line)!important}
 footer{color:var(--mut);font-size:.88em}
 html,body{max-width:100%;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}
-img,video,table{max-width:100%;height:auto}
+img,video{max-width:100%;height:auto}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+a,code{overflow-wrap:anywhere}
+p,li,blockquote,h1,h2,h3{overflow-wrap:break-word}
+.share a,.share button{padding:.5rem .85rem;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:480px){body{font-size:16px}header,main,footer{padding:.9rem}nav{gap:.5rem .7rem}.pxstrip canvas{width:26px;height:26px}h1{font-size:1.35em}}
 @media(prefers-reduced-motion:reduce){h1::after{animation:none}}

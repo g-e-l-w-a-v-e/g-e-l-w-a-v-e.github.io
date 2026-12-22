@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Copper Dawn — DEMO DROP #001 | GELWAVE</title>
-<meta name="description" content="DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — multi-layer plasma, copper raster bars, tunnel, vectorballs, starfield warp, sine scroller, beat-synced chiptune. Zero external assets.">
+<meta name="description" content="DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — plasma, copper bars, tunnel, vectorballs, sine scroller, chiptune. Zero assets.">
 <link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html">
 
 
@@ -23,13 +23,13 @@ header b{color:var(--ac);letter-spacing:.12em}header span{opacity:.85;font-size:
 #bar{position:fixed;z-index:6;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:6px;flex-wrap:wrap}
 button{flex:1;min-width:62px;min-height:44px;background:var(--pn);color:var(--ink);border:2px solid var(--ln);border-bottom-width:4px;font:inherit;font-size:12px;cursor:pointer}
 button:active{transform:translateY(2px);border-bottom-width:2px}button.on{color:#000;background:var(--ac);border-color:#8a6a00}
-body.hide header,body.hide #hud,body.hide #hint,body.hide #bar{display:none}
-</style><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Copper Dawn — DEMO DROP #001 | GELWAVE"><meta property="og:description" content="DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — multi-layer plasma, copper raster bars, tunnel, vectorballs, starfield warp, sine scroller, beat-synced chiptune. Zero external assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Copper Dawn — DEMO DROP #001 | GELWAVE"><meta name="twitter:description" content="DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — multi-layer plasma, copper raster bars, tunnel, vectorballs, starfield warp, sine scroller, beat-synced chiptune. Zero external assets."></head><body>
+body.hide header,body.hide #hud,body.hide #hint{display:none}body.hide #bar{display:block}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);opacity:.6;min-width:76px}
+</style><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Copper Dawn — DEMO DROP #001 | GELWAVE"><meta property="og:description" content="DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — plasma, copper bars, tunnel, vectorballs, sine scroller, chiptune. Zero assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Copper Dawn — DEMO DROP #001 | GELWAVE"><meta name="twitter:description" content="DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — plasma, copper bars, tunnel, vectorballs, sine scroller, chiptune. Zero assets."></head><body>
 <canvas id="c" width="480" height="270" aria-label="Copper Dawn demoscene demo"></canvas>
 <div id="crt"></div><div id="vig"></div>
-<header><div><b>▓ COPPER DAWN</b> <span>DEMO DROP #001 · v2</span></div><span id="scene">PLASMA</span></header>
+<header><div><h1 style="display:inline;font-size:inherit;letter-spacing:.12em;color:var(--ac)">▓ COPPER DAWN</h1> <span>DEMO DROP #001 · v2</span></div><span id="scene">PLASMA</span></header>
 <div id="hud">60 FPS</div><div id="hint">drag bend · hold warp<br>tap burst · H hide UI</div>
-<div id="bar"><button id="mus">♪ MUSIC</button><button id="scn">SCENE</button><button id="pal">PALETTE</button><button id="warp">WARP</button><button id="full">FULL</button></div>
+<div id="bar"><button id="mus">♪ MUSIC</button><button id="scn">SCENE</button><button id="pal">PALETTE</button><button id="warp">WARP</button><button id="full">FULL</button><button id="hide">HIDE UI</button></div>
 <script>
 'use strict';
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -134,16 +134,18 @@ document.getElementById('scn').onclick=()=>setScene((scene+1)%SCENES.length);
 document.getElementById('pal').onclick=()=>setPal(palIdx+1);
 const warpBtn=document.getElementById('warp');
 warpBtn.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;warpBtn.classList.add('on')});
-addEventListener('pointerup',()=>{holding=false;warpBtn.classList.remove('on')});
-document.getElementById('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()};
+addEventListener('pointerup',()=>{holding=false;warpBtn.classList.remove('on')});addEventListener('pointercancel',()=>{holding=false;warpBtn.classList.remove('on')});warpBtn.addEventListener('pointerleave',()=>{holding=false;warpBtn.classList.remove('on')});
+document.getElementById('full').onclick=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():(document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen());if(r&&r.catch)r.catch(()=>{})}catch(err){}};
+document.getElementById('hide').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.textContent=h?'SHOW UI':'HIDE UI';e.target.setAttribute('aria-pressed',h)};
 let downAt=0,downX=0,downY=0,moved=0;
 cv.addEventListener('pointerdown',e=>{downAt=performance.now();downX=e.clientX;downY=e.clientY;moved=0;tx=e.clientX/innerWidth;ty=e.clientY/innerHeight;
  setTimeout(()=>{if(performance.now()-downAt>=240&&moved<14)holding=true},250)});
 cv.addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=e.clientY/innerHeight;moved=Math.max(moved,Math.hypot(e.clientX-downX,e.clientY-downY))});
+cv.addEventListener('pointercancel',()=>{holding=false});
 cv.addEventListener('pointerup',e=>{holding=false;if(performance.now()-downAt<240&&moved<14)burst(e.clientX/innerWidth*W,e.clientY/innerHeight*H,80)});
 cv.addEventListener('dblclick',()=>document.getElementById('full').click());
-addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')document.body.classList.toggle('hide');
- if(e.key===' '){e.preventDefault();holding=true}if(e.key==='m'||e.key==='M')toggleMusic();
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')document.getElementById('hide').click();
+ if(e.key===' '&&!/BUTTON|INPUT/.test((e.target&&e.target.tagName)||'')){e.preventDefault();holding=true}if(e.key==='m'||e.key==='M')toggleMusic();
  if(e.key==='s'||e.key==='S')setScene((scene+1)%SCENES.length);if(e.key==='p'||e.key==='P')setPal(palIdx+1)});
 addEventListener('keyup',e=>{if(e.key===' ')holding=false});
 setTimeout(()=>burst(W/2,H*.35,110),450);

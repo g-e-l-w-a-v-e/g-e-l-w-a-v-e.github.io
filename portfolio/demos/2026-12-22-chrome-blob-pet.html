@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chrome Blob Pet — DEMO DROP #002 | GELWAVE</title><meta name="description" content="Chrome Blob Pet v3: up to 100 gelatinous soft-body blobs with ego, status, bonds, psychological moods and thought bubbles. Drag, throw, split, feed. Progress saves locally. Standalone canvas demo, mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chrome Blob Pet — DEMO DROP #002 | GELWAVE</title><meta name="description" content="Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles. Drag, throw, split, feed. Saves locally. Mobile-first, zero assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html">
 <style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#0a0a14;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000;z-index:3}
 #ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.88;margin-top:3px;max-width:72vw;line-height:1.45}#ui a{color:#7df9ff;pointer-events:auto}
@@ -12,9 +12,9 @@ button{pointer-events:auto;min-height:44px;padding:10px 13px;border:2px solid #f
 #dbg input[type=range]{width:104px;accent-color:#7df9ff}
 #dbg .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#dbg .row button{min-height:36px;padding:7px 9px;font-size:11px}
 #stats{color:#bfefff;line-height:1.5;margin-bottom:6px;white-space:pre-line}
-body.hide #ui,body.hide #bar,body.hide #dbg{display:none}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Chrome Blob Pet","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta property="og:description" content="100 gelatinous blobs with ego, moods, bonds and thought bubbles. Drag, throw, split, feed. Saves locally."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta name="twitter:description" content="100 gelatinous blobs with ego, moods, bonds and thought bubbles. Drag, throw, split, feed."></head><body>
-<canvas id="c"></canvas>
+body.hide #ui,body.hide #dbg{display:none}body.hide #bar{display:block;pointer-events:none}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);opacity:.6;pointer-events:auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Chrome Blob Pet","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta property="og:description" content="Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles. Drag, throw, split, feed. Saves locally. Mobile-first, zero assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Chrome Blob Pet — DEMO DROP #002 | GELWAVE"><meta name="twitter:description" content="Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles. Drag, throw, split, feed. Saves locally. Mobile-first, zero assets."></head><body>
+<canvas id="c" role="img" aria-label="Chrome Blob Pet — DEMO DROP #002 interactive canvas demo"></canvas>
 <div id="ui"><div><h1>▓ Chrome Blob Pet</h1><p>Drag a blob · throw it · tap blob = split · tap space = snacks.<br>They have ego now. Progress auto-saves.</p></div><div><a href="./">DEMOS</a></div></div>
 <div id="dbg"><h2>⚙ DEBUG / MOLECULE TOOLBOX</h2><div id="stats"></div><div id="toggles"></div><div id="sliders"></div>
 <div class="row"><button id="d-spawn">+10 BLOBS</button><button id="d-feed">FEED ALL</button><button id="d-ego">EGO BOOST</button><button id="d-reset">RESET SAVE</button></div></div>
@@ -92,20 +92,23 @@ function mergePair(){if(blobs.length<2)return;let best=null,bd=1e18;
  const[a,b]=best;a.r=Math.min(76,Math.sqrt(a.r*a.r+b.r*b.r));a.x=(a.x+b.x)/2;a.y=(a.y+b.y)/2;
  a.ego=clamp(Math.max(a.ego,b.ego)+.1,0,1);blobs=blobs.filter(o=>o!==b);
  a.think='we are one again';a.thinkT=2.6;a.mood='play';a.moodT=2;saveSoon()}
-const P={x:W/2,y:H/2,down:false,speed:0,downAt:0,moved:0,drag:null,dx:0,dy:0,hist:[]};
+const P={x:W/2,y:H/2,down:false,speed:0,downAt:0,moved:0,drag:null,dx:0,dy:0,hist:[],pid:null};
 function blobAt(px,py){let best=null,bd=1e18;
  for(const b of blobs){const d=Math.hypot(b.x-px,b.y-py);if(d<b.r+22&&d<bd){bd=d;best=b}}return best}
 cv.addEventListener('pointerdown',e=>{
+ if(P.down)return; // one pointer owns the drag; ignore extra touches
  try{cv.setPointerCapture(e.pointerId)}catch(err){}
- P.down=true;P.x=e.clientX;P.y=e.clientY;P.downAt=performance.now();P.moved=0;P.speed=0;P.hist=[{x:P.x,y:P.y,t:performance.now()}];
+ P.pid=e.pointerId;P.down=true;P.x=e.clientX;P.y=e.clientY;P.downAt=performance.now();P.moved=0;P.speed=0;P.hist=[{x:P.x,y:P.y,t:performance.now()}];
  const b=blobAt(P.x,P.y);
  if(b){P.drag=b;P.dx=b.x-P.x;P.dy=b.y-P.y;b.mood='dragged';b.moodT=99;if(R()<.7)say(b,'dragged',1.8)}});
 cv.addEventListener('pointermove',e=>{
+ if(P.down&&e.pointerId!==P.pid)return;
  const dx=e.clientX-P.x,dy=e.clientY-P.y;P.moved+=Math.hypot(dx,dy);P.speed=Math.hypot(dx,dy);
  P.x=e.clientX;P.y=e.clientY;
  P.hist.push({x:P.x,y:P.y,t:performance.now()});if(P.hist.length>6)P.hist.shift()});
 function endPointer(e){
- const wasDrag=P.drag;P.down=false;P.drag=null;
+ if(e.pointerId!==undefined&&P.pid!==null&&e.pointerId!==P.pid)return;
+ const wasDrag=P.drag;P.down=false;P.drag=null;P.pid=null;
  if(wasDrag){
   const h=P.hist,dt=Math.max(16,performance.now()-(h[0]?.t||performance.now()));
   const vx=(P.x-(h[0]?.x??P.x))/dt*16,vy=(P.y-(h[0]?.y??P.y))/dt*16;
@@ -115,7 +118,10 @@ function endPointer(e){
   return}
  if(performance.now()-P.downAt<400&&P.moved<14)tap(e.clientX,e.clientY)}
 cv.addEventListener('pointerup',endPointer);
-cv.addEventListener('pointercancel',endPointer);
+cv.addEventListener('pointercancel',e=>{ // cancel is not a tap: no split, no throw, no snacks
+ if(P.pid!==null&&e.pointerId!==P.pid)return;
+ if(P.drag){P.drag.mood='wander';P.drag.moodT=1}
+ P.down=false;P.drag=null;P.pid=null});
 function tap(px,py){const b=blobAt(px,py);
  if(b){split(b);return}
  for(let i=0;i<3;i++)spawnSnack(px+(R()-.5)*56,py+(R()-.5)*56);
@@ -207,7 +213,7 @@ function step(b,dt,t,grid){
   b.vx*=SIM.viscosity;b.vy*=SIM.viscosity;
  }
  b.x+=b.vx*(RM?.65:1);b.y+=b.vy*(RM?.65:1);
- const top=86,bot=H-86;
+ const top=86,bot=H-(W<560?138:86);
  if(b.x<b.r*.7){b.x=b.r*.7;b.vx=Math.abs(b.vx)*.8}if(b.x>W-b.r*.7){b.x=W-b.r*.7;b.vx=-Math.abs(b.vx)*.8}
  if(b.y<top){b.y=top;b.vy=Math.abs(b.vy)*.8}if(b.y>bot){b.y=bot;b.vy=-Math.abs(b.vy)*.8}
  const stretch=clamp(Math.hypot(b.vx,b.vy)*.012,0,.34),ang=Math.atan2(b.vy,b.vx);
@@ -224,10 +230,10 @@ function step(b,dt,t,grid){
 function bubble(b){
  if(!FX.bubbles||b.thinkT<=0||!b.think)return;
  x.font='600 12px ui-monospace,monospace';const w=x.measureText(b.think).width+18,h=24;
- let bx=clamp(b.x-w/2,6,W-w-6),by=b.y-b.r-h-18;if(by<72)by=b.y+b.r+16;
+ let bx=clamp(b.x-w/2,6,Math.max(6,W-w-6)),by=b.y-b.r-h-18;if(by<72)by=b.y+b.r+16;
  x.globalAlpha=Math.min(1,b.thinkT/.4);
  x.fillStyle='rgba(255,255,255,.94)';x.strokeStyle='rgba(20,20,40,.35)';x.lineWidth=1;
- x.beginPath();x.roundRect(bx,by,w,h,11);x.fill();x.stroke();
+ x.beginPath();if(x.roundRect)x.roundRect(bx,by,w,h,11);else x.rect(bx,by,w,h);x.fill();x.stroke();
  x.beginPath();x.arc(b.x-6,by+(by<b.y?h+5:-5),4,0,7);x.fill();
  x.beginPath();x.arc(b.x-11,by+(by<b.y?h+12:-12),2.4,0,7);x.fill();
  x.fillStyle='#14142a';x.textAlign='center';x.textBaseline='middle';x.fillText(b.think,bx+w/2,by+h/2+1);
@@ -284,7 +290,7 @@ function drawBlob(b,t,detail){
   x.fillText('#'+b.id+' '+b.base+'/'+b.mood+' ego '+b.ego.toFixed(2),b.x,b.y+r+14)}
  if(FX.vectors){x.strokeStyle='#7df9ff';x.lineWidth=2;x.beginPath();x.moveTo(b.x,b.y);
   x.lineTo(b.x+b.vx*22,b.y+b.vy*22);x.stroke()}}
-let fps=60,last=performance.now(),frameN=0;
+let fps=60,last=performance.now(),frameN=0,acc=0;
 function frame(now){requestAnimationFrame(frame);
  const rawDt=(now-last)/1000;last=now;if(rawDt>0)fps=lerp(fps,1/Math.max(rawDt,.001),.05);
  if(paused)return;
@@ -298,7 +304,9 @@ function frame(now){requestAnimationFrame(frame);
   x.fillStyle=`hsla(${(s.hue+t*90)%360},95%,74%,.95)`;x.beginPath();x.arc(s.x,s.y,s.r*pu,0,7);x.fill();
   x.fillStyle='#fff';x.beginPath();x.arc(s.x-s.r*.3,s.y-s.r*.3,s.r*.32,0,7);x.fill()}
  const grid=buildGrid();
- for(const b of blobs)step(b,dt,t,grid);
+ acc+=dt;let steps=0; // fixed 60Hz sim: 120Hz screens must not run blobs at 2x
+ while(acc>=1/60&&steps<3){for(const b of blobs)step(b,1/60,t,grid);acc-=1/60;steps++}
+ if(steps===3)acc=0;
  if(FX.metaballs){x.globalCompositeOperation='lighter';x.lineCap='round';
   for(const b of blobs)for(const o of neighbours(grid,b)){if(o.id<=b.id)continue;
    const d=Math.hypot(b.x-o.x,b.y-o.y),reach=b.r+o.r+44;
@@ -317,7 +325,7 @@ function frame(now){requestAnimationFrame(frame);
  [...blobs].filter(b=>b.thinkT>0).sort((a,b)=>b.r-a.r).slice(0,12).forEach(bubble);
  x.fillStyle='rgba(255,255,255,.92)';x.font='700 12px ui-monospace';x.textAlign='center';
  const bases=[...new Set(blobs.map(b=>b.base))].join(' ');
- x.fillText(blobs.length+'/'+MAX+' blobs · '+bases+' 🫧',W/2,H-72);
+ x.fillText(blobs.length+'/'+MAX+' blobs · '+bases+' 🫧',W/2,H-(W<560?124:72));
  if(frameN%20===0)updateStats();
  if(frameN%180===0)save()}
 let saveTimer=0;
@@ -326,28 +334,33 @@ function save(){try{
  const data={v:3,seed,idc,stats,fx:FX,sim:SIM,
   blobs:blobs.map(b=>({id:b.id,x:b.x/W,y:b.y/H,r:b.r,hue:b.hue,gen:b.gen,ego:b.ego,
    energy:b.energy,hunger:b.hunger,esteem:b.esteem,curiosity:b.curiosity,shyness:b.shyness,
-   sociability:b.sociability,dominance:b.dominance,base:b.base,bond:b.bond,age:b.age})),
+   sociability:b.sociability,dominance:b.dominance,base:b.base,bond:Object.fromEntries(Object.entries(b.bond).filter(([k])=>blobs.some(o=>o.id==k))),age:b.age})),
   snacks:snacks.map(s=>({x:s.x/W,y:s.y/H,r:s.r,hue:s.hue}))};
  localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 function load(){try{
  if(QS.has('fresh'))return false;
  const raw=localStorage.getItem(KEY);if(!raw)return false;
  const d=JSON.parse(raw);if(!d||d.v!==3||!Array.isArray(d.blobs)||!d.blobs.length)return false;
- seed=d.seed||seed;R=rng(seed);document.getElementById('sv').textContent=seed;
- idc=d.idc||d.blobs.length;stats=d.stats||stats;
- Object.assign(FX,d.fx||{});Object.assign(SIM,d.sim||{});
- blobs=d.blobs.slice(0,MAX).map(s=>{const b=makeBlob(s.x*W,s.y*H,s.r,s.hue);
-  Object.assign(b,{id:s.id,gen:s.gen||0,ego:s.ego,energy:s.energy,hunger:s.hunger,esteem:s.esteem,
-   curiosity:s.curiosity,shyness:s.shyness,sociability:s.sociability,dominance:s.dominance,
-   base:s.base||'content',bond:s.bond||{},age:s.age||0});return b});
- snacks=(d.snacks||[]).map(s=>({x:s.x*W,y:s.y*H,r:s.r,hue:s.hue,t:R()*6.28}));
+ const num=(v,a,b,fb)=>Number.isFinite(+v)?clamp(+v,a,b):fb;
+ seed=Number.isFinite(+d.seed)&&+d.seed?+d.seed:seed;R=rng(seed);document.getElementById('sv').textContent=seed;
+ idc=Number.isFinite(+d.idc)?Math.max(0,+d.idc|0):d.blobs.length;
+ if(d.stats&&typeof d.stats==='object')stats={splits:num(d.stats.splits,0,1e9,0)|0,eaten:num(d.stats.eaten,0,1e9,0)|0,throws:num(d.stats.throws,0,1e9,0)|0,born:num(d.stats.born,0,9e15,Date.now())};
+ if(d.fx&&typeof d.fx==='object')for(const k in FX)if(typeof d.fx[k]==='boolean')FX[k]=d.fx[k];
+ if(d.sim&&typeof d.sim==='object'){SIM.viscosity=num(d.sim.viscosity,.88,.995,SIM.viscosity);SIM.social=num(d.sim.social,0,2,SIM.social);SIM.ego=num(d.sim.ego,0,2,SIM.ego);SIM.speed=num(d.sim.speed,.3,2,SIM.speed)}
+ blobs=d.blobs.slice(0,MAX).filter(s=>s&&typeof s==='object').map((s,i)=>{const b=makeBlob(num(s.x,0,1,.5)*W,num(s.y,0,1,.5)*H,num(s.r,8,76,30),num(s.hue,0,360,190));
+  Object.assign(b,{id:Number.isFinite(+s.id)?+s.id:i,gen:num(s.gen,0,999,0)|0,ego:num(s.ego,0,1,.5),energy:num(s.energy,0,1,.8),hunger:num(s.hunger,0,1,.2),esteem:num(s.esteem,0,1,.5),
+   curiosity:num(s.curiosity,0,1,.5),shyness:num(s.shyness,0,1,.5),sociability:num(s.sociability,0,1,.5),dominance:num(s.dominance,0,1,.5),
+   base:typeof s.base==='string'?s.base:'content',bond:(s.bond&&typeof s.bond==='object')?s.bond:{},age:num(s.age,0,1e9,0)});return b});
+ if(!blobs.length)return false;
+ idc=Math.max(idc,...blobs.map(b=>b.id+1));
+ snacks=(Array.isArray(d.snacks)?d.snacks:[]).filter(s=>s&&typeof s==='object').slice(0,24).map(s=>({x:num(s.x,0,1,.5)*W,y:num(s.y,0,1,.5)*H,r:num(s.r,3,14,7),hue:num(s.hue,0,360,0),t:R()*6.28}));
  if(!snacks.length)for(let i=0;i<5;i++)spawnSnack();
  if(blobs[0]){blobs[0].think='we remembered you';blobs[0].thinkT=3}
  return true}catch(e){return false}}
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 addEventListener('beforeunload',save);
 document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE';if(paused)save()};
-document.getElementById('hide').onclick=()=>document.body.classList.toggle('hide');
+document.getElementById('hide').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.textContent=h?'SHOW UI':'HIDE UI';e.target.setAttribute('aria-pressed',h)};
 document.getElementById('act').onclick=()=>splitLargest();
 document.getElementById('merge').onclick=()=>mergePair();
 document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);
@@ -382,8 +395,8 @@ document.getElementById('d-ego').onclick=()=>{blobs.forEach(b=>{b.ego=clamp(b.eg
  b.esteem=clamp(b.esteem+.2,0,1);if(R()<.4)say(b,'proud',2.4)});saveSoon()};
 document.getElementById('d-reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}init(true);save();updateStats()};
 addEventListener('keydown',e=>{
- if(e.key==='h'||e.key==='H')document.body.classList.toggle('hide');
- if(e.key===' '){e.preventDefault();document.getElementById('pause').click()}
+ if(e.key==='h'||e.key==='H')document.getElementById('hide').click();
+ if(e.key===' '&&!/BUTTON|INPUT/.test((e.target&&e.target.tagName)||'')){e.preventDefault();document.getElementById('pause').click()}
  if(e.key==='s'||e.key==='S')splitLargest();
  if(e.key==='d'||e.key==='D')document.getElementById('debug').click()});
 if(!load())init(true);
