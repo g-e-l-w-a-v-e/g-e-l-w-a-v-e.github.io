@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<title>Cigarette Viewer — Procedural Raymarched Demo | GELWAVE</title>
+<meta name="description" content="Cigarette Viewer: a procedural raymarched cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets, mobile-first.">
+<link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="GELWAVE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cigarette Viewer — Procedural Raymarched Demo | GELWAVE">
+<meta property="og:description" content="One HTML file, raw WebGL, zero assets: raymarched cigarette, 8 brands, seeded burn, ember and volumetric smoke. Drag to orbit, pinch to zoom.">
+<meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cigarette Viewer — Procedural Raymarched Demo | GELWAVE">
+<meta name="twitter:description" content="Procedural raymarched cigarette. 8 brands, seeded burn, smoke, wind. Standalone, mobile-first.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural raymarched cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets."}</script>
+<style>
+  :root{--bg:#08080a;--panel-bg:rgba(18,18,22,.94);--panel-border:rgba(255,255,255,.09);--text:#e8e6e1;--muted:#9a978f;--accent:#ff7a2e}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+  #canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+  #canvas:active{cursor:grabbing}
+  #canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+  #hud{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;padding:6px 10px;background:rgba(0,0,0,.5);border:1px solid var(--panel-border);border-radius:6px;font-size:11px;font-family:ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;z-index:10;line-height:1.6;white-space:pre}
+  #settings-toggle{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:12px;background:rgba(18,18,22,.78);border:1px solid var(--panel-border);color:var(--text);font-size:22px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:20;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+  #settings-toggle:focus-visible,.close-btn:focus-visible,.btn:focus-visible,.brand-chip:focus-visible,.segmented button:focus-visible,.toggle-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #panel{position:fixed;top:0;right:0;width:min(360px,92vw);height:100%;height:100dvh;background:var(--panel-bg);border-left:1px solid var(--panel-border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:25;transform:translateX(105%);visibility:hidden;transition:transform .28s cubic-bezier(.4,0,.2,1),visibility 0s linear .28s;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+  #panel.open{transform:translateX(0);visibility:visible;transition:transform .28s cubic-bezier(.4,0,.2,1)}
+  .panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--panel-border)}
+  .panel-title{font-size:15px;font-weight:600}
+  .panel-sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .close-btn{width:40px;height:40px;border-radius:8px;background:transparent;border:1px solid var(--panel-border);color:var(--text);font-size:16px;cursor:pointer;flex-shrink:0}
+  .section-title{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}
+  .control-group{margin-bottom:16px}
+  .control-label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:500;margin-bottom:8px}
+  .control-value{font-family:ui-monospace,monospace;font-size:11px;color:var(--accent)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;touch-action:pan-y;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;background:rgba(255,255,255,.12);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--accent);border:none}
+  input[type=range]::-moz-range-track{height:4px;background:rgba(255,255,255,.12);border-radius:2px}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border:none;border-radius:50%;background:var(--accent)}
+  input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 0;cursor:pointer;font-size:12px;background:none;border:none;color:var(--text);text-align:left;font-family:inherit;min-height:44px}
+  .toggle-switch{width:40px;height:24px;background:rgba(255,255,255,.12);border-radius:12px;position:relative;transition:background .2s;flex-shrink:0}
+  .toggle-switch::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s}
+  .toggle-row[aria-checked="true"] .toggle-switch{background:var(--accent)}
+  .toggle-row[aria-checked="true"] .toggle-switch::after{transform:translateX(16px)}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .btn{min-height:44px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--panel-border);color:var(--text);font-size:12px;font-weight:500;cursor:pointer;touch-action:manipulation;font-family:inherit}
+  .btn:active{transform:scale(.97)}
+  .btn:disabled{opacity:.45;cursor:wait}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600}
+  .btn.full{grid-column:1/-1}
+  .segmented{display:flex;background:rgba(255,255,255,.06);border-radius:8px;padding:3px;gap:2px}
+  .segmented button{flex:1;height:38px;border:none;background:transparent;color:var(--muted);border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;font-family:inherit}
+  .segmented button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:var(--text)}
+  .brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .brand-chip{padding:8px;background:rgba(255,255,255,.04);border:1px solid var(--panel-border);border-radius:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--text);font-family:inherit;min-height:44px}
+  .brand-chip[aria-pressed="true"]{border-color:var(--accent);background:rgba(255,122,46,.08);box-shadow:0 0 0 1px var(--accent) inset}
+  .brand-swatch{height:20px;border-radius:4px;display:flex;overflow:hidden;border:1px solid rgba(0,0,0,.4)}
+  .brand-swatch-filter{flex:4}
+  .brand-swatch-paper{flex:7;position:relative}
+  .brand-swatch-ring{position:absolute;top:0;bottom:0;left:14%;width:3px}
+  .brand-name{font-size:11px;font-weight:600;line-height:1.2}
+  .brand-sub{font-size:9px;color:var(--muted);line-height:1.2}
+  .divider{height:1px;background:var(--panel-border);margin:18px 0}
+  .panel-footer{font-size:11px;color:var(--muted);line-height:1.7}
+  .panel-footer a{color:var(--accent)}
+  #backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .28s;z-index:12}
+  #backdrop.open{opacity:1;pointer-events:auto}
+  #loading{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:opacity .4s}
+  #loading.hidden{opacity:0;pointer-events:none}
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.15);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-right:10px;flex-shrink:0}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #hint{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:8px 14px;background:rgba(0,0,0,.5);border:1px solid var(--panel-border);border-radius:20px;font-size:11px;color:var(--muted);backdrop-filter:blur(8px);z-index:10;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  #toast{position:fixed;bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px));left:50%;transform:translateX(-50%) translateY(8px);padding:9px 16px;background:rgba(30,16,8,.92);border:1px solid rgba(255,122,46,.5);border-radius:10px;font-size:12px;color:var(--text);z-index:60;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  #fatal{position:fixed;inset:0;background:rgba(20,5,5,.97);display:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;z-index:300;padding:24px;color:#f8b8b8;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;text-align:left;overflow:auto;line-height:1.5}
+  #fatal button{min-height:44px;padding:0 20px;border-radius:10px;background:var(--accent);border:none;color:#000;font-weight:600;cursor:pointer;font-family:inherit}
+  @media (prefers-reduced-motion:reduce){#panel,#backdrop,#hint,#toast{transition:none}.spinner{animation-duration:2s}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" role="img" aria-label="Procedural raymarched cigarette. Drag to orbit, pinch or scroll to zoom, arrow keys orbit, plus and minus zoom."></canvas>
+<div id="loading" role="status"><div class="spinner"></div><span>Compiling shader…</span></div>
+<div id="hud" aria-hidden="true">booting…</div>
+<button id="settings-toggle" aria-label="Open settings" aria-expanded="false" aria-controls="panel">⚙</button>
+<div id="backdrop"></div>
+<div id="hint">Drag to orbit · Pinch to zoom</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="fatal" role="alert"><div id="fatal-msg"></div><button id="fatal-retry" type="button">Reload</button></div>
+
+<aside id="panel" role="dialog" aria-modal="false" aria-label="Cigarette Viewer settings">
+  <div class="panel-header">
+    <div><div class="panel-title">Cigarette Viewer</div><div class="panel-sub">Procedural · Real-time · Raw WebGL</div></div>
+    <button class="close-btn" id="close-panel" aria-label="Close settings">✕</button>
+  </div>
+  <div class="section-title" id="brand-label">Brand</div>
+  <div class="brand-grid" id="brand-grid" role="group" aria-labelledby="brand-label"></div>
+  <div class="divider"></div>
+  <div class="section-title">Burn</div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-burn">Burn Amount</label><span class="control-value" id="v-burn">0.45</span></div>
+    <input type="range" id="s-burn" min="0" max="0.93" step="0.001" value="0.45">
+  </div>
+  <div class="btn-row" style="margin-bottom:14px">
+    <button class="btn primary full" id="btn-newseed" type="button">🎲 New Burn Pattern</button>
+  </div>
+  <div class="section-title">Ember &amp; Smoke</div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-smoke">Smoke Density</label><span class="control-value" id="v-smoke">0.60</span></div>
+    <input type="range" id="s-smoke" min="0" max="2" step="0.01" value="0.60">
+  </div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-ember">Ember Intensity</label><span class="control-value" id="v-ember">1.00</span></div>
+    <input type="range" id="s-ember" min="0" max="2.5" step="0.01" value="1.00">
+  </div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-glow">Paper Heat Glow</label><span class="control-value" id="v-glow">0.85</span></div>
+    <input type="range" id="s-glow" min="0" max="2" step="0.01" value="0.85">
+  </div>
+  <div class="divider"></div>
+  <div class="section-title">Wind</div>
+  <button class="toggle-row" id="t-wind" type="button" role="switch" aria-checked="false"><span>Wind</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <div class="control-group">
+    <div class="control-label"><label for="s-winddir">Direction (0° = +X)</label><span class="control-value" id="v-winddir">0°</span></div>
+    <input type="range" id="s-winddir" min="0" max="360" step="1" value="0">
+  </div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-windstr">Strength</label><span class="control-value" id="v-windstr">0.80</span></div>
+    <input type="range" id="s-windstr" min="0" max="2" step="0.01" value="0.80">
+  </div>
+  <button class="toggle-row" id="t-gusts" type="button" role="switch" aria-checked="false"><span>Gusts</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <div class="divider"></div>
+  <div class="section-title">Render</div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-exp">Exposure</label><span class="control-value" id="v-exp">1.05</span></div>
+    <input type="range" id="s-exp" min="0.4" max="2.5" step="0.01" value="1.05">
+  </div>
+  <button class="toggle-row" id="t-ash" type="button" role="switch" aria-checked="true"><span>Ash Displacement</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <button class="toggle-row" id="t-rotate" type="button" role="switch" aria-checked="false"><span>Auto-Rotate</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <div class="control-group" style="margin-top:14px">
+    <div class="control-label"><span id="quality-label">Quality</span></div>
+    <div class="segmented" id="quality-seg" role="group" aria-labelledby="quality-label">
+      <button data-q="low" type="button" aria-pressed="false">Low</button><button data-q="medium" type="button" aria-pressed="false">Med</button><button data-q="high" type="button" aria-pressed="true">High</button>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="section-title">Export</div>
+  <div class="btn-row">
+    <button class="btn" id="btn-reset" type="button">Reset View</button>
+    <button class="btn" id="btn-png" type="button">PNG · 2×</button>
+  </div>
+  <div class="divider"></div>
+  <p class="panel-footer">Seed is in the URL (<code>?seed=</code>) — share the exact burn pattern. One file, no assets, no tracking.<br><a href="index.html">← All GELWAVE demos</a></p>
+</aside>
+
+<script>
+'use strict';
+/* Cigarette Viewer — procedural raymarched cigarette, raw WebGL1, zero dependencies.
+   Fixes vs the Three.js/CDN original: standalone (no import map / unpkg), real shader
+   compile+link checks, context-loss recovery, custom orbit/pinch/keyboard controls,
+   responsive portrait FOV, adaptive resolution, lit-factor at burn=0, ember-glow
+   occlusion, bounding-sphere raymarch with conservative stepping, quality-scaled
+   smoke steps, safe PNG export, accessible panel/toggles/sliders. */
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const params = new URLSearchParams(location.search);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let fatalShown = false;
+function fatal(msg){
+  if (fatalShown) return; fatalShown = true;
+  console.error(msg);
+  $('fatal-msg').textContent = 'Runtime error:\n\n' + msg;
+  $('fatal').style.display = 'flex';
+  $('loading').classList.add('hidden');
+}
+$('fatal-retry').addEventListener('click', () => location.reload());
+let toastTimer = 0;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+window.addEventListener('error', e => { if (!fatalShown) fatal(e.error && e.error.stack || e.message || 'Unknown error'); });
+window.addEventListener('unhandledrejection', e => fatal(String(e.reason && e.reason.stack || e.reason)));
+
+const BRANDS = [
+  { id:'ember_red',    name:'Ember Red',    subtitle:'Classic Bold',    filter:[0.88,0.68,0.30], speckle1:[0.42,0.22,0.09], speckle2:[0.96,0.82,0.52], paper:[0.945,0.930,0.900], ringColor:[0.85,0.67,0.28], ringStyle:0, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:false },
+  { id:'gilded_crown', name:'Gilded Crown', subtitle:'Royal Reserve',   filter:[0.34,0.22,0.14], speckle1:[0.16,0.09,0.04], speckle2:[0.56,0.42,0.24], paper:[0.965,0.955,0.930], ringColor:[0.95,0.76,0.32], ringStyle:1, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:false },
+  { id:'desert_silk',  name:'Desert Silk',  subtitle:'Sand Smooth',     filter:[0.55,0.36,0.18], speckle1:[0.30,0.16,0.07], speckle2:[0.78,0.58,0.32], paper:[0.935,0.905,0.860], ringColor:[0.62,0.44,0.20], ringStyle:2, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:false },
+  { id:'midnight_noir',name:'Midnight Noir',subtitle:'Black Label',     filter:[0.10,0.10,0.12], speckle1:[0.02,0.02,0.03], speckle2:[0.22,0.20,0.20], paper:[0.36,0.34,0.33],   ringColor:[0.86,0.88,0.92], ringStyle:4, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:false },
+  { id:'frost_mint',   name:'Frost Mint',   subtitle:'Arctic Menthol',  filter:[0.93,0.96,0.93], speckle1:[0.58,0.76,0.62], speckle2:[1.00,1.00,1.00], paper:[0.965,0.985,0.965], ringColor:[0.22,0.68,0.38], ringStyle:4, stripe:true,  stripeColor:[0.18,0.58,0.32], stripeAngle:0.35, recess:false },
+  { id:'toasted_sun',  name:'Toasted Sun',  subtitle:'Vintage Toast',   filter:[0.72,0.44,0.20], speckle1:[0.44,0.22,0.08], speckle2:[0.92,0.66,0.34], paper:[0.80,0.64,0.44],   ringColor:[0.72,0.44,0.20], ringStyle:3, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:false },
+  { id:'recess_blue',  name:'Recess Blue',  subtitle:'Hollow Filter',   filter:[0.94,0.94,0.96], speckle1:[0.66,0.70,0.80], speckle2:[1.00,1.00,1.00], paper:[0.965,0.965,0.970], ringColor:[0.22,0.36,0.76], ringStyle:4, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:true  },
+  { id:'seoul_silk',   name:'Seoul Silk',   subtitle:'Slim Standard',   filter:[0.90,0.86,0.78], speckle1:[0.60,0.55,0.48], speckle2:[1.00,0.98,0.92], paper:[0.975,0.965,0.945], ringColor:[0.72,0.60,0.40], ringStyle:5, stripe:false, stripeColor:[0,0,0],   stripeAngle:0,    recess:false }
+];
+
+function numParam(name, fallback, lo, hi){
+  const v = parseFloat(params.get(name));
+  return Number.isFinite(v) ? clamp(v, lo, hi) : fallback;
+}
+const seedParam = parseFloat(params.get('seed'));
+const brandParam = BRANDS.findIndex(b => b.id === params.get('brand'));
+const cfg = {
+  brandIndex: brandParam >= 0 ? brandParam : 0,
+  burn: numParam('burn', 0.45, 0, 0.93),
+  smoke: 0.6, ember: 1.0, glow: 0.85, exposure: 1.05,
+  ash: true, autoRotate: false, quality: 'high',
+  wind: false, windAngle: 0, windStrength: 0.8, gusts: false,
+  seed: Number.isFinite(seedParam) ? seedParam : Math.random() * 100
+};
+const QUALITY = { low:{scale:0.5, smokeSteps:14}, medium:{scale:0.75, smokeSteps:20}, high:{scale:1.0, smokeSteps:28} };
+if (matchMedia('(max-width: 768px)').matches && navigator.maxTouchPoints > 0) cfg.quality = 'medium';
+if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.connection && navigator.connection.saveData)) cfg.quality = 'low';
+if (QUALITY[params.get('quality')]) cfg.quality = params.get('quality');
+
+const VERT = 'attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
+const FRAG = `
+precision highp float;
+uniform vec3  uCamPos;
+uniform vec3  uCamTarget;
+uniform float uFovTan;
+uniform vec2  uResolution;
+uniform float uTime;
+uniform float uBurn;
+uniform float uSmokeDensity;
+uniform float uEmberIntensity;
+uniform float uPaperGlow;
+uniform float uExposure;
+uniform float uAshEnabled;
+uniform float uSeed;
+uniform float uWindAngle;
+uniform float uWindStrength;
+uniform float uGusts;
+uniform float uSmokeSteps;
+uniform vec3  uFilterBase;
+uniform vec3  uFilterSpeckle1;
+uniform vec3  uFilterSpeckle2;
+uniform vec3  uPaperBase;
+uniform vec3  uRingColor;
+uniform float uRingStyle;
+uniform float uStripeEnabled;
+uniform vec3  uStripeColor;
+uniform float uStripeAngle;
+uniform float uRecess;
+
+#define R            0.115
+#define X_BUTT      -0.90
+#define X_FILTER_END -0.44
+#define X_FRESH      0.90
+
+float gXEmber;
+float gXTip;
+float gFlick;
+float gLit;
+
+float hash13(vec3 p3){
+    p3 = fract(p3 * 0.1031);
+    p3 += dot(p3, p3.zyx + 31.32);
+    return fract((p3.x + p3.y) * p3.z);
+}
+float hash12(vec2 p){
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+float vnoise(vec3 x){
+    vec3 i = floor(x);
+    vec3 f = fract(x);
+    f = f*f*(3.0 - 2.0*f);
+    float a = hash13(i + vec3(0.0, 0.0, 0.0));
+    float b = hash13(i + vec3(1.0, 0.0, 0.0));
+    float c = hash13(i + vec3(0.0, 1.0, 0.0));
+    float d = hash13(i + vec3(1.0, 1.0, 0.0));
+    float e = hash13(i + vec3(0.0, 0.0, 1.0));
+    float g = hash13(i + vec3(1.0, 0.0, 1.0));
+    float h = hash13(i + vec3(0.0, 1.0, 1.0));
+    float k = hash13(i + vec3(1.0, 1.0, 1.0));
+    return mix(mix(mix(a, b, f.x), mix(c, d, f.x), f.y),
+               mix(mix(e, g, f.x), mix(h, k, f.x), f.y), f.z);
+}
+float fbm3(vec3 p){
+    float s = 0.0; float a = 0.5;
+    for (int i = 0; i < 3; i++){
+        s += a * vnoise(p);
+        p = p * 2.03 + vec3(11.7, 3.1, 7.3);
+        a *= 0.5;
+    }
+    return s;
+}
+float fbm2(vec3 p){
+    float s = 0.0; float a = 0.5;
+    for (int i = 0; i < 2; i++){
+        s += a * vnoise(p);
+        p = p * 2.03 + vec3(11.7, 3.1, 7.3);
+        a *= 0.5;
+    }
+    return s;
+}
+vec2 angCoord(vec3 p) {
+    float r = length(p.yz);
+    return r > 1e-4 ? p.yz / r : vec2(1.0, 0.0);
+}
+float computeEdgeLow(vec3 p) {
+    vec2 c = angCoord(p);
+    float e1 = vnoise(vec3(c * 3.0,  uSeed * 3.7));
+    float e2 = vnoise(vec3(c * 9.0,  uSeed * 3.7 + 1.7));
+    return gXEmber + (e1 - 0.5) * 0.10 + (e2 - 0.5) * 0.045;
+}
+float computeEdgeFull(vec3 p) {
+    vec2 c = angCoord(p);
+    float e1 = vnoise(vec3(c * 3.0,  uSeed * 3.7));
+    float e2 = vnoise(vec3(c * 9.0,  uSeed * 3.7 + 1.7));
+    float e3 = vnoise(vec3(c * 23.0, uSeed * 3.7 + 3.1));
+    float bay = vnoise(p * 7.0 + uSeed * 12.0);
+    return gXEmber + (e1 - 0.5) * 0.10 + (e2 - 0.5) * 0.045
+                  + (e3 - 0.5) * 0.018 + (bay - 0.5) * 0.040;
+}
+float computeTipAngle(vec3 p) {
+    vec2 c = angCoord(p);
+    float tipNoise = vnoise(vec3(c * 4.0, uSeed * 2.3 + 1.0));
+    return gXTip + (tipNoise - 0.5) * 0.055 * gLit;
+}
+float gustFactor() {
+    float g = 0.55 + 0.85 * (0.5 + 0.5 * sin(uTime * 0.55 + sin(uTime * 0.23) * 3.0));
+    return mix(1.0, g, uGusts);
+}
+float sdCapsule(vec3 p, vec3 a, vec3 b, float r){
+    vec3 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    return length(pa - ba * h) - r;
+}
+float mapCig(vec3 p){
+    float d = sdCapsule(p, vec3(X_BUTT, 0.0, 0.0), vec3(gXTip, 0.0, 0.0), R);
+    if (uAshEnabled > 0.5 && gLit > 0.001) {
+        float edge = computeEdgeLow(p);
+        float m = smoothstep(edge - 0.005, edge + 0.05, p.x) * gLit;
+        if (m > 0.001){
+            d -= 0.015 * (fbm2(p * 17.0 + uSeed * 11.0) * 2.0 - 1.0) * m;
+            float tipAng = computeTipAngle(p);
+            float e = smoothstep(tipAng - 0.10, tipAng, p.x);
+            d -= 0.012 * (fbm2(p * 34.0 + uSeed * 7.0) * 2.0 - 1.0) * e * m;
+        }
+    }
+    if (uRecess > 0.5) {
+        vec3 q = p - vec3(X_BUTT + 0.010, 0.0, 0.0);
+        float rc = max(length(q.yz) - R * 0.68, abs(q.x) - 0.010);
+        d = max(d, -rc);
+    }
+    d = max(d, X_BUTT - p.x);
+    return d;
+}
+vec3 calcNormal(vec3 p, float t){
+    float eps = 0.0009 + 0.00035 * t;
+    vec2 e = vec2(1.0, -1.0) * eps;
+    vec3 n = e.xyy * mapCig(p + e.xyy) +
+             e.yyx * mapCig(p + e.yyx) +
+             e.yxy * mapCig(p + e.yxy) +
+             e.xxx * mapCig(p + e.xxx);
+    float nl = length(n);
+    return nl > 1e-6 ? n / nl : vec3(0.0, 1.0, 0.0);
+}
+float calcAO(vec3 p, vec3 n){
+    float occ = 0.0;
+    float sca = 1.0;
+    for (int i = 0; i < 5; i++){
+        float h = 0.012 + 0.055 * float(i) / 4.0;
+        occ += max(h - mapCig(p + n * h), 0.0) * sca;
+        sca *= 0.72;
+    }
+    return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
+}
+float raymarch(vec3 ro, vec3 rd, out float tHit){
+    /* Bounding sphere around the whole cigarette: skip empty space, cap the march. */
+    vec3 center = vec3((X_BUTT + gXTip) * 0.5, 0.0, 0.0);
+    float boundR = (gXTip - X_BUTT) * 0.5 + R + 0.05;
+    vec3 oc = ro - center;
+    float b = dot(oc, rd);
+    float c = dot(oc, oc) - boundR * boundR;
+    float disc = b * b - c;
+    tHit = 0.0;
+    if (disc < 0.0) return 0.0;
+    float sq = sqrt(disc);
+    float t = max(-b - sq, 0.0);
+    float tEnd = -b + sq;
+    if (tEnd <= t) return 0.0;
+    for (int i = 0; i < 110; i++){
+        vec3 p = ro + rd * t;
+        float d = mapCig(p);
+        float eps = 0.00055 + 0.00035 * t;
+        if (d < eps){ tHit = t; return 1.0; }
+        /* Displacement makes mapCig a non-exact SDF: step conservatively. */
+        t += max(d * 0.55, 0.0009);
+        if (t > tEnd) break;
+    }
+    tHit = t;
+    return 0.0;
+}
+float ringMask(float x) {
+    float style = uRingStyle;
+    if (style < 0.5) {
+        float r1 = 1.0 - smoothstep(0.0015, 0.0040, abs(x + 0.402));
+        float r2 = 1.0 - smoothstep(0.0006, 0.0016, abs(x + 0.378));
+        float r3 = 1.0 - smoothstep(0.0015, 0.0040, abs(x + 0.356));
+        return max(max(r1, r3), r2 * 0.85);
+    } else if (style < 1.5) {
+        return 1.0 - smoothstep(0.0020, 0.0070, abs(x + 0.390));
+    } else if (style < 2.5) {
+        float r1 = 1.0 - smoothstep(0.0012, 0.0035, abs(x + 0.405));
+        float r2 = 1.0 - smoothstep(0.0012, 0.0035, abs(x + 0.375));
+        return max(r1, r2);
+    } else if (style < 3.5) {
+        return 0.0;
+    } else if (style < 4.5) {
+        return 1.0 - smoothstep(0.0008, 0.0020, abs(x + 0.390));
+    } else {
+        float r = 0.0;
+        r = max(r, 1.0 - smoothstep(0.0005, 0.0012, abs(x + 0.415)));
+        r = max(r, 1.0 - smoothstep(0.0005, 0.0012, abs(x + 0.398)));
+        r = max(r, 1.0 - smoothstep(0.0005, 0.0012, abs(x + 0.381)));
+        r = max(r, 1.0 - smoothstep(0.0005, 0.0012, abs(x + 0.364)));
+        return r;
+    }
+}
+vec3 shadeSurface(vec3 p, out vec3 emission, out float rough, out float spec)
+{
+    float x   = p.x;
+    vec2  c   = angCoord(p);
+    float ang = atan(p.z, p.y);
+    float ca  = cos(ang);
+    float sa  = sin(ang);
+    float edge = computeEdgeFull(p);
+    float tipAng = computeTipAngle(p);
+    float edgeDist = x - edge;
+    emission = vec3(0.0);
+    rough = 0.85;
+    spec  = 0.15;
+    vec3 albedo = vec3(0.5);
+    if (x < X_FILTER_END) {
+        float n1 = vnoise(vec3(ca * 9.0,  sa * 9.0,  x * 95.0 + uSeed * 4.0));
+        float n2 = vnoise(vec3(ca * 22.0, sa * 22.0, x * 230.0 + uSeed * 8.0));
+        float spk1 = smoothstep(0.62, 0.80, n1);
+        float spk2 = smoothstep(0.72, 0.88, n2);
+        vec3 col = uFilterBase;
+        col = mix(col, uFilterSpeckle1, spk1 * 0.85);
+        col = mix(col, uFilterSpeckle2, spk2 * 0.55);
+        float blot = fbm3(vec3(ca * 3.0, sa * 3.0, x * 14.0));
+        col *= 0.84 + 0.32 * blot;
+        float seam = 1.0 - smoothstep(0.0, 0.025, abs(ang - 1.9));
+        col *= 1.0 - 0.22 * seam;
+        vec3 q = p - vec3(X_BUTT + 0.010, 0.0, 0.0);
+        float inRecess = uRecess * step(length(q.yz), R * 0.72) * step(abs(q.x), 0.013);
+        vec3 recessCol = vec3(0.90, 0.88, 0.84) * (0.90 + 0.10 * vnoise(p * 50.0));
+        col = mix(col, recessCol, inRecess);
+        rough = mix(0.55, 0.92, inRecess);
+        spec  = mix(0.35, 0.05, inRecess);
+        albedo = col;
+    }
+    else if (edgeDist < 0.0) {
+        float fib  = vnoise(vec3(ca * 180.0, sa * 180.0, x * 70.0));
+        float fib2 = vnoise(vec3(ca * 40.0,  sa * 40.0,  x * 200.0));
+        float mot  = fbm3(vec3(ca * 4.0,   sa * 4.0,   x * 22.0));
+        vec3 col = uPaperBase * (0.93 + 0.07 * fib) * (0.965 + 0.07 * mot);
+        col *= 0.97 + 0.06 * fib2;
+        col *= 0.992 + 0.016 * sin(ang * 64.0 + x * 4.0);
+        float stripeMask = smoothstep(0.80, 0.98, cos(ang - uStripeAngle)) * uStripeEnabled;
+        col = mix(col, uStripeColor, stripeMask * 0.70);
+        float rings = ringMask(x);
+        col  = mix(col, uRingColor, rings);
+        rough = mix(rough, 0.22, rings);
+        spec  = mix(spec,  0.95, rings);
+        float nearEdge = smoothstep(-0.14, 0.0, edgeDist) * gLit;
+        float patch    = vnoise(p * 12.0 + uSeed * 7.0);
+        float brown    = smoothstep(0.45, 0.85, patch) * nearEdge;
+        col = mix(col, vec3(0.34, 0.18, 0.06), brown * 0.85);
+        float heat = smoothstep(-0.05, 0.0, edgeDist) * gLit;
+        col = mix(col, vec3(0.22, 0.13, 0.06), heat * 0.55);
+        emission += vec3(1.0, 0.34, 0.07) * heat * heat * 0.9 * uPaperGlow;
+        albedo = col;
+    }
+    else {
+        float n1 = fbm3(p * 26.0 + uSeed * 5.0);
+        float n2 = fbm3(p * 70.0 + uSeed * 13.0);
+        float charAmt = smoothstep(0.0, 0.06, edgeDist);
+        vec3 charCol = vec3(0.09, 0.07, 0.06);
+        vec3 greyCol = mix(vec3(0.28, 0.27, 0.26), vec3(0.74, 0.73, 0.71), n1 * 1.45);
+        vec3 col = mix(charCol, greyCol, charAmt);
+        col *= 0.84 + 0.36 * n2;
+        float ridge = 1.0 - abs(2.0 * n1 - 1.0);
+        float crack = smoothstep(0.80, 0.97, ridge);
+        col = mix(col, vec3(0.06, 0.055, 0.05), crack * 0.85);
+        float angMod = 0.5 + vnoise(vec3(c * 5.0, uSeed * 3.7 + 7.0)) * 1.1;
+        float prox = exp(-max(0.0, edgeDist) * 16.0);
+        emission += vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit;
+        float emb = 1.0 - smoothstep(0.0, 0.06, edgeDist);
+        emission += vec3(1.0, 0.46, 0.11) * emb * emb * 3.4 * gFlick * uEmberIntensity * angMod * gLit;
+        float tipProx = 1.0 - smoothstep(0.0, 0.10, abs(tipAng - x));
+        col = mix(col, vec3(0.10, 0.09, 0.085), tipProx * 0.6 * gLit);
+        emission += vec3(1.0, 0.5, 0.15) * tipProx * 0.3 * gFlick * gLit;
+        albedo = col;
+        rough = 0.95;
+        spec = 0.04;
+    }
+    return albedo;
+}
+vec3 lighting(vec3 p, vec3 n, vec3 rd, vec3 albedo, float rough, float spec, float ao)
+{
+    vec3 L1 = normalize(vec3(-0.45, 0.78, 0.55));
+    vec3 L2 = normalize(vec3( 0.72, 0.18, -0.34));
+    vec3 L3 = normalize(vec3( 0.10, -0.55, 0.62));
+    vec3 col = vec3(0.0);
+    col += vec3(1.00, 0.97, 0.92) * max(dot(n, L1), 0.0) * 1.65;
+    col += vec3(0.52, 0.60, 0.76) * max(dot(n, L2), 0.0) * 0.60;
+    col += vec3(0.46, 0.42, 0.38) * max(dot(n, L3), 0.0) * 0.38;
+    col += mix(vec3(0.16, 0.155, 0.150), vec3(0.30, 0.33, 0.40), n.y * 0.5 + 0.5) * 0.62;
+    vec3  eP  = vec3(gXEmber + 0.02, 0.0, 0.0);
+    vec3  toE = eP - p;
+    float dE  = length(toE);
+    float att = 1.0 / (1.0 + dE * dE * 26.0);
+    col += vec3(1.0, 0.34, 0.08) * att * max(dot(n, toE / max(dE, 1e-4)), 0.0) * 1.8 * gFlick * uEmberIntensity * gLit;
+    col *= ao;
+    vec3 h = normalize(L1 - rd);
+    float sp = pow(max(dot(n, h), 0.0), mix(8.0, 220.0, 1.0 - rough)) * spec;
+    col += vec3(1.0, 0.98, 0.95) * sp * 2.2 * ao;
+    float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+    col += vec3(0.58, 0.66, 0.80) * rim * 0.38 * ao;
+    return albedo * col;
+}
+float rayBox(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax, out float t0, out float t1){
+    vec3 inv = sign(rd) / max(abs(rd), vec3(1e-6));
+    vec3 a = (bmin - ro) * inv;
+    vec3 b = (bmax - ro) * inv;
+    vec3 lo = min(a, b);
+    vec3 hi = max(a, b);
+    t0 = max(max(lo.x, lo.y), lo.z);
+    t1 = min(min(hi.x, hi.y), hi.z);
+    return t1 > max(t0, 0.0) ? 1.0 : 0.0;
+}
+float smokeDensity(vec3 p, float t)
+{
+    float y = p.y;
+    if (y < -0.02) return 0.0;
+    float W = uWindStrength * gustFactor();
+    vec2 windVec = vec2(cos(uWindAngle), sin(uWindAngle));
+    vec3 q = p;
+    q.y  -= t * 0.42;
+    q.xz -= windVec * t * W * 0.9;
+    q.x  += y * y * 0.55;
+    q.z  += 0.10 * sin(y * 5.0 - t * 1.3) * smoothstep(0.0, 0.45, y);
+    float turb = 1.0 + W * 1.8;
+    q += vec3(
+        sin(y * 4.0 - t * 2.0 + q.z * 2.0) * 0.06 * turb,
+        0.0,
+        cos(y * 3.5 + t * 1.6 + q.x * 2.0) * 0.06 * turb
+    );
+    float n = fbm3(q * 3.2 + vec3(0.0, 0.0, t * 0.15));
+    n = smoothstep(0.40, 0.86, n);
+    if (n <= 0.0) return 0.0;
+    float bend = W * 1.8;
+    float cx = gXEmber + 0.02 + y * 0.52 + windVec.x * bend * pow(max(y, 0.0), 1.3);
+    float cz = 0.12 * sin(y * 2.0)           + windVec.y * bend * pow(max(y, 0.0), 1.3);
+    float w  = 0.028 + y * 0.30 + W * 0.15;
+    float rad = length(vec2((p.x - cx) * 0.92, p.z - cz));
+    float env = 1.0 - smoothstep(w * 0.15, w, rad);
+    env *= 1.0 - smoothstep(0.45, 1.45, y);
+    env *= smoothstep(-0.02, 0.05, y);
+    return env * n;
+}
+vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t)
+{
+    if (uSmokeDensity < 0.001 || gLit < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
+    float ext = min(1.2 + uWindStrength * 3.5, 4.5);
+    vec3 bmin = vec3(gXEmber - ext,        -0.02, -ext);
+    vec3 bmax = vec3(gXEmber + ext + 0.5,   1.50,  ext);
+    float s0, s1;
+    if (rayBox(ro, rd, bmin, bmax, s0, s1) < 0.5) return vec4(0.0, 0.0, 0.0, 1.0);
+    float t0 = max(s0, 0.0);
+    float t1 = min(s1, tLimit);
+    if (t1 <= t0) return vec4(0.0, 0.0, 0.0, 1.0);
+    float dt = (t1 - t0) / uSmokeSteps;
+    vec3  acc   = vec3(0.0);
+    float trans = 1.0;
+    for (int i = 0; i < 28; i++){
+        if (float(i) >= uSmokeSteps) break;
+        float tt = t0 + (float(i) + 0.5) * dt;
+        vec3  p  = ro + rd * tt;
+        float d  = smokeDensity(p, t);
+        if (d > 0.001){
+            float a = 1.0 - exp(-d * dt * 9.0 * uSmokeDensity * gLit);
+            float sh = 0.55 + 0.45 * fbm3(p * 9.0 + vec3(0.0, 0.0, t * 0.4));
+            vec3  sc = mix(vec3(0.28, 0.275, 0.270), vec3(0.92, 0.91, 0.89), sh);
+            float warm = exp(-length(p - vec3(gXEmber, 0.0, 0.0)) * 6.0);
+            sc += vec3(0.55, 0.14, 0.02) * warm * 0.55 * uEmberIntensity;
+            acc   += trans * a * sc;
+            trans *= (1.0 - a);
+            if (trans < 0.01) break;
+        }
+    }
+    return vec4(acc, trans);
+}
+vec3 aces(vec3 x){
+    const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+    return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+void main()
+{
+    float burn = clamp(uBurn, 0.0, 0.93);
+    gLit = smoothstep(0.0, 0.025, burn);
+    gXEmber = mix(X_FRESH, X_FILTER_END + 0.03, burn);
+    gXTip   = gXEmber + (0.115 + 0.015 * sin(uTime * 0.9)) * gLit;
+    float windFlick = 1.0 + uWindStrength * gustFactor() * 0.5;
+    gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7)) * windFlick;
+    vec3 ro = uCamPos;
+    vec3 ww = uCamTarget - uCamPos;
+    float wwLen = length(ww);
+    ww = wwLen > 1e-6 ? ww / wwLen : vec3(0.0, 0.0, -1.0);
+    vec3 uu = cross(ww, vec3(0.0, 1.0, 0.0));
+    float uuLen = length(uu);
+    uu = uuLen > 1e-6 ? uu / uuLen : vec3(1.0, 0.0, 0.0);
+    vec3 vv = cross(uu, ww);
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / (0.5 * uResolution.y);
+    vec3 rd = uv.x * uu * uFovTan + uv.y * vv * uFovTan + ww;
+    float rdLen = length(rd);
+    rd = rdLen > 1e-6 ? rd / rdLen : vec3(0.0, 0.0, -1.0);
+    float vy = gl_FragCoord.y / uResolution.y;
+    vec3 bg = mix(vec3(0.0025, 0.0028, 0.0035), vec3(0.011, 0.013, 0.017), smoothstep(0.0, 1.0, vy));
+    bg += vec3(0.010, 0.008, 0.006) * exp(-length(uv - vec2(0.15, 0.05)) * 2.4);
+    float tHit;
+    float hit = raymarch(ro, rd, tHit);
+    vec3 surfCol = bg;
+    if (hit > 0.5) {
+        vec3 p = ro + rd * tHit;
+        vec3 n = calcNormal(p, tHit);
+        float ao = calcAO(p, n);
+        vec3 emission;
+        float rough, spec;
+        vec3 albedo = shadeSurface(p, emission, rough, spec);
+        surfCol = lighting(p, n, rd, albedo, rough, spec, ao) + emission;
+    }
+    vec4 sm = marchSmoke(ro, rd, hit > 0.5 ? tHit : 12.0, uTime);
+    vec3 col = sm.rgb + sm.a * surfCol;
+    /* Ember halo, occluded when the body is between camera and ember. */
+    vec3 rel = vec3(gXEmber + 0.01, 0.0, 0.0) - ro;
+    float zc = dot(rel, ww);
+    if (zc > 0.0 && gLit > 0.001) {
+        vec2 sc = vec2(dot(rel, uu), dot(rel, vv)) / (zc * uFovTan);
+        float d = length(uv - sc);
+        float glow = exp(-d * 26.0) * 0.95 + exp(-d * 8.0) * 0.16 + exp(-d * 2.6) * 0.045;
+        float occl = 1.0;
+        if (hit > 0.5) {
+            float tca = dot(rel, rd);
+            float dmin = length(rel - rd * max(tca, 0.0));
+            if (tHit < tca - R && dmin > R * 1.15) occl = 0.18;
+        }
+        col += vec3(1.0, 0.36, 0.08) * glow * 0.75 * gFlick * sm.a * uEmberIntensity * gLit * occl;
+    }
+    col = aces(col * uExposure);
+    col = pow(max(col, vec3(0.0)), vec3(0.4545));
+    col += vec3((hash12(gl_FragCoord.xy + fract(uTime) * 17.0) - 0.5) / 255.0);
+    gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const canvas = $('canvas');
+const hudEl = $('hud');
+let gl = null, program = null, uniforms = {}, contextLost = false, loseExt = null;
+
+function compileShader(type, src){
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+    const log = gl.getShaderInfoLog(sh) || 'unknown shader error';
+    gl.deleteShader(sh);
+    throw new Error('Shader compile failed:\n' + log);
+  }
+  return sh;
+}
+function initGL(){
+  gl = canvas.getContext('webgl', { antialias:false, alpha:false, depth:false, stencil:false, preserveDrawingBuffer:true, powerPreference:'high-performance' })
+    || canvas.getContext('experimental-webgl');
+  if (!gl) throw new Error('WebGL is not available in this browser.');
+  loseExt = gl.getExtension('WEBGL_lose_context');
+  const vs = compileShader(gl.VERTEX_SHADER, VERT);
+  const fs = compileShader(gl.FRAGMENT_SHADER, FRAG);
+  program = gl.createProgram();
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.bindAttribLocation(program, 0, 'aPos');
+  gl.linkProgram(program);
+  gl.deleteShader(vs); gl.deleteShader(fs);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)){
+    throw new Error('Shader link failed:\n' + (gl.getProgramInfoLog(program) || 'unknown link error'));
+  }
+  gl.useProgram(program);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.disable(gl.DEPTH_TEST);
+  uniforms = {};
+  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < count; i++){
+    const info = gl.getActiveUniform(program, i);
+    if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+  }
+}
+function U(name){ return uniforms[name] || null; }
+
+/* Camera: spherical orbit around a fixed target, with inertia. */
+const TARGET = [0.05, 0.12, 0];
+function homeRadius(){ const a = innerWidth / Math.max(1, innerHeight); return a < 0.7 ? 2.55 : a < 1 ? 2.95 : 3.3; }
+const HOME = { theta: Math.atan2(2.2, 2.1), phi: Math.acos(1.23 / 3.3), radius: 3.3 };
+const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius(),
+              vTheta: 0, vPhi: 0, vRadius: 0 };
+function camPos(){
+  const sp = Math.sin(cam.phi);
+  return [TARGET[0] + cam.radius * sp * Math.cos(cam.theta),
+          TARGET[1] + cam.radius * Math.cos(cam.phi),
+          TARGET[2] + cam.radius * sp * Math.sin(cam.theta)];
+}
+function resetView(){
+  cam.theta = HOME.theta; cam.phi = HOME.phi; cam.radius = homeRadius();
+  cam.vTheta = cam.vPhi = cam.vRadius = 0;
+}
+
+let renderW = 2, renderH = 2, fovTan = Math.tan(21 * Math.PI / 180);
+let adaptiveScale = 1, frameEma = 16.7, adaptCooldown = 0;
+function resize(forceScale){
+  const rect = canvas.getBoundingClientRect();
+  const cssW = Math.max(1, rect.width), cssH = Math.max(1, rect.height);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const scale = (QUALITY[cfg.quality] || QUALITY.high).scale * (forceScale || adaptiveScale);
+  let w = Math.max(2, Math.round(cssW * dpr * scale));
+  let h = Math.max(2, Math.round(cssH * dpr * scale));
+  const MAXDIM = 2560;
+  if (Math.max(w, h) > MAXDIM){ const k = MAXDIM / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+  if (w !== renderW || h !== renderH || forceScale){
+    renderW = w; renderH = h;
+    canvas.width = w; canvas.height = h;
+    if (gl) gl.viewport(0, 0, w, h);
+  }
+  const aspect = cssW / cssH;
+  /* Portrait phones: widen vertical FOV so the horizontal cigarette fits. */
+  fovTan = Math.tan(21 * Math.PI / 180) / clamp(aspect, 0.55, 1);
+}
+let resizeQueued = false;
+function queueResize(){
+  if (resizeQueued) return; resizeQueued = true;
+  requestAnimationFrame(() => { resizeQueued = false; resize(); });
+}
+window.addEventListener('resize', queueResize);
+window.addEventListener('orientationchange', () => setTimeout(queueResize, 120));
+if (window.ResizeObserver) new ResizeObserver(queueResize).observe(canvas);
+if (window.visualViewport) visualViewport.addEventListener('resize', queueResize);
+
+function applyBrand(index){
+  cfg.brandIndex = index;
+  document.querySelectorAll('.brand-chip').forEach((c, i) =>
+    c.setAttribute('aria-pressed', i === index ? 'true' : 'false'));
+}
+function buildBrandGrid(){
+  const grid = $('brand-grid');
+  const rgb = a => 'rgb(' + a.map(v => Math.round(clamp(v,0,1)*255)).join(',') + ')';
+  BRANDS.forEach((b, i) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'brand-chip';
+    chip.setAttribute('aria-pressed', i === cfg.brandIndex ? 'true' : 'false');
+    chip.setAttribute('aria-label', b.name + ' — ' + b.subtitle);
+    const swatch = document.createElement('span'); swatch.className = 'brand-swatch';
+    const f = document.createElement('span'); f.className = 'brand-swatch-filter'; f.style.background = rgb(b.filter);
+    const p = document.createElement('span'); p.className = 'brand-swatch-paper'; p.style.background = rgb(b.paper);
+    if (b.ringStyle !== 3){
+      const ring = document.createElement('span'); ring.className = 'brand-swatch-ring';
+      ring.style.background = rgb(b.ringColor);
+      ring.style.opacity = b.ringStyle === 1 ? '1' : '0.85';
+      p.appendChild(ring);
+    }
+    swatch.append(f, p);
+    const name = document.createElement('span'); name.className = 'brand-name'; name.textContent = b.name;
+    const sub = document.createElement('span'); sub.className = 'brand-sub'; sub.textContent = b.subtitle;
+    chip.append(swatch, name, sub);
+    chip.addEventListener('click', () => applyBrand(i));
+    grid.appendChild(chip);
+  });
+}
+
+function setUniforms(time){
+  const b = BRANDS[cfg.brandIndex];
+  const pos = camPos();
+  gl.uniform3f(U('uCamPos'), pos[0], pos[1], pos[2]);
+  gl.uniform3f(U('uCamTarget'), TARGET[0], TARGET[1], TARGET[2]);
+  gl.uniform1f(U('uFovTan'), fovTan);
+  gl.uniform2f(U('uResolution'), renderW, renderH);
+  gl.uniform1f(U('uTime'), time);
+  gl.uniform1f(U('uBurn'), cfg.burn);
+  gl.uniform1f(U('uSmokeDensity'), cfg.smoke);
+  gl.uniform1f(U('uEmberIntensity'), cfg.ember);
+  gl.uniform1f(U('uPaperGlow'), cfg.glow);
+  gl.uniform1f(U('uExposure'), cfg.exposure);
+  gl.uniform1f(U('uAshEnabled'), cfg.ash ? 1 : 0);
+  gl.uniform1f(U('uSeed'), cfg.seed);
+  gl.uniform1f(U('uWindAngle'), cfg.windAngle * Math.PI / 180);
+  gl.uniform1f(U('uWindStrength'), cfg.wind ? cfg.windStrength : 0);
+  gl.uniform1f(U('uGusts'), cfg.gusts ? 1 : 0);
+  gl.uniform1f(U('uSmokeSteps'), (QUALITY[cfg.quality] || QUALITY.high).smokeSteps);
+  gl.uniform3fv(U('uFilterBase'), b.filter);
+  gl.uniform3fv(U('uFilterSpeckle1'), b.speckle1);
+  gl.uniform3fv(U('uFilterSpeckle2'), b.speckle2);
+  gl.uniform3fv(U('uPaperBase'), b.paper);
+  gl.uniform3fv(U('uRingColor'), b.ringColor);
+  gl.uniform1f(U('uRingStyle'), b.ringStyle);
+  gl.uniform1f(U('uStripeEnabled'), b.stripe ? 1 : 0);
+  gl.uniform3fv(U('uStripeColor'), b.stripeColor);
+  gl.uniform1f(U('uStripeAngle'), b.stripeAngle);
+  gl.uniform1f(U('uRecess'), b.recess ? 1 : 0);
+}
+function draw(time){
+  setUniforms(time);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function sampleNonBlack(){
+  try {
+    const px = new Uint8Array(4);
+    let maxV = 0;
+    for (let i = 1; i <= 3; i++) for (let j = 1; j <= 3; j++){
+      gl.readPixels(Math.floor(renderW * i / 4), Math.floor(renderH * j / 4), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      maxV = Math.max(maxV, px[0], px[1], px[2]);
+    }
+    return maxV;
+  } catch (e) { return -1; }
+}
+
+let shaderTime = 0, lastNow = performance.now(), rafId = 0, running = false;
+let fpsFrames = 0, fpsTime = 0, fpsShown = 0, firstFrameChecked = false;
+function frame(now){
+  rafId = requestAnimationFrame(frame);
+  if (contextLost || !gl) return;
+  const dtMs = now - lastNow;
+  lastNow = now;
+  const dt = clamp(dtMs / 1000, 0, 0.1);
+  if (!document.hidden) shaderTime += dt * (reducedMotion ? 0.35 : 1);
+  /* Inertia + auto-rotate */
+  if (pointers.size === 0){
+    cam.theta += cam.vTheta; cam.phi += cam.vPhi; cam.radius += cam.vRadius;
+    cam.vTheta *= 0.92; cam.vPhi *= 0.92; cam.vRadius *= 0.88;
+    if (cfg.autoRotate && !reducedMotion) cam.theta += dt * 0.25;
+  }
+  cam.phi = clamp(cam.phi, 0.12, Math.PI - 0.12);
+  cam.radius = clamp(cam.radius, 1.1, 7);
+  draw(shaderTime);
+  if (!firstFrameChecked){
+    firstFrameChecked = true;
+    const maxV = sampleNonBlack();
+    $('loading').classList.add('hidden');
+    if (maxV >= 0 && maxV < 4) toast('First frame looks black — try raising Exposure or Quality.');
+    setTimeout(() => { $('hint').style.opacity = '0'; }, 4200);
+  }
+  /* FPS + adaptive resolution (never fights the user's quality choice upward). */
+  fpsFrames++; fpsTime += dtMs;
+  if (dtMs > 0 && dtMs < 250) frameEma = frameEma * 0.95 + dtMs * 0.05;
+  adaptCooldown -= dtMs;
+  if (adaptCooldown <= 0){
+    if (frameEma > 34 && adaptiveScale > 0.55){
+      adaptiveScale = Math.max(0.55, adaptiveScale - 0.15);
+      adaptCooldown = 2500; resize();
+    } else if (frameEma < 17.5 && adaptiveScale < 1){
+      adaptiveScale = Math.min(1, adaptiveScale + 0.1);
+      adaptCooldown = 4000; resize();
+    } else adaptCooldown = 600;
+  }
+  if (fpsTime >= 500){
+    fpsShown = Math.round(fpsFrames * 1000 / fpsTime);
+    fpsFrames = 0; fpsTime = 0;
+    hudEl.textContent =
+      BRANDS[cfg.brandIndex].name + ' · burn ' + cfg.burn.toFixed(2) + ' · seed ' + cfg.seed.toFixed(1) + '\n' +
+      'FPS ' + fpsShown + ' · ' + renderW + '×' + renderH + ' · q:' + cfg.quality +
+      (adaptiveScale < 0.99 ? ' · auto ' + Math.round(adaptiveScale * 100) + '%' : '');
+  }
+}
+function startLoop(){
+  if (running) return; running = true;
+  lastNow = performance.now();
+  rafId = requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { lastNow = performance.now(); });
+
+canvas.addEventListener('webglcontextlost', e => {
+  e.preventDefault();
+  contextLost = true;
+  toast('Graphics context lost — restoring…');
+  if (loseExt) setTimeout(() => { try { loseExt.restoreContext(); } catch (err) {} }, 400);
+});
+canvas.addEventListener('webglcontextrestored', () => {
+  try {
+    initGL();
+    contextLost = false;
+    firstFrameChecked = false;
+    resize();
+    toast('Graphics restored.');
+  } catch (err) { fatal('WebGL context restore failed: ' + err.message); }
+});
+
+/* ---- Orbit / pinch / wheel / keyboard ---- */
+const pointers = new Map();
+let pinchDist = 0, lastTap = 0;
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  cam.vTheta = cam.vPhi = cam.vRadius = 0;
+  if (pointers.size === 2){
+    const [a, b] = [...pointers.values()];
+    pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+  }
+  $('hint').style.opacity = '0';
+});
+canvas.addEventListener('pointermove', e => {
+  const prev = pointers.get(e.pointerId);
+  if (!prev) return;
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1){
+    const k = 0.0052;
+    cam.theta -= dx * k;
+    cam.phi -= dy * k;
+    cam.vTheta = -dx * k * 0.6;
+    cam.vPhi = -dy * k * 0.6;
+  } else if (pointers.size === 2){
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (pinchDist > 0 && d > 0){
+      cam.radius = clamp(cam.radius * pinchDist / d, 1.1, 7);
+      cam.vRadius = 0;
+    }
+    pinchDist = d;
+    cam.theta -= dx * 0.0015;
+  }
+  cam.phi = clamp(cam.phi, 0.12, Math.PI - 0.12);
+});
+function endPointer(e){
+  const wasTap = pointers.size === 1 && e.type === 'pointerup';
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinchDist = 0;
+  if (wasTap){
+    const now = performance.now();
+    if (now - lastTap < 320){ resetView(); toast('View reset.'); }
+    lastTap = now;
+  }
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('lostpointercapture', e => { pointers.delete(e.pointerId); pinchDist = 0; });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+  cam.radius = clamp(cam.radius * Math.exp(e.deltaY * unit * 0.0012), 1.1, 7);
+  cam.vRadius = 0;
+}, { passive: false });
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('keydown', e => {
+  const step = 0.12;
+  if (e.key === 'ArrowLeft'){ cam.theta += step; }
+  else if (e.key === 'ArrowRight'){ cam.theta -= step; }
+  else if (e.key === 'ArrowUp'){ cam.phi = clamp(cam.phi - step, 0.12, Math.PI - 0.12); }
+  else if (e.key === 'ArrowDown'){ cam.phi = clamp(cam.phi + step, 0.12, Math.PI - 0.12); }
+  else if (e.key === '+' || e.key === '='){ cam.radius = clamp(cam.radius * 0.88, 1.1, 7); }
+  else if (e.key === '-' || e.key === '_'){ cam.radius = clamp(cam.radius * 1.14, 1.1, 7); }
+  else if (e.key === '0'){ resetView(); }
+  else return;
+  e.preventDefault();
+});
+
+/* ---- Panel / controls ---- */
+const panel = $('panel'), backdrop = $('backdrop'), toggleBtn = $('settings-toggle');
+function setPanel(open){
+  panel.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+  toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  toggleBtn.setAttribute('aria-label', open ? 'Close settings' : 'Open settings');
+  if (open) $('close-panel').focus({ preventScroll: true });
+  else toggleBtn.focus({ preventScroll: true });
+}
+toggleBtn.addEventListener('click', () => setPanel(!panel.classList.contains('open')));
+$('close-panel').addEventListener('click', () => setPanel(false));
+backdrop.addEventListener('click', () => setPanel(false));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && panel.classList.contains('open')) setPanel(false);
+});
+function bindSlider(id, valId, key, digits, suffix){
+  const s = $(id), l = $(valId);
+  s.value = cfg[key];
+  l.textContent = cfg[key].toFixed(digits) + (suffix || '');
+  s.addEventListener('input', () => {
+    const v = parseFloat(s.value);
+    if (!Number.isFinite(v)) return;
+    cfg[key] = v;
+    l.textContent = v.toFixed(digits) + (suffix || '');
+  });
+}
+bindSlider('s-burn', 'v-burn', 'burn', 2);
+bindSlider('s-smoke', 'v-smoke', 'smoke', 2);
+bindSlider('s-ember', 'v-ember', 'ember', 2);
+bindSlider('s-glow', 'v-glow', 'glow', 2);
+bindSlider('s-exp', 'v-exp', 'exposure', 2);
+bindSlider('s-winddir', 'v-winddir', 'windAngle', 0, '°');
+bindSlider('s-windstr', 'v-windstr', 'windStrength', 2);
+function setToggle(id, on){ $(id).setAttribute('aria-checked', on ? 'true' : 'false'); }
+function bindToggle(id, key, onChange){
+  const el = $(id);
+  setToggle(id, !!cfg[key]);
+  el.addEventListener('click', () => {
+    cfg[key] = !cfg[key];
+    setToggle(id, cfg[key]);
+    if (onChange) onChange(cfg[key]);
+  });
+}
+bindToggle('t-rotate', 'autoRotate');
+bindToggle('t-wind', 'wind');
+bindToggle('t-gusts', 'gusts', on => {
+  if (on && !cfg.wind){ cfg.wind = true; setToggle('t-wind', true); toast('Wind on — gusts need wind.'); }
+});
+bindToggle('t-ash', 'ash');
+document.querySelectorAll('#quality-seg button').forEach(btn => {
+  btn.setAttribute('aria-pressed', btn.dataset.q === cfg.quality ? 'true' : 'false');
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#quality-seg button').forEach(b =>
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    cfg.quality = btn.dataset.q;
+    adaptiveScale = 1; frameEma = 16.7;
+    resize();
+  });
+});
+function syncSeedUrl(){
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set('seed', cfg.seed.toFixed(2));
+    u.searchParams.set('brand', BRANDS[cfg.brandIndex].id);
+    history.replaceState(null, '', u);
+  } catch (e) { /* file:// etc. */ }
+}
+$('btn-newseed').addEventListener('click', () => { cfg.seed = Math.random() * 100; syncSeedUrl(); });
+$('btn-reset').addEventListener('click', resetView);
+
+/* ---- PNG export: render off-size, always restore, null-blob safe ---- */
+let exporting = false;
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function exportPNG(){
+  if (exporting || contextLost || !gl) return;
+  exporting = true;
+  const btn = $('btn-png');
+  btn.disabled = true; btn.textContent = 'Rendering…';
+  const prevW = renderW, prevH = renderH;
+  try {
+    const rect = canvas.getBoundingClientRect();
+    let tw = Math.max(2, Math.round(rect.width * 2));
+    let th = Math.max(2, Math.round(rect.height * 2));
+    const MAXDIM = 4096;
+    if (Math.max(tw, th) > MAXDIM){ const k = MAXDIM / Math.max(tw, th); tw = Math.round(tw * k); th = Math.round(th * k); }
+    canvas.width = tw; canvas.height = th;
+    renderW = tw; renderH = th;
+    gl.viewport(0, 0, tw, th);
+    draw(shaderTime);
+    const blob = await new Promise(resolve => {
+      if (canvas.toBlob) canvas.toBlob(resolve, 'image/png');
+      else resolve(null);
+    });
+    const name = 'cigarette-' + BRANDS[cfg.brandIndex].id + '-seed' + cfg.seed.toFixed(1) + '.png';
+    if (blob) downloadBlob(blob, name);
+    else {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png'); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    toast('PNG exported (' + tw + '×' + th + ').');
+  } catch (err) {
+    console.error(err);
+    toast('PNG export failed: ' + err.message);
+  } finally {
+    renderW = prevW; renderH = prevH;
+    canvas.width = prevW; canvas.height = prevH;
+    if (gl && !contextLost) gl.viewport(0, 0, prevW, prevH);
+    exporting = false;
+    btn.disabled = false; btn.textContent = 'PNG · 2×';
+    resize();
+  }
+}
+$('btn-png').addEventListener('click', exportPNG);
+
+/* ---- Boot ---- */
+try {
+  buildBrandGrid();
+  applyBrand(cfg.brandIndex);
+  initGL();
+  resize();
+  draw(0);
+  const maxV = sampleNonBlack();
+  if (maxV >= 0 && maxV < 4) console.warn('[diag] boot frame near-black, max sample', maxV);
+  startLoop();
+  setTimeout(() => {
+    if (!firstFrameChecked && !fatalShown){
+      $('loading').classList.add('hidden');
+      toast('Slow first frame — lower Quality if it stays blank.');
+    }
+  }, 8000);
+} catch (err) {
+  fatal(err && err.message || String(err));
+}
+/* Test/debug handle (read-only state snapshot). */
+window.__cig = () => ({ cfg: Object.assign({}, cfg), cam: Object.assign({}, cam),
+  renderW, renderH, fps: fpsShown, adaptiveScale, contextLost, firstFrameChecked });
+</script>
+</body>
+</html>
