@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080a">
 <title>Cigarette Viewer — Procedural Raymarched Demo | GELWAVE</title>
-<meta name="description" content="Cigarette Viewer: a procedural cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets, mobile-first.">
+<meta name="description" content="Cigarette Viewer: a procedural cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind, gusts and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets, mobile-first.">
 <link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cigarette Viewer — Procedural Raymarched Demo | GELWAVE">
 <meta name="twitter:description" content="Procedural cigarette, analytic ray intersection. 8 brands, seeded burn, smoke, wind. Standalone, mobile-first.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind, gusts and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets."}</script>
 <style>
   :root{--bg:#08080a;--panel-bg:rgba(18,18,22,.94);--panel-border:rgba(255,255,255,.09);--text:#e8e6e1;--muted:#9a978f;--accent:#ff7a2e}
   *{box-sizing:border-box}
@@ -76,7 +76,7 @@
   #loading.hidden{opacity:0;pointer-events:none}
   .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.15);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-right:10px;flex-shrink:0}
   @keyframes spin{to{transform:rotate(360deg)}}
-  #hint{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:8px 14px;background:rgba(0,0,0,.5);border:1px solid var(--panel-border);border-radius:20px;font-size:11px;color:var(--muted);backdrop-filter:blur(8px);z-index:10;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+  #hint{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:8px 14px;background:rgba(0,0,0,.5);border:1px solid var(--panel-border);border-radius:20px;font-size:11px;color:var(--muted);backdrop-filter:blur(8px);z-index:10;pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:94vw;overflow:hidden}
   #toast{position:fixed;bottom:max(64px,calc(env(safe-area-inset-bottom) + 56px));left:50%;transform:translateX(-50%) translateY(8px);padding:9px 16px;background:rgba(30,16,8,.92);border:1px solid rgba(255,122,46,.5);border-radius:10px;font-size:12px;color:var(--text);z-index:60;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   #fatal{position:fixed;inset:0;background:rgba(20,5,5,.97);display:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;z-index:300;padding:24px;color:#f8b8b8;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;text-align:left;overflow:auto;line-height:1.5}
@@ -110,6 +110,10 @@
   <div class="control-group">
     <div class="control-label"><label for="s-rim">Jagged Rim Depth</label><span class="control-value" id="v-rim">50%</span></div>
     <input type="range" id="s-rim" min="0" max="1" step="0.01" value="0.5">
+  </div>
+  <button class="toggle-row" id="t-autoburn" type="button" role="switch" aria-checked="false"><span>Auto-Burn · ~5 min</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <div class="control-group" style="margin-bottom:8px">
+    <div class="control-label"><span>Remaining</span><span class="control-value" id="v-remaining">—</span></div>
   </div>
   <div class="btn-row" style="margin-bottom:14px">
     <button class="btn primary full" id="btn-newseed" type="button">🎲 New Burn Pattern</button>
@@ -146,7 +150,6 @@
     <input type="range" id="s-exp" min="0.4" max="2.5" step="0.01" value="1.05">
   </div>
   <button class="toggle-row" id="t-ash" type="button" role="switch" aria-checked="true"><span>Ash Displacement</span><span class="toggle-switch" aria-hidden="true"></span></button>
-  <button class="toggle-row" id="t-mouth" type="button" role="switch" aria-checked="false"><span>Lipstick Mouth</span><span class="toggle-switch" aria-hidden="true"></span></button>
   <button class="toggle-row" id="t-rotate" type="button" role="switch" aria-checked="false"><span>Auto-Rotate</span><span class="toggle-switch" aria-hidden="true"></span></button>
   <div class="control-group" style="margin-top:14px">
     <div class="control-label"><span id="quality-label">Quality</span></div>
@@ -220,13 +223,120 @@ const cfg = {
   burn: numParam('burn', 0.45, 0, 0.93),
   smoke: 0.6, ember: 1.0, glow: 0.85, exposure: 1.05,
   ash: true, autoRotate: false, quality: 'high',
-  rim: numParam('rim', 0.5, 0, 1), mouth: params.get('mouth') === '1',
-  breath: numParam('breath', -1, -1, 7),
+  rim: numParam('rim', 0.5, 0, 1),
+  autoBurn: params.get('autoburn') === '1',
+  speed: numParam('speed', 1, 0.1, 240), /* QA accelerator, 1 = real time */
   wind: false, windAngle: 0, windStrength: 0.8, gusts: false,
   seed: Number.isFinite(seedParam) ? seedParam : Math.random() * 100
 };
 /* Scale is relative to CSS pixels. The old medium (0.75 x DPR 2 = 1.5x CSS)
    rendered ~740k full-shader pixels on a phone: that was the 15 fps. */
+
+/* ---- Auto-burn: real-time burn (~5 min) with occasional pulls ----
+   Pulls run at 5.0x the average rate; idle smolder is slowed by the
+   expected pull duty cycle so the total still lands near 5 min, and a
+   gentle schedule servo absorbs random pull timing. ?speed=N is a QA
+   accelerator (default 1 = real time). */
+const BURN_MAX = 0.93, BURN_START = 0.02;
+const AUTO_DURATION = 300; /* seconds, lit start -> end */
+const AVG_RATE = (BURN_MAX - BURN_START) / AUTO_DURATION;
+const PULL_MULT = 5.0, IDLE_MULT = 0.586;
+const GAP_MIN = 18, GAP_MAX = 40; /* idle seconds between pulls */
+const autoState = { pullEnv:0, pulling:false, pullT:0, pullDur:3, nextPullIn:24,
+  elapsed:0, anchorBurn:cfg.burn, finished:false, alive:1, dragging:false,
+  rngState:987654321, pullCount:0 };
+let autoUiT = 0;
+function pullRand(){
+  autoState.rngState = (autoState.rngState * 1664525 + 1013904223) >>> 0;
+  return autoState.rngState / 4294967296;
+}
+function resetPullSchedule(){
+  autoState.rngState = (Math.floor(Math.abs(cfg.seed) * 100000) + 987654321) >>> 0;
+  autoState.pulling = false; autoState.pullEnv = 0; autoState.pullT = 0;
+  autoState.nextPullIn = GAP_MIN + pullRand() * (GAP_MAX - GAP_MIN);
+}
+function fmtClock(s){
+  s = Math.max(0, Math.ceil(s));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function remainingSec(){ return Math.max(0, (BURN_MAX - cfg.burn) / AVG_RATE); }
+function syncBurnUI(skipSlider){
+  const s = $('s-burn');
+  if (s && !skipSlider && !autoState.dragging && document.activeElement !== s) s.value = cfg.burn;
+  const l = $('v-burn'); if (l) l.textContent = cfg.burn.toFixed(2);
+  const r = $('v-remaining');
+  if (r) r.textContent = cfg.autoBurn
+    ? (autoState.finished ? 'done' : fmtClock(remainingSec()) + (autoState.pulling ? ' \u00b7 pull' : ' \u00b7 smolder'))
+    : '\u2014';
+}
+function anchorAuto(){ autoState.elapsed = 0; autoState.anchorBurn = cfg.burn; }
+function setAutoBurn(on){
+  cfg.autoBurn = on;
+  setToggle('t-autoburn', on);
+  if (on){
+    if (cfg.burn >= BURN_MAX - 0.001 || cfg.burn < BURN_START){
+      cfg.burn = BURN_START; autoState.alive = 0; /* lighting moment */
+      toast('Lit \u2014 auto-burn ~5 min.');
+    } else autoState.alive = 1;
+    autoState.finished = false;
+    anchorAuto(); resetPullSchedule();
+  } else {
+    autoState.pulling = false; autoState.pullEnv = 0; /* burn freezes */
+  }
+  syncBurnUI(); syncSeedUrl();
+}
+function updateAuto(dt){
+  if (!cfg.autoBurn || dt <= 0) return;
+  if (autoState.finished){
+    autoState.pullEnv = Math.max(0, autoState.pullEnv - dt * 1.5);
+    autoState.alive = Math.max(0, autoState.alive - dt / 8); /* ember dies down */
+    return;
+  }
+  if (autoState.alive < 1) autoState.alive = Math.min(1, autoState.alive + dt / 1.2);
+  if (autoState.dragging) return; /* user is setting the position */
+  if (autoState.pulling){
+    autoState.pullT += dt;
+    const t = autoState.pullT, d = autoState.pullDur;
+    autoState.pullEnv = clamp(Math.min(t / 0.4, (d - t) / 0.6), 0, 1);
+    if (t >= d){
+      autoState.pulling = false; autoState.pullEnv = 0;
+      autoState.nextPullIn = GAP_MIN + pullRand() * (GAP_MAX - GAP_MIN);
+    }
+  } else {
+    autoState.pullEnv = 0;
+    autoState.nextPullIn -= dt;
+    if (autoState.nextPullIn <= 0){
+      autoState.pulling = true; autoState.pullT = 0;
+      autoState.pullDur = 2 + pullRand() * 2; /* 2-4 s pull */
+      autoState.pullCount++;
+    }
+  }
+  const scheduled = autoState.anchorBurn + AVG_RATE * autoState.elapsed;
+  const servo = clamp(1 + (scheduled - cfg.burn) * 25, 0.45, 1.9);
+  const mult = IDLE_MULT + (PULL_MULT - IDLE_MULT) * autoState.pullEnv;
+  cfg.burn = Math.min(BURN_MAX, cfg.burn + AVG_RATE * mult * servo * dt);
+  autoState.elapsed += dt;
+  if (cfg.burn >= BURN_MAX - 1e-9){
+    cfg.burn = BURN_MAX; autoState.finished = true; autoState.pulling = false;
+  }
+}
+function forcePull(){
+  if (!cfg.autoBurn) setAutoBurn(true);
+  autoState.pulling = true; autoState.pullT = 0.5;
+  autoState.pullDur = 3.5; autoState.pullEnv = 1;
+}
+{ const bs = $('s-burn');
+  if (bs){
+    bs.addEventListener('pointerdown', () => { autoState.dragging = true; });
+    const endDrag = () => { if (autoState.dragging){ autoState.dragging = false; anchorAuto(); } };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    bs.addEventListener('input', () => {
+      autoState.alive = 1; autoState.finished = false; anchorAuto(); syncBurnUI(true);
+    });
+  }
+}
+
 const QUALITY = { low:{scale:0.55, smokeSteps:7}, medium:{scale:0.7, smokeSteps:9}, high:{scale:1.0, smokeSteps:12} };
 const IS_TOUCH = navigator.maxTouchPoints > 0;
 if (matchMedia('(max-width: 768px)').matches && navigator.maxTouchPoints > 0) cfg.quality = 'medium';
@@ -248,8 +358,9 @@ uniform float uPaperGlow;
 uniform float uExposure;
 uniform float uAshEnabled;
 uniform float uRim;        /* 0 flat edge .. 0.5 default .. 1 deep crater */
-uniform float uMouth;      /* lipstick mouth toggle */
-uniform float uBreathPhase; /* >=0 freezes breath cycle (shareable stills) */
+uniform float uPull;       /* auto-smoke pull envelope 0..1 */
+uniform float uAutoBurn;   /* 1 in auto-burn mode */
+uniform float uAlive;      /* ember alive factor (ignition / die-down) */
 uniform float uSeed;
 uniform float uWindAngle;
 uniform float uWindStrength;
@@ -285,7 +396,7 @@ float gRotS;
 vec2  gCenA;
 vec2 gWindVec;
 float gWindW;
-float gRimF; float gInhale; float gExhale; vec3 gMouthC; float gMouthS;
+float gRimF; float gPull; float gAlive;
 
 float hash13(vec3 p3){
     p3 = fract(p3 * 0.1031);
@@ -417,127 +528,6 @@ vec3 ashNormal(vec3 p){
 }
 
 
-/* ---- Lipstick mouth (optional, gated) ----------------------------------
-   Stylized floating lips around the mouth end: analytic ellipsoid SDF,
-   cupid's bow, fuller lower lip, skin hint behind, dark interior.
-   Breath cycle 7 s: purse + ember flare on the draw, part + exhale plume
-   from the mouth corner. Only rays through the bounding sphere pay. */
-/* globals gRimF/gInhale/gExhale/gMouthC/gMouthS declared with scene globals */
-void breathCycle(){
-    float cyc = uBreathPhase >= 0.0 ? uBreathPhase : mod(uTime, 7.0);
-    gInhale = smoothstep(0.2, 1.1, cyc) * (1.0 - smoothstep(2.0, 2.9, cyc));
-    gExhale = smoothstep(3.2, 4.0, cyc) * (1.0 - smoothstep(5.2, 6.4, cyc));
-    if (uMouth < 0.5){ gInhale = 0.0; gExhale = 0.0; }
-}
-float sdEll(vec3 p, vec3 r){
-    float k0 = length(p / r);
-    float k1 = length(p / (r * r));
-    return k0 * (k0 - 1.0) / max(k1, 1e-4);
-}
-float smin2(float a, float b, float k){
-    float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
-    return mix(b, a, h) - k * h * (1.0 - h);
-}
-/* returns vec2(distance, material) mat: 6 lips, 7 skin, 8 mouth interior */
-vec2 mapMouth(vec3 p){
-    vec3 q = (p - gMouthC) / gMouthS;
-    float purse = gInhale, part = gExhale;
-    q.z /= 1.0 - 0.12 * purse + 0.05 * part;      /* lips narrow on draw */
-    float xo = 0.030 * purse - 0.010 * part;      /* protrude / relax */
-    float upY =  0.128 - 0.032 * purse + 0.052 * part;
-    float loY = -(0.138 - 0.034 * purse + 0.062 * part);
-    /* upper lip: two cupid peaks + bridge */
-    float d = sdEll(q - vec3(xo, upY + 0.016,  0.115), vec3(0.102, 0.076, 0.142));
-    d = smin2(d, sdEll(q - vec3(xo, upY + 0.016, -0.115), vec3(0.102, 0.076, 0.142)), 0.050);
-    d = smin2(d, sdEll(q - vec3(xo - 0.012, upY - 0.014, 0.0), vec3(0.086, 0.056, 0.205)), 0.045);
-    /* lower lip: fuller, single mound */
-    d = smin2(d, sdEll(q - vec3(xo + 0.012, loY, 0.0), vec3(0.112, 0.092, 0.232)), 0.055);
-    /* corners, slight smile lift when parting */
-    float corY = (upY + loY) * 0.5 + 0.012 + 0.020 * part;
-    d = smin2(d, sdEll(q - vec3(xo - 0.038, corY,  0.322), vec3(0.068, 0.050, 0.112)), 0.042);
-    d = smin2(d, sdEll(q - vec3(xo - 0.038, corY, -0.322), vec3(0.068, 0.050, 0.112)), 0.042);
-    float dLip = d;
-    /* skin hint behind the lips */
-    float dSkin = sdEll(q - vec3(-0.235, -0.01, 0.0), vec3(0.095, 0.230, 0.325));
-    /* dark interior, opens when lips part */
-    float dDark = sdEll(q - vec3(-0.055, (upY + loY) * 0.5, 0.0),
-                        vec3(0.090, 0.042 + 0.055 * part, 0.205));
-    vec2 res = vec2(dLip, 6.0);
-    if (dSkin < res.x) res = vec2(dSkin, 7.0);
-    if (dDark < res.x) res = vec2(dDark, 8.0);
-    res.x *= gMouthS;
-    return res;
-}
-vec3 mouthNormal(vec3 p){
-    vec2 e = vec2(1.0, -1.0) * 0.0016;
-    vec3 n = e.xyy * mapMouth(p + e.xyy).x + e.yyx * mapMouth(p + e.yyx).x +
-             e.yxy * mapMouth(p + e.yxy).x + e.xxx * mapMouth(p + e.xxx).x;
-    float nl = length(n);
-    return nl > 1e-6 ? n / nl : vec3(1.0, 0.0, 0.0);
-}
-/* gated march; returns t or 1e9, sets kind 6/7/8 */
-float intersectMouth(vec3 ro, vec3 rd, float tLimit, out vec3 nrm, out float kind){
-    vec3 oc = ro - (gMouthC + vec3(-0.04, 0.0, 0.0) * gMouthS);
-    float boundR = 0.50 * gMouthS;
-    float b = dot(oc, rd);
-    float c = dot(oc, oc) - boundR * boundR;
-    float disc = b * b - c;
-    if (disc <= 0.0) return 1e9;
-    float sq = sqrt(disc);
-    float t = max(-b - sq, 0.001);
-    float tEnd = min(-b + sq, tLimit);
-    for (int i = 0; i < 24; i++){
-        if (t >= tEnd) break;
-        vec3 p = ro + rd * t;
-        vec2 dm = mapMouth(p);
-        if (dm.x < 0.0007){
-            nrm = mouthNormal(p);
-            kind = dm.y;
-            return t;
-        }
-        t += max(dm.x * 0.90, 0.0015);
-    }
-    return 1e9;
-}
-vec3 mouthCol(vec3 p, float kind, out vec3 emission, out float rough, out float spec){
-    emission = vec3(0.0);
-    vec3 q = (p - gMouthC) / gMouthS;
-    if (kind > 7.5){ /* interior */
-        rough = 0.92; spec = 0.04;
-        return vec3(0.045, 0.014, 0.018);
-    }
-    if (kind > 6.5){ /* skin hint */
-        float n = vnoise2(q.zy * 9.0 + 3.7);
-        rough = 0.62; spec = 0.28;
-        return vec3(0.255, 0.150, 0.105) * (0.92 + 0.16 * n);
-    }
-    /* glossy red lipstick: darker rim, lit centre, vertical creases */
-    float crease = 0.5 + 0.5 * sin(q.z * 95.0 + vnoise2(q.zy * 14.0) * 6.0);
-    vec3 col = mix(vec3(0.300, 0.016, 0.038), vec3(0.520, 0.045, 0.075),
-                   clamp(1.0 - abs(q.y) * 4.5, 0.0, 1.0));
-    col = mix(col, vec3(0.620, 0.090, 0.110), clamp(-q.y * 3.0, 0.0, 0.55)); /* lower-lip light */
-    col *= (0.88 + 0.16 * crease) * (1.0 - 0.35 * smoothstep(0.18, 0.42, abs(q.z)));
-    rough = 0.16;
-    spec = 0.92 + 0.25 * sin(uTime * 2.1 + q.z * 9.0); /* gloss shimmer */
-    return col;
-}
-/* exhale plume from the mouth corner (+z side) */
-float exhaleDensity(vec3 p, float t){
-    if (uMouth < 0.5 || gExhale < 0.01 || gLit < 0.001) return 0.0;
-    vec3 o = gMouthC + vec3(0.05, -0.040, 0.30) * gMouthS;
-    vec3 dir = vec3(0.72, -0.22, 0.46);
-    float s = dot(p - o, dir);
-    if (s < 0.0 || s > 1.10) return 0.0;
-    vec3 cen = o + dir * s + vec3(0.0, s * s * 0.35 + 0.02 * sin(s * 7.0 - t * 2.2), 0.0);
-    float w = 0.040 + s * 0.22;
-    float rad = length(p - cen);
-    float env = (1.0 - smoothstep(w * 0.2, w, rad))
-              * smoothstep(0.0, 0.08, s) * (1.0 - smoothstep(0.60, 1.10, s));
-    if (env <= 0.001) return 0.0;
-    float n = vnoise2(vec2(p.x * 6.0 + p.z * 4.0, p.y * 6.0 - t * 1.4));
-    return env * smoothstep(0.32, 0.88, n) * gExhale;
-}
-
 /* Analytic intersection: finite cylinder + flat butt (+ recess cavity) +
    gated ash-tip SDF march. Replaces the 110-step raymarch and the 9 extra SDF
    evaluations per hit pixel (tetra normal + 5-tap AO). kind: 0 side,
@@ -644,12 +634,6 @@ float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
             }
         }
     }
-    /* Lipstick mouth: gated SDF, occludes the butt correctly by depth. */
-    if (uMouth > 0.5){
-        vec3 mNrm; float mKind;
-        float tM = intersectMouth(ro, rd, tBest, mNrm, mKind);
-        if (tM < tBest){ tBest = tM; nrm = mNrm; kind = mKind; }
-    }
     return tBest;
 }
 
@@ -689,12 +673,6 @@ vec3 filterCol(vec3 p, float kind, out vec3 emission, out float rough, out float
     col = mix(col, uFilterSpeckle1, smoothstep(0.62, 0.80, n1) * 0.85);
     col = mix(col, uFilterSpeckle2, smoothstep(0.72, 0.88, n2) * 0.55);
     col *= 0.86 + 0.28 * vnoise(vec3(ca * 3.0, sa * 3.0, p.x * 14.0));
-    /* Lipstick smudge ring where the lips grip the filter. */
-    if (uMouth > 0.5){
-        float smudge = smoothstep(-0.905, -0.865, p.x) * (1.0 - smoothstep(-0.80, -0.74, p.x));
-        smudge *= 0.45 + 0.55 * vnoise(vec3(ca * 6.0, sa * 6.0, p.x * 40.0));
-        col = mix(col, vec3(0.48, 0.05, 0.08), clamp(smudge, 0.0, 1.0) * 0.75);
-    }
     /* Seam: angular proximity via dot with seam direction (no atan). */
     col *= 1.0 - 0.20 * smoothstep(0.9985, 0.99985, ca * -0.323 + sa * 0.946);
     emission = vec3(0.0);
@@ -735,7 +713,7 @@ vec3 paperCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out fl
         col = mix(col, vec3(0.34, 0.18, 0.06), brown * 0.85);
         float heat = smoothstep(-0.05, 0.0, edgeDist) * gLit;
         col = mix(col, vec3(0.22, 0.13, 0.06), heat * 0.55);
-        emission += vec3(1.0, 0.34, 0.07) * heat * heat * 0.9 * uPaperGlow;
+        emission += vec3(1.0, 0.34, 0.07) * heat * heat * 0.9 * uPaperGlow * gAlive;
     }
     return col;
 }
@@ -753,7 +731,7 @@ vec3 ashCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out floa
     vec2 c = angCoord(p);
     float angMod = 0.5 + vnoise(vec3(c * 5.0, uSeed * 3.7 + 7.0)) * 1.1;
     float prox = exp(-max(edgeDist, 0.0) * 16.0);
-    emission = vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit;
+    emission = vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit * (1.0 + 0.6 * gPull);
     float emb = 1.0 - smoothstep(0.0, 0.06, max(edgeDist, 0.0));
     emission += vec3(1.0, 0.46, 0.11) * emb * emb * 3.4 * gFlick * uEmberIntensity * angMod * gLit;
     float seg = abs(fract((p.x - gXEmber) * 20.0 + gPhase) - 0.5);
@@ -810,8 +788,9 @@ float smokeDensity(vec3 p, float t, out float shadeN){
     vec2 windVec = gWindVec;
     float bend = y * (0.35 + 0.65 * y) * W * 1.1;
     float cx = gXEmber + 0.03 + y * 0.26 + windVec.x * bend;
+    cx -= gPull * 0.12 * (1.0 - clamp(y, 0.0, 1.0)); /* pull streams smoke toward butt */
     float cz = windVec.y * bend;
-    float w  = 0.030 + y * 0.16 + W * 0.06;
+    float w  = (0.030 + y * 0.16 + W * 0.06) * (1.0 - 0.35 * gPull);
     float rad = length(vec2(p.x - cx, p.z - cz));
     float env = 1.0 - smoothstep(w * 0.25, w, rad);
     env *= smoothstep(0.0, 0.06, y) * (1.0 - smoothstep(0.55, 1.25, y));
@@ -827,7 +806,7 @@ float smokeDensity(vec3 p, float t, out float shadeN){
     n /= 1.35;
     n = smoothstep(0.50, 0.95, n);
     shadeN = n;
-    return env * n * (1.0 - 0.55 * gInhale); /* draw pulls smoke in */
+    return env * n * (1.0 - 0.55 * gPull); /* pull draws smoke in, stream thins */
 }
 
 vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
@@ -836,16 +815,12 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
     float ez = abs(gWindVec.y) * uWindStrength * 1.2;
     vec3 bmin = vec3(gXEmber - 0.20 - ex, -0.02, -0.45 - ez);
     vec3 bmax = vec3(gXEmber + 0.85 + ex,  1.50,  0.45 + ez);
-    if (uMouth > 0.5){ /* exhale plume volume */
-        bmin = min(bmin, vec3(gMouthC.x - 0.15, -0.38, -0.45));
-        bmax = max(bmax, vec3(gMouthC.x + 0.85,  0.35,  0.80));
-    }
     float s0, s1;
     if (rayBox(ro, rd, bmin, bmax, s0, s1) < 0.5) return vec4(0.0, 0.0, 0.0, 1.0);
     float t0 = max(s0, 0.0);
     float t1 = min(s1, tLimit);
     if (t1 <= t0) return vec4(0.0, 0.0, 0.0, 1.0);
-    float steps = uSmokeSteps + (uMouth > 0.5 ? 5.0 : 0.0);
+    float steps = uSmokeSteps;
     float dt = (t1 - t0) / steps;
     vec3  acc   = vec3(0.0);
     float trans = 1.0;
@@ -854,9 +829,9 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
         float tt = t0 + (float(i) + 0.5) * dt;
         vec3  p  = ro + rd * tt;
         float shadeN;
-        float d = smokeDensity(p, t, shadeN) + exhaleDensity(p, t) * 3.2;
+        float d = smokeDensity(p, t, shadeN);
         if (d > 0.001){
-            float a = 1.0 - exp(-d * dt * 3.2 * uSmokeDensity * gLit);
+            float a = 1.0 - exp(-d * dt * 3.2 * uSmokeDensity * gLit * gAlive);
             vec3 sc = mix(vec3(0.22, 0.215, 0.21), vec3(0.78, 0.77, 0.75), shadeN);
             float warm = exp(-length(p - vec3(gXEmber, 0.0, 0.0)) * 6.0);
             sc += vec3(0.55, 0.14, 0.02) * warm * 0.55 * uEmberIntensity;
@@ -886,11 +861,9 @@ void main(){
     gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7))
             * (1.0 + gWindW * 0.5);
     gRimF = uRim * 2.0;
-    breathCycle();
-    gFlick *= 1.0 + 1.6 * gInhale * gLit; /* ember flares on the draw */
-    gMouthS = 1.25;
-    gMouthC = vec3(X_BUTT + 0.10 + 0.010 * gInhale,
-                   0.008 * sin(uTime * 0.85) + 0.006 * gInhale, 0.0);
+    gPull = uPull; gAlive = uAlive;
+    /* idle smolder dimmer, pull flares bright; manual mode unchanged */
+    gFlick *= mix(1.0, 0.72 + 1.9 * gPull, uAutoBurn) * gAlive;
     vec3 ro = uCamPos;
     vec3 ww = uCamTarget - uCamPos;
     float wwLen = length(ww);
@@ -930,9 +903,7 @@ void main(){
         vec3 emission;
         float rough, spec;
         vec3 albedo;
-        if (kind > 5.5){
-            albedo = mouthCol(p, kind, emission, rough, spec);
-        } else if (kind > 4.5){
+        if (kind > 4.5){
             albedo = paperCol(p, -0.2, emission, rough, spec) * vec3(0.82, 0.72, 0.55);
         } else if (p.x < X_FILTER_END && kind < 4.5){
             albedo = filterCol(p, kind, emission, rough, spec);
@@ -954,7 +925,6 @@ void main(){
         }
         float ao = 0.86 + 0.14 * clamp(nrm.y * 0.5 + 0.5, 0.0, 1.0);
         if (kind > 1.5 && kind < 5.5) ao *= 0.55;
-        if (kind > 7.5) ao *= 0.40;
         surfCol = lighting(p, nrm, rd, albedo, rough, spec, ao) + emission;
     }
 
@@ -973,7 +943,7 @@ void main(){
         float glow = d2 < 0.30 ? (exp(-sqrt(d2) * 30.0) * 0.80 + exp(-sqrt(d2) * 9.0) * 0.10) * (1.0 - smoothstep(0.10, 0.30, d2)) : 0.0;
         float occl = (hit && tHit < length(rel) - R * 0.5) ? 0.12 : 1.0;
         col += vec3(1.0, 0.36, 0.08) * glow * 0.55 * min(gFlick, 1.7) * sm.a
-             * uEmberIntensity * gLit * occl;
+             * uEmberIntensity * gLit * gAlive * occl;
     }
     col = aces(col * uExposure);
     col = sqrt(max(col, vec3(0.0))) * 0.96; /* gamma ~2.0, pow() is slow on mobile */
@@ -1031,10 +1001,10 @@ function U(name){ return uniforms[name] || null; }
 
 /* Camera: spherical orbit around a fixed target, with inertia. */
 const TARGET = [0.05, 0.12, 0];
-function target(){ return cfg.mouth ? [-0.10, 0.12, 0] : TARGET; }
+function target(){ return TARGET; }
 function homeRadius(){ const a = innerWidth / Math.max(1, innerHeight); return a < 0.7 ? 2.55 : a < 1 ? 2.95 : 3.3; }
 const HOME = { theta: Math.atan2(2.2, 2.1), phi: Math.acos(1.23 / 3.3), radius: 3.3 };
-const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius() * (cfg.mouth ? 1.14 : 1),
+const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius(),
               vTheta: 0, vPhi: 0, vRadius: 0 };
 function camPos(){
   const sp = Math.sin(cam.phi);
@@ -1044,7 +1014,7 @@ function camPos(){
           tg[2] + cam.radius * sp * Math.sin(cam.theta)];
 }
 function resetView(){
-  cam.theta = HOME.theta; cam.phi = HOME.phi; cam.radius = homeRadius() * (cfg.mouth ? 1.14 : 1);
+  cam.theta = HOME.theta; cam.phi = HOME.phi; cam.radius = homeRadius();
   cam.vTheta = cam.vPhi = cam.vRadius = 0;
 }
 
@@ -1129,8 +1099,9 @@ function setUniforms(time){
   gl.uniform1f(U('uExposure'), cfg.exposure);
   gl.uniform1f(U('uAshEnabled'), cfg.ash ? 1 : 0);
   gl.uniform1f(U('uRim'), cfg.rim);
-  gl.uniform1f(U('uMouth'), cfg.mouth ? 1 : 0);
-  gl.uniform1f(U('uBreathPhase'), cfg.breath);
+  gl.uniform1f(U('uPull'), autoState.pullEnv);
+  gl.uniform1f(U('uAutoBurn'), cfg.autoBurn ? 1 : 0);
+  gl.uniform1f(U('uAlive'), autoState.alive);
   gl.uniform1f(U('uSeed'), cfg.seed);
   gl.uniform1f(U('uWindAngle'), cfg.windAngle * Math.PI / 180);
   gl.uniform1f(U('uWindStrength'), cfg.wind ? cfg.windStrength : 0);
@@ -1181,6 +1152,8 @@ function frame(now){
   lastNow = now;
   const dt = clamp(dtMs / 1000, 0, 0.1);
   if (!document.hidden) shaderTime += dt * (reducedMotion ? 0.35 : 1);
+  if (!document.hidden) updateAuto(dt * cfg.speed); /* visible time only: no jump after tab switch */
+  autoUiT += dt; if (autoUiT > 0.25){ autoUiT = 0; if (cfg.autoBurn) syncBurnUI(); }
   /* Inertia + auto-rotate */
   if (pointers.size === 0){
     cam.theta += cam.vTheta; cam.phi += cam.vPhi; cam.radius += cam.vRadius;
@@ -1217,7 +1190,7 @@ function frame(now){
     hudEl.textContent =
       BRANDS[cfg.brandIndex].name + ' · burn ' + cfg.burn.toFixed(2) + ' · seed ' + cfg.seed.toFixed(1) + '\n' +
       'FPS ' + fpsShown + ' · ' + renderW + '×' + renderH + ' · q:' + cfg.quality +
-      (adaptiveScale < 0.99 ? ' · auto ' + Math.round(adaptiveScale * 100) + '%' : '');
+      (adaptiveScale < 0.99 ? ' · auto ' + Math.round(adaptiveScale * 100) + '%' : '') + (cfg.autoBurn ? '\nauto-burn ' + (autoState.finished ? 'done' : fmtClock(remainingSec()) + ' left' + (autoState.pulling ? ' · pull' : ' · smolder')) : '');
   }
 }
 function startLoop(){
@@ -1365,7 +1338,7 @@ bindToggle('t-gusts', 'gusts', on => {
   if (on && !cfg.wind){ cfg.wind = true; setToggle('t-wind', true); toast('Wind on — gusts need wind.'); }
 });
 bindToggle('t-ash', 'ash');
-bindToggle('t-mouth', 'mouth', on => { syncSeedUrl(); if (on) cam.radius = Math.max(cam.radius, homeRadius() * 1.06); });
+bindToggle('t-autoburn', 'autoBurn', on => setAutoBurn(on));
 document.querySelectorAll('#quality-seg button').forEach(btn => {
   btn.setAttribute('aria-pressed', btn.dataset.q === cfg.quality ? 'true' : 'false');
   btn.addEventListener('click', () => {
@@ -1379,14 +1352,18 @@ document.querySelectorAll('#quality-seg button').forEach(btn => {
 function syncSeedUrl(){
   try {
     const u = new URL(location.href);
-    u.searchParams.set('seed', cfg.seed.toFixed(2));
-    u.searchParams.set('brand', BRANDS[cfg.brandIndex].id);
-    u.searchParams.set('rim', cfg.rim.toFixed(2));
-    if (cfg.mouth) u.searchParams.set('mouth', '1'); else u.searchParams.delete('mouth');
+    const keep = new URLSearchParams();
+    keep.set('seed', cfg.seed.toFixed(2));
+    keep.set('brand', BRANDS[cfg.brandIndex].id);
+    keep.set('rim', cfg.rim.toFixed(2));
+    if (cfg.autoBurn) keep.set('autoburn', '1');
+    if (params.get('quality')) keep.set('quality', params.get('quality'));
+    if (cfg.speed > 1) keep.set('speed', String(cfg.speed));
+    u.search = keep.toString();
     history.replaceState(null, '', u);
   } catch (e) { /* file:// etc. */ }
 }
-$('btn-newseed').addEventListener('click', () => { cfg.seed = Math.random() * 100; syncSeedUrl(); });
+$('btn-newseed').addEventListener('click', () => { cfg.seed = Math.random() * 100; resetPullSchedule(); syncSeedUrl(); });
 $('btn-reset').addEventListener('click', resetView);
 
 /* ---- PNG export: render off-size, always restore, null-blob safe ---- */
@@ -1449,6 +1426,7 @@ try {
   draw(0);
   const maxV = sampleNonBlack();
   if (maxV >= 0 && maxV < 4) console.warn('[diag] boot frame near-black, max sample', maxV);
+  if (cfg.autoBurn) setAutoBurn(true); else syncBurnUI();
   startLoop();
   setTimeout(() => {
     if (!firstFrameChecked && !fatalShown){
@@ -1459,9 +1437,12 @@ try {
 } catch (err) {
   fatal(err && err.message || String(err));
 }
-/* Test/debug handle (read-only state snapshot). */
+/* Test/debug handle (state snapshot + auto-burn QA hooks). */
 window.__cig = () => ({ cfg: Object.assign({}, cfg), cam: Object.assign({}, cam),
+  auto: Object.assign({}, autoState), remaining: remainingSec(),
   renderW, renderH, fps: fpsShown, adaptiveScale, contextLost, firstFrameChecked });
+window.__cigStep = s => { updateAuto(s); syncBurnUI(); return window.__cig(); };
+window.__cigPull = () => { forcePull(); return window.__cig(); };
 </script>
 </body>
 </html>
