@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080a">
 <title>Cigarette Viewer — Procedural Raymarched Demo | GELWAVE</title>
-<meta name="description" content="Cigarette Viewer: a procedural raymarched cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets, mobile-first.">
+<meta name="description" content="Cigarette Viewer: a procedural cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets, mobile-first.">
 <link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
 <meta property="og:site_name" content="GELWAVE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cigarette Viewer — Procedural Raymarched Demo | GELWAVE">
-<meta property="og:description" content="One HTML file, raw WebGL, zero assets: raymarched cigarette, 8 brands, seeded burn, ember and volumetric smoke. Drag to orbit, pinch to zoom.">
+<meta property="og:description" content="One HTML file, raw WebGL, zero assets: analytic-intersection cigarette, 8 brands, seeded burn, ember and volumetric smoke. Drag to orbit, pinch to zoom.">
 <meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cigarette Viewer — Procedural Raymarched Demo | GELWAVE">
-<meta name="twitter:description" content="Procedural raymarched cigarette. 8 brands, seeded burn, smoke, wind. Standalone, mobile-first.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural raymarched cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets."}</script>
+<meta name="twitter:description" content="Procedural cigarette, analytic ray intersection. 8 brands, seeded burn, smoke, wind. Standalone, mobile-first.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cigarette Viewer","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Procedural cigarette demo in one standalone HTML file: eight brands, seeded burn pattern, ember, volumetric smoke, wind and gusts. Raw WebGL, zero external assets."}</script>
 <style>
   :root{--bg:#08080a;--panel-bg:rgba(18,18,22,.94);--panel-border:rgba(255,255,255,.09);--text:#e8e6e1;--muted:#9a978f;--accent:#ff7a2e}
   *{box-sizing:border-box}
@@ -85,7 +85,7 @@
 </style>
 </head>
 <body>
-<canvas id="canvas" tabindex="0" role="img" aria-label="Procedural raymarched cigarette. Drag to orbit, pinch or scroll to zoom, arrow keys orbit, plus and minus zoom."></canvas>
+<canvas id="canvas" tabindex="0" role="img" aria-label="Procedural cigarette, analytic ray intersection. Drag to orbit, pinch or scroll to zoom, arrow keys orbit, plus and minus zoom."></canvas>
 <div id="loading" role="status"><div class="spinner"></div><span>Compiling shader…</span></div>
 <div id="hud" aria-hidden="true">booting…</div>
 <button id="settings-toggle" aria-label="Open settings" aria-expanded="false" aria-controls="panel">⚙</button>
@@ -161,12 +161,16 @@
 
 <script>
 'use strict';
-/* Cigarette Viewer — procedural raymarched cigarette, raw WebGL1, zero dependencies.
-   Fixes vs the Three.js/CDN original: standalone (no import map / unpkg), real shader
-   compile+link checks, context-loss recovery, custom orbit/pinch/keyboard controls,
-   responsive portrait FOV, adaptive resolution, lit-factor at burn=0, ember-glow
-   occlusion, bounding-sphere raymarch with conservative stepping, quality-scaled
-   smoke steps, safe PNG export, accessible panel/toggles/sliders. */
+/* Cigarette Viewer v3 — procedural cigarette, raw WebGL1, zero dependencies.
+   v3 perf/glitch pass: analytic cylinder/disc/sphere intersection replaces the
+   110-step raymarch + tetra normal + 5-tap AO (9 SDF evals/hit pixel); one
+   shared burn edge with paper/ash blend band (was low/full edge mismatch =
+   overlapping texture bands); smoke envelope-test before noise, tight plume
+   bounds, 7/9/12 steps; mobile pixel budget + fast adaptive resolution
+   (was 0.75 scale x DPR 2 = ~740k shader pixels at 15 fps).
+   Earlier fixes vs the Three.js/CDN original: standalone, real shader
+   compile+link checks, context-loss recovery, custom orbit/pinch/keyboard,
+   responsive portrait FOV, lit-factor at burn=0, safe PNG export, a11y panel. */
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
 const params = new URLSearchParams(location.search);
@@ -214,7 +218,10 @@ const cfg = {
   wind: false, windAngle: 0, windStrength: 0.8, gusts: false,
   seed: Number.isFinite(seedParam) ? seedParam : Math.random() * 100
 };
-const QUALITY = { low:{scale:0.5, smokeSteps:14}, medium:{scale:0.75, smokeSteps:20}, high:{scale:1.0, smokeSteps:28} };
+/* Scale is relative to CSS pixels. The old medium (0.75 x DPR 2 = 1.5x CSS)
+   rendered ~740k full-shader pixels on a phone: that was the 15 fps. */
+const QUALITY = { low:{scale:0.55, smokeSteps:7}, medium:{scale:0.7, smokeSteps:9}, high:{scale:1.0, smokeSteps:12} };
+const IS_TOUCH = navigator.maxTouchPoints > 0;
 if (matchMedia('(max-width: 768px)').matches && navigator.maxTouchPoints > 0) cfg.quality = 'medium';
 if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.connection && navigator.connection.saveData)) cfg.quality = 'low';
 if (QUALITY[params.get('quality')]) cfg.quality = params.get('quality');
@@ -246,7 +253,7 @@ uniform vec3  uRingColor;
 uniform float uRingStyle;
 uniform float uStripeEnabled;
 uniform vec3  uStripeColor;
-uniform float uStripeAngle;
+uniform vec2 uStripeDir;
 uniform float uRecess;
 
 #define R            0.115
@@ -258,6 +265,8 @@ float gXEmber;
 float gXTip;
 float gFlick;
 float gLit;
+vec2 gWindVec;
+float gWindW;
 
 float hash13(vec3 p3){
     p3 = fract(p3 * 0.1031);
@@ -273,7 +282,7 @@ float vnoise(vec3 x){
     vec3 i = floor(x);
     vec3 f = fract(x);
     f = f*f*(3.0 - 2.0*f);
-    float a = hash13(i + vec3(0.0, 0.0, 0.0));
+    float a = hash13(i);
     float b = hash13(i + vec3(1.0, 0.0, 0.0));
     float c = hash13(i + vec3(0.0, 1.0, 0.0));
     float d = hash13(i + vec3(1.0, 1.0, 0.0));
@@ -284,139 +293,146 @@ float vnoise(vec3 x){
     return mix(mix(mix(a, b, f.x), mix(c, d, f.x), f.y),
                mix(mix(e, g, f.x), mix(h, k, f.x), f.y), f.z);
 }
-float fbm3(vec3 p){
-    float s = 0.0; float a = 0.5;
-    for (int i = 0; i < 3; i++){
-        s += a * vnoise(p);
-        p = p * 2.03 + vec3(11.7, 3.1, 7.3);
-        a *= 0.5;
-    }
-    return s;
+float vnoise2(vec2 x){
+    vec2 i = floor(x);
+    vec2 f = fract(x);
+    f = f*f*(3.0 - 2.0*f);
+    float a = hash12(i);
+    float b = hash12(i + vec2(1.0, 0.0));
+    float c = hash12(i + vec2(0.0, 1.0));
+    float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 float fbm2(vec3 p){
-    float s = 0.0; float a = 0.5;
-    for (int i = 0; i < 2; i++){
-        s += a * vnoise(p);
-        p = p * 2.03 + vec3(11.7, 3.1, 7.3);
-        a *= 0.5;
-    }
-    return s;
+    return 0.5 * vnoise(p) + 0.25 * vnoise(p * 2.03 + vec3(11.7, 3.1, 7.3));
 }
-vec2 angCoord(vec3 p) {
+vec2 angCoord(vec3 p){
     float r = length(p.yz);
     return r > 1e-4 ? p.yz / r : vec2(1.0, 0.0);
 }
-float computeEdgeLow(vec3 p) {
+/* ONE burn-edge definition, shared by shading, displacement gating and the
+   paper/ash blend band. The old low/full pair disagreed by up to ~0.03,
+   which printed as overlapping paper/ash texture bands at the burn line.
+   Clamped so ash can never eat into the rings/filter at max burn. */
+float computeEdge(vec3 p){
+    if (gLit < 0.001) return 10.0;
     vec2 c = angCoord(p);
-    float e1 = vnoise(vec3(c * 3.0,  uSeed * 3.7));
-    float e2 = vnoise(vec3(c * 9.0,  uSeed * 3.7 + 1.7));
-    return gXEmber + (e1 - 0.5) * 0.10 + (e2 - 0.5) * 0.045;
+    float e1 = vnoise(vec3(c * 3.0, uSeed * 3.7));
+    float e2 = vnoise(vec3(c * 9.0, uSeed * 3.7 + 1.7));
+    float edge = gXEmber + (e1 - 0.5) * 0.09 + (e2 - 0.5) * 0.04;
+    return clamp(edge, X_FILTER_END + 0.02, gXTip - 0.015);
 }
-float computeEdgeFull(vec3 p) {
-    vec2 c = angCoord(p);
-    float e1 = vnoise(vec3(c * 3.0,  uSeed * 3.7));
-    float e2 = vnoise(vec3(c * 9.0,  uSeed * 3.7 + 1.7));
-    float e3 = vnoise(vec3(c * 23.0, uSeed * 3.7 + 3.1));
-    float bay = vnoise(p * 7.0 + uSeed * 12.0);
-    return gXEmber + (e1 - 0.5) * 0.10 + (e2 - 0.5) * 0.045
-                  + (e3 - 0.5) * 0.018 + (bay - 0.5) * 0.040;
-}
-float computeTipAngle(vec3 p) {
-    vec2 c = angCoord(p);
-    float tipNoise = vnoise(vec3(c * 4.0, uSeed * 2.3 + 1.0));
-    return gXTip + (tipNoise - 0.5) * 0.055 * gLit;
-}
-float gustFactor() {
+float gustFactor(){
     float g = 0.55 + 0.85 * (0.5 + 0.5 * sin(uTime * 0.55 + sin(uTime * 0.23) * 3.0));
     return mix(1.0, g, uGusts);
 }
-float sdCapsule(vec3 p, vec3 a, vec3 b, float r){
-    vec3 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
-    return length(pa - ba * h) - r;
-}
-float mapCig(vec3 p){
-    float d = sdCapsule(p, vec3(X_BUTT, 0.0, 0.0), vec3(gXTip, 0.0, 0.0), R);
-    if (uAshEnabled > 0.5 && gLit > 0.001) {
-        float edge = computeEdgeLow(p);
-        float m = smoothstep(edge - 0.005, edge + 0.05, p.x) * gLit;
-        if (m > 0.001){
-            d -= 0.015 * (fbm2(p * 17.0 + uSeed * 11.0) * 2.0 - 1.0) * m;
-            float tipAng = computeTipAngle(p);
-            float e = smoothstep(tipAng - 0.10, tipAng, p.x);
-            d -= 0.012 * (fbm2(p * 34.0 + uSeed * 7.0) * 2.0 - 1.0) * e * m;
+
+/* Analytic intersection: finite cylinder + flat butt (+ recess cavity) +
+   hemispherical tip. Replaces the 110-step raymarch and the 9 extra SDF
+   evaluations per hit pixel (tetra normal + 5-tap AO). kind: 0 side,
+   1 butt face, 2 recess back, 3 recess wall, 4 tip cap. */
+float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
+    float tBest = 1e9;
+    nrm = vec3(0.0, 1.0, 0.0);
+    kind = 0.0;
+    /* Side cylinder */
+    float a = dot(rd.yz, rd.yz);
+    if (a > 1e-7){
+        float b = 2.0 * dot(ro.yz, rd.yz);
+        float c = dot(ro.yz, ro.yz) - R * R;
+        float disc = b * b - 4.0 * a * c;
+        if (disc > 0.0){
+            float t = (-b - sqrt(disc)) / (2.0 * a);
+            if (t > 0.001){
+                vec3 p = ro + rd * t;
+                if (p.x >= X_BUTT && p.x <= gXTip){
+                    tBest = t;
+                    nrm = vec3(0.0, p.yz / R);
+                    kind = 0.0;
+                }
+            }
+        }
+        /* Recess inner wall (seen from inside the cavity) */
+        if (uRecess > 0.5){
+            float ri = R * 0.68;
+            float c2 = dot(ro.yz, ro.yz) - ri * ri;
+            float disc2 = b * b - 4.0 * a * c2;
+            if (disc2 > 0.0){
+                float t = (-b + sqrt(disc2)) / (2.0 * a);
+                if (t > 0.001 && t < tBest){
+                    vec3 p = ro + rd * t;
+                    if (p.x >= X_BUTT && p.x <= X_BUTT + 0.02){
+                        tBest = t;
+                        nrm = vec3(0.0, -p.yz / ri);
+                        kind = 3.0;
+                    }
+                }
+            }
         }
     }
-    if (uRecess > 0.5) {
-        vec3 q = p - vec3(X_BUTT + 0.010, 0.0, 0.0);
-        float rc = max(length(q.yz) - R * 0.68, abs(q.x) - 0.010);
-        d = max(d, -rc);
+    /* Butt face / recess back */
+    if (rd.x > 1e-7){
+        float ri = R * 0.68;
+        float t = (X_BUTT - ro.x) / rd.x;
+        if (t > 0.001 && t < tBest){
+            vec3 p = ro + rd * t;
+            float r2 = dot(p.yz, p.yz);
+            if (r2 <= R * R && (uRecess < 0.5 || r2 >= ri * ri)){
+                tBest = t;
+                nrm = vec3(-1.0, 0.0, 0.0);
+                kind = 1.0;
+            }
+        }
+        if (uRecess > 0.5){
+            float t2 = (X_BUTT + 0.02 - ro.x) / rd.x;
+            if (t2 > 0.001 && t2 < tBest){
+                vec3 p = ro + rd * t2;
+                if (dot(p.yz, p.yz) <= ri * ri){
+                    tBest = t2;
+                    nrm = vec3(-1.0, 0.0, 0.0);
+                    kind = 2.0;
+                }
+            }
+        }
     }
-    d = max(d, X_BUTT - p.x);
-    return d;
-}
-vec3 calcNormal(vec3 p, float t){
-    float eps = 0.0009 + 0.00035 * t;
-    vec2 e = vec2(1.0, -1.0) * eps;
-    vec3 n = e.xyy * mapCig(p + e.xyy) +
-             e.yyx * mapCig(p + e.yyx) +
-             e.yxy * mapCig(p + e.yxy) +
-             e.xxx * mapCig(p + e.xxx);
-    float nl = length(n);
-    return nl > 1e-6 ? n / nl : vec3(0.0, 1.0, 0.0);
-}
-float calcAO(vec3 p, vec3 n){
-    float occ = 0.0;
-    float sca = 1.0;
-    for (int i = 0; i < 5; i++){
-        float h = 0.012 + 0.055 * float(i) / 4.0;
-        occ += max(h - mapCig(p + n * h), 0.0) * sca;
-        sca *= 0.72;
+    /* Tip hemisphere (skipped when the side hit is well behind the cap) */
+    if (tBest > 1e8 || (ro + rd * tBest).x > gXTip - 0.05){
+        vec3 center = vec3(gXTip, 0.0, 0.0);
+        vec3 oc = ro - center;
+        float b = dot(oc, rd);
+        float c = dot(oc, oc) - R * R;
+        float disc = b * b - c;
+        if (disc > 0.0){
+            float t = -b - sqrt(disc);
+            if (t > 0.001 && t < tBest){
+                vec3 p = ro + rd * t;
+                if (p.x >= gXTip - 0.002){
+                    tBest = t;
+                    nrm = (p - center) / R;
+                    kind = 4.0;
+                }
+            }
+        }
     }
-    return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
+    return tBest;
 }
-float raymarch(vec3 ro, vec3 rd, out float tHit){
-    /* Bounding sphere around the whole cigarette: skip empty space, cap the march. */
-    vec3 center = vec3((X_BUTT + gXTip) * 0.5, 0.0, 0.0);
-    float boundR = (gXTip - X_BUTT) * 0.5 + R + 0.05;
-    vec3 oc = ro - center;
-    float b = dot(oc, rd);
-    float c = dot(oc, oc) - boundR * boundR;
-    float disc = b * b - c;
-    tHit = 0.0;
-    if (disc < 0.0) return 0.0;
-    float sq = sqrt(disc);
-    float t = max(-b - sq, 0.0);
-    float tEnd = -b + sq;
-    if (tEnd <= t) return 0.0;
-    for (int i = 0; i < 110; i++){
-        vec3 p = ro + rd * t;
-        float d = mapCig(p);
-        float eps = 0.00055 + 0.00035 * t;
-        if (d < eps){ tHit = t; return 1.0; }
-        /* Displacement makes mapCig a non-exact SDF: step conservatively. */
-        t += max(d * 0.55, 0.0009);
-        if (t > tEnd) break;
-    }
-    tHit = t;
-    return 0.0;
-}
-float ringMask(float x) {
+
+float ringMask(float x){
     float style = uRingStyle;
-    if (style < 0.5) {
+    if (style < 0.5){
         float r1 = 1.0 - smoothstep(0.0015, 0.0040, abs(x + 0.402));
         float r2 = 1.0 - smoothstep(0.0006, 0.0016, abs(x + 0.378));
         float r3 = 1.0 - smoothstep(0.0015, 0.0040, abs(x + 0.356));
         return max(max(r1, r3), r2 * 0.85);
-    } else if (style < 1.5) {
+    } else if (style < 1.5){
         return 1.0 - smoothstep(0.0020, 0.0070, abs(x + 0.390));
-    } else if (style < 2.5) {
+    } else if (style < 2.5){
         float r1 = 1.0 - smoothstep(0.0012, 0.0035, abs(x + 0.405));
         float r2 = 1.0 - smoothstep(0.0012, 0.0035, abs(x + 0.375));
         return max(r1, r2);
-    } else if (style < 3.5) {
+    } else if (style < 3.5){
         return 0.0;
-    } else if (style < 4.5) {
+    } else if (style < 4.5){
         return 1.0 - smoothstep(0.0008, 0.0020, abs(x + 0.390));
     } else {
         float r = 0.0;
@@ -427,110 +443,107 @@ float ringMask(float x) {
         return r;
     }
 }
-vec3 shadeSurface(vec3 p, out vec3 emission, out float rough, out float spec)
-{
-    float x   = p.x;
-    vec2  c   = angCoord(p);
-    float ang = atan(p.z, p.y);
-    float ca  = cos(ang);
-    float sa  = sin(ang);
-    float edge = computeEdgeFull(p);
-    float tipAng = computeTipAngle(p);
-    float edgeDist = x - edge;
+
+vec3 filterCol(vec3 p, float kind, out vec3 emission, out float rough, out float spec){
+    vec2 ac = angCoord(p);
+    float ca = ac.x, sa = ac.y;
+    float n1 = vnoise(vec3(ca * 9.0,  sa * 9.0,  p.x * 95.0 + uSeed * 4.0));
+    float n2 = vnoise(vec3(ca * 22.0, sa * 22.0, p.x * 230.0 + uSeed * 8.0));
+    vec3 col = uFilterBase;
+    col = mix(col, uFilterSpeckle1, smoothstep(0.62, 0.80, n1) * 0.85);
+    col = mix(col, uFilterSpeckle2, smoothstep(0.72, 0.88, n2) * 0.55);
+    col *= 0.86 + 0.28 * vnoise(vec3(ca * 3.0, sa * 3.0, p.x * 14.0));
+    /* Seam: angular proximity via dot with seam direction (no atan). */
+    col *= 1.0 - 0.20 * smoothstep(0.9985, 0.99985, ca * -0.323 + sa * 0.946);
     emission = vec3(0.0);
-    rough = 0.85;
-    spec  = 0.15;
-    vec3 albedo = vec3(0.5);
-    if (x < X_FILTER_END) {
-        float n1 = vnoise(vec3(ca * 9.0,  sa * 9.0,  x * 95.0 + uSeed * 4.0));
-        float n2 = vnoise(vec3(ca * 22.0, sa * 22.0, x * 230.0 + uSeed * 8.0));
-        float spk1 = smoothstep(0.62, 0.80, n1);
-        float spk2 = smoothstep(0.72, 0.88, n2);
-        vec3 col = uFilterBase;
-        col = mix(col, uFilterSpeckle1, spk1 * 0.85);
-        col = mix(col, uFilterSpeckle2, spk2 * 0.55);
-        float blot = fbm3(vec3(ca * 3.0, sa * 3.0, x * 14.0));
-        col *= 0.84 + 0.32 * blot;
-        float seam = 1.0 - smoothstep(0.0, 0.025, abs(ang - 1.9));
-        col *= 1.0 - 0.22 * seam;
-        vec3 q = p - vec3(X_BUTT + 0.010, 0.0, 0.0);
-        float inRecess = uRecess * step(length(q.yz), R * 0.72) * step(abs(q.x), 0.013);
-        vec3 recessCol = vec3(0.90, 0.88, 0.84) * (0.90 + 0.10 * vnoise(p * 50.0));
-        col = mix(col, recessCol, inRecess);
-        rough = mix(0.55, 0.92, inRecess);
-        spec  = mix(0.35, 0.05, inRecess);
-        albedo = col;
+    rough = 0.55;
+    spec = 0.35;
+    if (kind > 1.5){ /* recess interior */
+        col = vec3(0.88, 0.86, 0.82) * (0.72 + 0.28 * n1);
+        rough = 0.92;
+        spec = 0.05;
+    } else if (kind > 0.5){ /* butt face */
+        col *= 0.94;
+        rough = 0.8;
+        spec = 0.1;
     }
-    else if (edgeDist < 0.0) {
-        float fib  = vnoise(vec3(ca * 180.0, sa * 180.0, x * 70.0));
-        float fib2 = vnoise(vec3(ca * 40.0,  sa * 40.0,  x * 200.0));
-        float mot  = fbm3(vec3(ca * 4.0,   sa * 4.0,   x * 22.0));
-        vec3 col = uPaperBase * (0.93 + 0.07 * fib) * (0.965 + 0.07 * mot);
-        col *= 0.97 + 0.06 * fib2;
-        col *= 0.992 + 0.016 * sin(ang * 64.0 + x * 4.0);
-        float stripeMask = smoothstep(0.80, 0.98, cos(ang - uStripeAngle)) * uStripeEnabled;
-        col = mix(col, uStripeColor, stripeMask * 0.70);
-        float rings = ringMask(x);
-        col  = mix(col, uRingColor, rings);
-        rough = mix(rough, 0.22, rings);
-        spec  = mix(spec,  0.95, rings);
-        float nearEdge = smoothstep(-0.14, 0.0, edgeDist) * gLit;
-        float patch    = vnoise(p * 12.0 + uSeed * 7.0);
-        float brown    = smoothstep(0.45, 0.85, patch) * nearEdge;
+    return col;
+}
+
+vec3 paperCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out float spec){
+    vec2 ac = angCoord(p);
+    float ca = ac.x, sa = ac.y;
+    float fib = vnoise(vec3(ca * 90.0, sa * 90.0, p.x * 60.0));
+    float mot = vnoise(vec3(ca * 4.0,  sa * 4.0,  p.x * 22.0));
+    vec3 col = uPaperBase * (0.94 + 0.06 * fib) * (0.96 + 0.08 * mot);
+    vec2 zz = vec2(ca, sa);
+    for (int i = 0; i < 6; i++) zz = vec2(zz.x*zz.x - zz.y*zz.y, 2.0*zz.x*zz.y);
+    col *= 0.992 + 0.016 * zz.y; /* sin(64*ang) via repeated squaring */
+    float stripeMask = smoothstep(0.80, 0.98, ca * uStripeDir.x + sa * uStripeDir.y) * uStripeEnabled;
+    col = mix(col, uStripeColor, stripeMask * 0.70);
+    float rings = ringMask(p.x);
+    col = mix(col, uRingColor, rings);
+    rough = mix(0.85, 0.22, rings);
+    spec  = mix(0.15, 0.95, rings);
+    emission = vec3(0.0);
+    float nearEdge = smoothstep(-0.14, 0.0, edgeDist) * gLit;
+    if (nearEdge > 0.01){
+        float patch = vnoise(p * 12.0 + uSeed * 7.0);
+        float brown = smoothstep(0.45, 0.85, patch) * nearEdge;
         col = mix(col, vec3(0.34, 0.18, 0.06), brown * 0.85);
         float heat = smoothstep(-0.05, 0.0, edgeDist) * gLit;
         col = mix(col, vec3(0.22, 0.13, 0.06), heat * 0.55);
         emission += vec3(1.0, 0.34, 0.07) * heat * heat * 0.9 * uPaperGlow;
-        albedo = col;
     }
-    else {
-        float n1 = fbm3(p * 26.0 + uSeed * 5.0);
-        float n2 = fbm3(p * 70.0 + uSeed * 13.0);
-        float charAmt = smoothstep(0.0, 0.06, edgeDist);
-        vec3 charCol = vec3(0.09, 0.07, 0.06);
-        vec3 greyCol = mix(vec3(0.28, 0.27, 0.26), vec3(0.74, 0.73, 0.71), n1 * 1.45);
-        vec3 col = mix(charCol, greyCol, charAmt);
-        col *= 0.84 + 0.36 * n2;
-        float ridge = 1.0 - abs(2.0 * n1 - 1.0);
-        float crack = smoothstep(0.80, 0.97, ridge);
-        col = mix(col, vec3(0.06, 0.055, 0.05), crack * 0.85);
-        float angMod = 0.5 + vnoise(vec3(c * 5.0, uSeed * 3.7 + 7.0)) * 1.1;
-        float prox = exp(-max(0.0, edgeDist) * 16.0);
-        emission += vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit;
-        float emb = 1.0 - smoothstep(0.0, 0.06, edgeDist);
-        emission += vec3(1.0, 0.46, 0.11) * emb * emb * 3.4 * gFlick * uEmberIntensity * angMod * gLit;
-        float tipProx = 1.0 - smoothstep(0.0, 0.10, abs(tipAng - x));
-        col = mix(col, vec3(0.10, 0.09, 0.085), tipProx * 0.6 * gLit);
-        emission += vec3(1.0, 0.5, 0.15) * tipProx * 0.3 * gFlick * gLit;
-        albedo = col;
-        rough = 0.95;
-        spec = 0.04;
-    }
-    return albedo;
+    return col;
 }
-vec3 lighting(vec3 p, vec3 n, vec3 rd, vec3 albedo, float rough, float spec, float ao)
-{
-    vec3 L1 = normalize(vec3(-0.45, 0.78, 0.55));
-    vec3 L2 = normalize(vec3( 0.72, 0.18, -0.34));
-    vec3 L3 = normalize(vec3( 0.10, -0.55, 0.62));
+
+vec3 ashCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out float spec){
+    float n1 = fbm2(p * 24.0 + uSeed * 5.0) * 1.333;
+    float n2 = vnoise(p * 64.0 + uSeed * 13.0);
+    float charAmt = smoothstep(0.0, 0.06, edgeDist);
+    vec3 greyCol = mix(vec3(0.28, 0.27, 0.26), vec3(0.74, 0.73, 0.71), n1 * 1.1);
+    vec3 col = mix(vec3(0.09, 0.07, 0.06), greyCol, charAmt);
+    col *= 0.84 + 0.36 * n2;
+    float ridge = 1.0 - abs(2.0 * n1 - 1.0);
+    float crack = smoothstep(0.80, 0.97, ridge);
+    col = mix(col, vec3(0.06, 0.055, 0.05), crack * 0.85);
+    vec2 c = angCoord(p);
+    float angMod = 0.5 + vnoise(vec3(c * 5.0, uSeed * 3.7 + 7.0)) * 1.1;
+    float prox = exp(-max(edgeDist, 0.0) * 16.0);
+    emission = vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit;
+    float emb = 1.0 - smoothstep(0.0, 0.06, max(edgeDist, 0.0));
+    emission += vec3(1.0, 0.46, 0.11) * emb * emb * 3.4 * gFlick * uEmberIntensity * angMod * gLit;
+    float tipProx = smoothstep(gXTip - 0.10, gXTip + R, p.x);
+    col = mix(col, vec3(0.10, 0.09, 0.085), tipProx * 0.6 * gLit);
+    emission += vec3(1.0, 0.5, 0.15) * tipProx * 0.3 * gFlick * gLit;
+    rough = 0.95;
+    spec = 0.04;
+    return col;
+}
+
+vec3 lighting(vec3 p, vec3 n, vec3 rd, vec3 albedo, float rough, float spec, float ao){
+    vec3 L1 = vec3(-0.424, 0.735, 0.518);
+    vec3 L2 = vec3(0.877, 0.219, -0.414);
     vec3 col = vec3(0.0);
     col += vec3(1.00, 0.97, 0.92) * max(dot(n, L1), 0.0) * 1.65;
     col += vec3(0.52, 0.60, 0.76) * max(dot(n, L2), 0.0) * 0.60;
-    col += vec3(0.46, 0.42, 0.38) * max(dot(n, L3), 0.0) * 0.38;
     col += mix(vec3(0.16, 0.155, 0.150), vec3(0.30, 0.33, 0.40), n.y * 0.5 + 0.5) * 0.62;
-    vec3  eP  = vec3(gXEmber + 0.02, 0.0, 0.0);
-    vec3  toE = eP - p;
+    vec3  toE = vec3(gXEmber + 0.02, 0.0, 0.0) - p;
     float dE  = length(toE);
     float att = 1.0 / (1.0 + dE * dE * 26.0);
-    col += vec3(1.0, 0.34, 0.08) * att * max(dot(n, toE / max(dE, 1e-4)), 0.0) * 1.8 * gFlick * uEmberIntensity * gLit;
+    col += vec3(1.0, 0.34, 0.08) * att * max(dot(n, toE / max(dE, 1e-4)), 0.0)
+         * 1.8 * gFlick * uEmberIntensity * gLit;
     col *= ao;
     vec3 h = normalize(L1 - rd);
     float sp = pow(max(dot(n, h), 0.0), mix(8.0, 220.0, 1.0 - rough)) * spec;
     col += vec3(1.0, 0.98, 0.95) * sp * 2.2 * ao;
-    float rim = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+    float rimF = 1.0 - max(dot(n, -rd), 0.0);
+    float rim = rimF * rimF * rimF;
     col += vec3(0.58, 0.66, 0.80) * rim * 0.38 * ao;
     return albedo * col;
 }
+
 float rayBox(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax, out float t0, out float t1){
     vec3 inv = sign(rd) / max(abs(rd), vec3(1e-6));
     vec3 a = (bmin - ro) * inv;
@@ -541,42 +554,42 @@ float rayBox(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax, out float t0, out float t1)
     t1 = min(min(hi.x, hi.y), hi.z);
     return t1 > max(t0, 0.0) ? 1.0 : 0.0;
 }
-float smokeDensity(vec3 p, float t)
-{
+
+/* Envelope test BEFORE any noise: most march steps exit here. */
+float smokeDensity(vec3 p, float t, out float shadeN){
+    shadeN = 0.0;
     float y = p.y;
-    if (y < -0.02) return 0.0;
-    float W = uWindStrength * gustFactor();
-    vec2 windVec = vec2(cos(uWindAngle), sin(uWindAngle));
+    if (y < 0.0 || y > 1.5) return 0.0;
+    float W = gWindW;
+    vec2 windVec = gWindVec;
+    float bend = y * (0.35 + 0.65 * y) * W * 1.1;
+    float cx = gXEmber + 0.03 + y * 0.26 + windVec.x * bend;
+    float cz = windVec.y * bend;
+    float w  = 0.030 + y * 0.16 + W * 0.06;
+    float rad = length(vec2(p.x - cx, p.z - cz));
+    float env = 1.0 - smoothstep(w * 0.25, w, rad);
+    env *= smoothstep(0.0, 0.06, y) * (1.0 - smoothstep(0.55, 1.25, y));
+    if (env <= 0.001) return 0.0;
     vec3 q = p;
-    q.y  -= t * 0.42;
-    q.xz -= windVec * t * W * 0.9;
-    q.x  += y * y * 0.55;
-    q.z  += 0.10 * sin(y * 5.0 - t * 1.3) * smoothstep(0.0, 0.45, y);
-    float turb = 1.0 + W * 1.8;
-    q += vec3(
-        sin(y * 4.0 - t * 2.0 + q.z * 2.0) * 0.06 * turb,
-        0.0,
-        cos(y * 3.5 + t * 1.6 + q.x * 2.0) * 0.06 * turb
-    );
-    float n = fbm3(q * 3.2 + vec3(0.0, 0.0, t * 0.15));
-    n = smoothstep(0.40, 0.86, n);
-    if (n <= 0.0) return 0.0;
-    float bend = W * 1.8;
-    float cx = gXEmber + 0.02 + y * 0.52 + windVec.x * bend * pow(max(y, 0.0), 1.3);
-    float cz = 0.12 * sin(y * 2.0)           + windVec.y * bend * pow(max(y, 0.0), 1.3);
-    float w  = 0.028 + y * 0.30 + W * 0.15;
-    float rad = length(vec2((p.x - cx) * 0.92, p.z - cz));
-    float env = 1.0 - smoothstep(w * 0.15, w, rad);
-    env *= 1.0 - smoothstep(0.45, 1.45, y);
-    env *= smoothstep(-0.02, 0.05, y);
+    q.y  -= t * 0.38;
+    q.xz -= windVec * t * W * 0.55;
+    float sway = smoothstep(0.0, 0.5, y);
+    q.x += sin(y * 3.4 - t * 1.7) * 0.035 * sway;
+    q.z += cos(y * 2.9 + t * 1.3) * 0.035 * sway;
+    float n = vnoise2(q.xy * 5.5 + vec2(q.z * 2.6, t * 0.18))
+          + 0.35 * vnoise2(q.xy * 12.0 + vec2(q.z * 5.0, -t * 0.25));
+    n /= 1.35;
+    n = smoothstep(0.50, 0.95, n);
+    shadeN = n;
     return env * n;
 }
-vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t)
-{
+
+vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
     if (uSmokeDensity < 0.001 || gLit < 0.001) return vec4(0.0, 0.0, 0.0, 1.0);
-    float ext = min(1.2 + uWindStrength * 3.5, 4.5);
-    vec3 bmin = vec3(gXEmber - ext,        -0.02, -ext);
-    vec3 bmax = vec3(gXEmber + ext + 0.5,   1.50,  ext);
+    float ex = abs(gWindVec.x) * uWindStrength * 1.2;
+    float ez = abs(gWindVec.y) * uWindStrength * 1.2;
+    vec3 bmin = vec3(gXEmber - 0.20 - ex, -0.02, -0.45 - ez);
+    vec3 bmax = vec3(gXEmber + 0.85 + ex,  1.50,  0.45 + ez);
     float s0, s1;
     if (rayBox(ro, rd, bmin, bmax, s0, s1) < 0.5) return vec4(0.0, 0.0, 0.0, 1.0);
     float t0 = max(s0, 0.0);
@@ -585,15 +598,15 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t)
     float dt = (t1 - t0) / uSmokeSteps;
     vec3  acc   = vec3(0.0);
     float trans = 1.0;
-    for (int i = 0; i < 28; i++){
+    for (int i = 0; i < 12; i++){
         if (float(i) >= uSmokeSteps) break;
         float tt = t0 + (float(i) + 0.5) * dt;
         vec3  p  = ro + rd * tt;
-        float d  = smokeDensity(p, t);
+        float shadeN;
+        float d = smokeDensity(p, t, shadeN);
         if (d > 0.001){
-            float a = 1.0 - exp(-d * dt * 9.0 * uSmokeDensity * gLit);
-            float sh = 0.55 + 0.45 * fbm3(p * 9.0 + vec3(0.0, 0.0, t * 0.4));
-            vec3  sc = mix(vec3(0.28, 0.275, 0.270), vec3(0.92, 0.91, 0.89), sh);
+            float a = 1.0 - exp(-d * dt * 3.2 * uSmokeDensity * gLit);
+            vec3 sc = mix(vec3(0.22, 0.215, 0.21), vec3(0.78, 0.77, 0.75), shadeN);
             float warm = exp(-length(p - vec3(gXEmber, 0.0, 0.0)) * 6.0);
             sc += vec3(0.55, 0.14, 0.02) * warm * 0.55 * uEmberIntensity;
             acc   += trans * a * sc;
@@ -603,18 +616,21 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t)
     }
     return vec4(acc, trans);
 }
+
 vec3 aces(vec3 x){
     const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
     return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
 }
-void main()
-{
+
+void main(){
     float burn = clamp(uBurn, 0.0, 0.93);
     gLit = smoothstep(0.0, 0.025, burn);
     gXEmber = mix(X_FRESH, X_FILTER_END + 0.03, burn);
     gXTip   = gXEmber + (0.115 + 0.015 * sin(uTime * 0.9)) * gLit;
-    float windFlick = 1.0 + uWindStrength * gustFactor() * 0.5;
-    gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7)) * windFlick;
+    gWindVec = vec2(cos(uWindAngle), sin(uWindAngle));
+    gWindW = uWindStrength * gustFactor();
+    gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7))
+            * (1.0 + gWindW * 0.5);
     vec3 ro = uCamPos;
     vec3 ww = uCamTarget - uCamPos;
     float wwLen = length(ww);
@@ -624,43 +640,78 @@ void main()
     uu = uuLen > 1e-6 ? uu / uuLen : vec3(1.0, 0.0, 0.0);
     vec3 vv = cross(uu, ww);
     vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / (0.5 * uResolution.y);
-    vec3 rd = uv.x * uu * uFovTan + uv.y * vv * uFovTan + ww;
-    float rdLen = length(rd);
-    rd = rdLen > 1e-6 ? rd / rdLen : vec3(0.0, 0.0, -1.0);
+    vec3 rd = normalize(uv.x * uu * uFovTan + uv.y * vv * uFovTan + ww);
     float vy = gl_FragCoord.y / uResolution.y;
     vec3 bg = mix(vec3(0.0025, 0.0028, 0.0035), vec3(0.011, 0.013, 0.017), smoothstep(0.0, 1.0, vy));
-    bg += vec3(0.010, 0.008, 0.006) * exp(-length(uv - vec2(0.15, 0.05)) * 2.4);
-    float tHit;
-    float hit = raymarch(ro, rd, tHit);
+    vec2 bgd = uv - vec2(0.15, 0.05);
+    bg += vec3(0.010, 0.008, 0.006) / (1.0 + dot(bgd, bgd) * 6.0);
+
+    vec3 nrm;
+    float kind;
+    float tHit = intersectCig(ro, rd, nrm, kind);
+    bool hit = tHit < 1e8;
     vec3 surfCol = bg;
-    if (hit > 0.5) {
+    if (hit){
         vec3 p = ro + rd * tHit;
-        vec3 n = calcNormal(p, tHit);
-        float ao = calcAO(p, n);
+        /* Exact edge only where it can matter (near burn line / ash). */
+        float edgeDist = (p.x < X_FILTER_END || p.x < gXEmber - 0.21)
+            ? p.x - gXEmber : p.x - computeEdge(p);
+        /* Ash roughness: normal perturbation only, gated to the ash zone and
+           ramped in from the burn edge so it cannot overlap the paper. */
+        if (uAshEnabled > 0.5 && gLit > 0.001 && edgeDist > 0.0 && kind < 0.5){
+            float m = smoothstep(0.0, 0.07, edgeDist);
+            vec3 t1 = normalize(cross(nrm, vec3(1.0, 0.0, 0.0)) + vec3(0.0, 0.001, 0.0));
+            vec3 t2 = cross(nrm, t1);
+            float n0 = vnoise(p * 46.0 + uSeed * 9.0);
+            float nA = vnoise((p + t1 * 0.012) * 46.0 + uSeed * 9.0);
+            float nB = vnoise((p + t2 * 0.012) * 46.0 + uSeed * 9.0);
+            nrm = normalize(nrm - (t1 * (nA - n0) + t2 * (nB - n0)) * 2.4 * m);
+        }
         vec3 emission;
         float rough, spec;
-        vec3 albedo = shadeSurface(p, emission, rough, spec);
-        surfCol = lighting(p, n, rd, albedo, rough, spec, ao) + emission;
+        vec3 albedo;
+        if (p.x < X_FILTER_END && kind < 4.5){
+            albedo = filterCol(p, kind, emission, rough, spec);
+        } else if (edgeDist < -0.015){
+            albedo = paperCol(p, edgeDist, emission, rough, spec);
+        } else if (edgeDist > 0.03){
+            albedo = ashCol(p, edgeDist, emission, rough, spec);
+        } else {
+            /* Blend band: paper and ash cross-fade on the SAME edge. */
+            vec3 eP, eA;
+            float rP, sP, rA, sA;
+            vec3 cP = paperCol(p, edgeDist, eP, rP, sP);
+            vec3 cA = ashCol(p, edgeDist, eA, rA, sA);
+            float k = smoothstep(-0.015, 0.03, edgeDist);
+            albedo = mix(cP, cA, k);
+            emission = mix(eP, eA, k);
+            rough = mix(rP, rA, k);
+            spec = mix(sP, sA, k);
+        }
+        float ao = 0.86 + 0.14 * clamp(nrm.y * 0.5 + 0.5, 0.0, 1.0);
+        if (kind > 1.5) ao *= 0.55;
+        surfCol = lighting(p, nrm, rd, albedo, rough, spec, ao) + emission;
     }
-    vec4 sm = marchSmoke(ro, rd, hit > 0.5 ? tHit : 12.0, uTime);
+
+    /* Smoke marches only up to the surface hit: nothing behind the body
+       can composite over it. */
+    vec4 sm = marchSmoke(ro, rd, hit ? tHit : 12.0, uTime);
     vec3 col = sm.rgb + sm.a * surfCol;
-    /* Ember halo, occluded when the body is between camera and ember. */
+
+    /* Ember halo: tight falloff, strongly attenuated when this pixel's
+       surface is in front of the ember. */
     vec3 rel = vec3(gXEmber + 0.01, 0.0, 0.0) - ro;
     float zc = dot(rel, ww);
-    if (zc > 0.0 && gLit > 0.001) {
+    if (zc > 0.0 && gLit > 0.001){
         vec2 sc = vec2(dot(rel, uu), dot(rel, vv)) / (zc * uFovTan);
-        float d = length(uv - sc);
-        float glow = exp(-d * 26.0) * 0.95 + exp(-d * 8.0) * 0.16 + exp(-d * 2.6) * 0.045;
-        float occl = 1.0;
-        if (hit > 0.5) {
-            float tca = dot(rel, rd);
-            float dmin = length(rel - rd * max(tca, 0.0));
-            if (tHit < tca - R && dmin > R * 1.15) occl = 0.18;
-        }
-        col += vec3(1.0, 0.36, 0.08) * glow * 0.75 * gFlick * sm.a * uEmberIntensity * gLit * occl;
+        float d2 = dot(uv - sc, uv - sc);
+        float glow = d2 < 0.12 ? exp(-sqrt(d2) * 30.0) * 0.80 + exp(-sqrt(d2) * 9.0) * 0.10 : 0.0;
+        float occl = (hit && tHit < length(rel) - R * 0.5) ? 0.12 : 1.0;
+        col += vec3(1.0, 0.36, 0.08) * glow * 0.55 * gFlick * sm.a
+             * uEmberIntensity * gLit * occl;
     }
     col = aces(col * uExposure);
-    col = pow(max(col, vec3(0.0)), vec3(0.4545));
+    col = sqrt(max(col, vec3(0.0))) * 0.96; /* gamma ~2.0, pow() is slow on mobile */
     col += vec3((hash12(gl_FragCoord.xy + fract(uTime) * 17.0) - 0.5) / 255.0);
     gl_FragColor = vec4(col, 1.0);
 }
@@ -682,7 +733,7 @@ function compileShader(type, src){
   return sh;
 }
 function initGL(){
-  gl = canvas.getContext('webgl', { antialias:false, alpha:false, depth:false, stencil:false, preserveDrawingBuffer:true, powerPreference:'high-performance' })
+  gl = canvas.getContext('webgl', { antialias:false, alpha:false, depth:false, stencil:false, preserveDrawingBuffer:false, powerPreference:'high-performance' })
     || canvas.getContext('experimental-webgl');
   if (!gl) throw new Error('WebGL is not available in this browser.');
   loseExt = gl.getExtension('WEBGL_lose_context');
@@ -731,16 +782,20 @@ function resetView(){
 }
 
 let renderW = 2, renderH = 2, fovTan = Math.tan(21 * Math.PI / 180);
-let adaptiveScale = 1, frameEma = 16.7, adaptCooldown = 0;
+const BENCH = params.has('bench'); /* ?bench=1: fixed resolution, no adaptation (benchmarking) */
+let adaptiveScale = BENCH ? 1 : (IS_TOUCH ? 0.9 : 1), frameEma = 16.7, adaptCooldown = 0;
 function resize(forceScale){
   const rect = canvas.getBoundingClientRect();
   const cssW = Math.max(1, rect.width), cssH = Math.max(1, rect.height);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, cfg.quality === 'high' ? 1.5 : 1.25);
   const scale = (QUALITY[cfg.quality] || QUALITY.high).scale * (forceScale || adaptiveScale);
   let w = Math.max(2, Math.round(cssW * dpr * scale));
   let h = Math.max(2, Math.round(cssH * dpr * scale));
   const MAXDIM = 2560;
   if (Math.max(w, h) > MAXDIM){ const k = MAXDIM / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+  /* Hard pixel budget: full-screen shader cost is per-pixel, so cap the count. */
+  const budget = cfg.quality === 'high' ? 1400000 : 750000;
+  if (w * h > budget){ const k = Math.sqrt(budget / (w * h)); w = Math.max(2, Math.round(w * k)); h = Math.max(2, Math.round(h * k)); }
   if (w !== renderW || h !== renderH || forceScale){
     renderW = w; renderH = h;
     canvas.width = w; canvas.height = h;
@@ -819,7 +874,7 @@ function setUniforms(time){
   gl.uniform1f(U('uRingStyle'), b.ringStyle);
   gl.uniform1f(U('uStripeEnabled'), b.stripe ? 1 : 0);
   gl.uniform3fv(U('uStripeColor'), b.stripeColor);
-  gl.uniform1f(U('uStripeAngle'), b.stripeAngle);
+  gl.uniform2f(U('uStripeDir'), Math.cos(b.stripeAngle), Math.sin(b.stripeAngle));
   gl.uniform1f(U('uRecess'), b.recess ? 1 : 0);
 }
 function draw(time){
@@ -865,16 +920,17 @@ function frame(now){
   }
   /* FPS + adaptive resolution (never fights the user's quality choice upward). */
   fpsFrames++; fpsTime += dtMs;
-  if (dtMs > 0 && dtMs < 250) frameEma = frameEma * 0.95 + dtMs * 0.05;
+  if (dtMs > 0 && dtMs < 250) frameEma = frameEma * 0.92 + dtMs * 0.08;
   adaptCooldown -= dtMs;
   if (adaptCooldown <= 0){
-    if (frameEma > 34 && adaptiveScale > 0.55){
-      adaptiveScale = Math.max(0.55, adaptiveScale - 0.15);
-      adaptCooldown = 2500; resize();
-    } else if (frameEma < 17.5 && adaptiveScale < 1){
-      adaptiveScale = Math.min(1, adaptiveScale + 0.1);
-      adaptCooldown = 4000; resize();
-    } else adaptCooldown = 600;
+    if (!BENCH && frameEma > 19 && adaptiveScale > 0.35){
+      /* Jump straight toward the scale that should hit 60 fps. */
+      adaptiveScale = Math.max(0.35, adaptiveScale * clamp(Math.sqrt(16.7 / frameEma), 0.55, 0.92));
+      adaptCooldown = 450; resize();
+    } else if (!BENCH && frameEma < 12 && adaptiveScale < 1){
+      adaptiveScale = Math.min(1, adaptiveScale * 1.06);
+      adaptCooldown = 1500; resize();
+    } else adaptCooldown = 400;
   }
   if (fpsTime >= 500){
     fpsShown = Math.round(fpsFrames * 1000 / fpsTime);
@@ -1033,7 +1089,7 @@ document.querySelectorAll('#quality-seg button').forEach(btn => {
     document.querySelectorAll('#quality-seg button').forEach(b =>
       b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
     cfg.quality = btn.dataset.q;
-    adaptiveScale = 1; frameEma = 16.7;
+    adaptiveScale = IS_TOUCH ? 0.85 : 1; frameEma = 16.7;
     resize();
   });
 });
