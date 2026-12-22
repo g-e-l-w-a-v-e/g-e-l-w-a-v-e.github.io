@@ -255,6 +255,10 @@ uniform float uStripeEnabled;
 uniform vec3  uStripeColor;
 uniform vec2 uStripeDir;
 uniform float uRecess;
+uniform vec2  uCanoe;      /* seeded fast-burn side direction (yz) */
+uniform vec3  uFlake0;     /* ash flake offsets from tip centre */
+uniform vec3  uFlake1;
+uniform vec3  uFlake2;
 
 #define R            0.115
 #define X_BUTT      -0.90
@@ -265,6 +269,10 @@ float gXEmber;
 float gXTip;
 float gFlick;
 float gLit;
+float gPhase;
+float gRotC;
+float gRotS;
+vec2  gCenA;
 vec2 gWindVec;
 float gWindW;
 
@@ -319,7 +327,8 @@ float computeEdge(vec3 p){
     vec2 c = angCoord(p);
     float e1 = vnoise(vec3(c * 3.0, uSeed * 3.7));
     float e2 = vnoise(vec3(c * 9.0, uSeed * 3.7 + 1.7));
-    float edge = gXEmber + (e1 - 0.5) * 0.09 + (e2 - 0.5) * 0.04;
+    float edge = gXEmber + (e1 - 0.5) * 0.09 + (e2 - 0.5) * 0.04
+               + dot(c, uCanoe) * 0.030; /* one side burns faster (canoe) */
     return clamp(edge, X_FILTER_END + 0.02, gXTip - 0.015);
 }
 float gustFactor(){
@@ -327,10 +336,79 @@ float gustFactor(){
     return mix(1.0, g, uGusts);
 }
 
+
+/* ---- Irregular ash tip -------------------------------------------------
+   The old hemispherical cap read as a perfect ball. The ash zone is now a
+   small gated SDF march (only rays through the tip bounding sphere):
+   tapered/lobed radius, segment grooves, a cratered end whose rim length
+   varies by angle (seeded harmonics + spikes), canoe tilt, and three
+   attached flakes. Trig-free harmonics via Chebyshev polynomials in the
+   rotated angular coordinate; flake centres arrive as uniforms. */
+vec2 rotDir(vec2 dir){
+    return vec2(dir.x * gRotC - dir.y * gRotS, dir.x * gRotS + dir.y * gRotC);
+}
+float ashAmt(){ return mix(0.30, 1.0, uAshEnabled); }
+float ashRadius(float x, vec2 dir){
+    float a = clamp((x - gXEmber) / 0.16, 0.0, 1.0);
+    vec2 rd2 = rotDir(dir);
+    float cos3 = rd2.x * (4.0 * rd2.x * rd2.x - 3.0);
+    float x2 = rd2.x * rd2.x;
+    float cos5 = rd2.x * (16.0 * x2 * x2 - 20.0 * x2 + 5.0);
+    float r = R * (1.0 - 0.20 * a);
+    r *= 1.0 + (0.055 * cos3 + 0.038 * cos5) * a * ashAmt();
+    r *= 1.0 - 0.10 * a * max(dot(dir, uCanoe), 0.0);
+    float seg = abs(fract((x - gXEmber) * 20.0 + gPhase) - 0.5);
+    r -= 0.0075 * smoothstep(0.40, 0.5, seg) * a * ashAmt();
+    return max(r, 0.018);
+}
+float tipEndX(vec2 dir, float rf){
+    vec2 rd2 = rotDir(dir);
+    float cos3 = rd2.x * (4.0 * rd2.x * rd2.x - 3.0);
+    float x2 = rd2.x * rd2.x;
+    float cos5 = rd2.x * (16.0 * x2 * x2 - 20.0 * x2 + 5.0);
+    float sp = max(cos3, 0.0); sp = sp * sp; sp = sp * sp * sp;
+    float sp2 = max(-cos5, 0.0); sp2 = sp2 * sp2; sp2 = sp2 * sp2;
+    return gXTip - 0.030
+         - 0.048 * (1.0 - rf * rf)                       /* cratered centre */
+         + (0.021 * cos3 + 0.014 * cos5) * ashAmt()      /* jagged rim */
+         + (0.048 * sp + 0.030 * sp2) * ashAmt()         /* spikes */
+         + dot(dir, uCanoe) * 0.030;                     /* canoe tilt */
+}
+float flakeSDF(vec3 p, vec3 off, vec3 rad){
+    vec3 q = (p - vec3(gXTip + off.x, off.y, off.z)) / rad;
+    return (length(q) - 1.0) * 0.020;
+}
+float mapAsh(vec3 p){
+    float a = clamp((p.x - gXEmber) / 0.16, 0.0, 1.0);
+    vec2 cen = vec2(-0.016 * a * a + gCenA.x * a, gCenA.y * a);
+    vec2 q = p.yz - cen;
+    float rl = length(q);
+    vec2 dir = rl > 1e-4 ? q / rl : vec2(1.0, 0.0);
+    float r = ashRadius(p.x, dir);
+    float d = rl - r;
+    d = max(d, p.x > gXTip - 0.10
+        ? p.x - tipEndX(dir, clamp(rl / max(r, 0.001), 0.0, 1.0))
+        : p.x - (gXTip - 0.02));
+    d = max(d, gXEmber - 0.035 - p.x);
+    if (uAshEnabled > 0.5 && p.x > gXTip - 0.13){
+        d = min(d, flakeSDF(p, uFlake0, vec3(0.052, 0.030, 0.019)));
+        d = min(d, flakeSDF(p, uFlake1, vec3(0.044, 0.024, 0.030)));
+        d = min(d, flakeSDF(p, uFlake2, vec3(0.038, 0.032, 0.022)));
+    }
+    return d;
+}
+vec3 ashNormal(vec3 p){
+    vec2 e = vec2(1.0, -1.0) * 0.0016;
+    vec3 n = e.xyy * mapAsh(p + e.xyy) + e.yyx * mapAsh(p + e.yyx) +
+             e.yxy * mapAsh(p + e.yxy) + e.xxx * mapAsh(p + e.xxx);
+    float nl = length(n);
+    return nl > 1e-6 ? n / nl : vec3(1.0, 0.0, 0.0);
+}
+
 /* Analytic intersection: finite cylinder + flat butt (+ recess cavity) +
-   hemispherical tip. Replaces the 110-step raymarch and the 9 extra SDF
+   gated ash-tip SDF march. Replaces the 110-step raymarch and the 9 extra SDF
    evaluations per hit pixel (tetra normal + 5-tap AO). kind: 0 side,
-   1 butt face, 2 recess back, 3 recess wall, 4 tip cap. */
+   1 butt face, 2 recess back, 3 recess wall, 4 ash tip, 5 fresh end. */
 float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
     float tBest = 1e9;
     nrm = vec3(0.0, 1.0, 0.0);
@@ -345,7 +423,7 @@ float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
             float t = (-b - sqrt(disc)) / (2.0 * a);
             if (t > 0.001){
                 vec3 p = ro + rd * t;
-                if (p.x >= X_BUTT && p.x <= gXTip){
+                if (p.x >= X_BUTT && p.x <= (gLit > 0.001 ? gXEmber + 0.01 : gXTip)){
                     tBest = t;
                     nrm = vec3(0.0, p.yz / R);
                     kind = 0.0;
@@ -395,22 +473,40 @@ float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
             }
         }
     }
-    /* Tip hemisphere (skipped when the side hit is well behind the cap) */
-    if (tBest > 1e8 || (ro + rd * tBest).x > gXTip - 0.05){
-        vec3 center = vec3(gXTip, 0.0, 0.0);
+    /* Ash tip: gated SDF march inside a bounding sphere around the tip.
+       Only rays that can reach the ash pay for it; body stays analytic. */
+    if (gLit > 0.001){
+        vec3 center = vec3(gXEmber + 0.055, 0.0, 0.0);
         vec3 oc = ro - center;
         float b = dot(oc, rd);
-        float c = dot(oc, oc) - R * R;
+        float c = dot(oc, oc) - 0.215 * 0.215;
         float disc = b * b - c;
         if (disc > 0.0){
-            float t = -b - sqrt(disc);
-            if (t > 0.001 && t < tBest){
+            float sq = sqrt(disc);
+            float t = max(-b - sq, 0.001);
+            float tEnd = min(-b + sq, tBest);
+            for (int i = 0; i < 20; i++){
+                if (t >= tEnd) break;
                 vec3 p = ro + rd * t;
-                if (p.x >= gXTip - 0.002){
+                float d = mapAsh(p);
+                if (d < 0.0007){
                     tBest = t;
-                    nrm = (p - center) / R;
+                    nrm = ashNormal(p);
                     kind = 4.0;
+                    break;
                 }
+                t += max(d * 0.90, 0.0012);
+            }
+        }
+    } else if (rd.x < -1e-7){
+        /* Unlit: flat fresh end, not a ball. */
+        float t = (gXTip - ro.x) / rd.x;
+        if (t > 0.001 && t < tBest){
+            vec3 p = ro + rd * t;
+            if (dot(p.yz, p.yz) <= R * R){
+                tBest = t;
+                nrm = vec3(1.0, 0.0, 0.0);
+                kind = 5.0;
             }
         }
     }
@@ -514,6 +610,10 @@ vec3 ashCol(vec3 p, float edgeDist, out vec3 emission, out float rough, out floa
     emission = vec3(1.0, 0.28, 0.05) * crack * prox * 2.6 * gFlick * uEmberIntensity * angMod * gLit;
     float emb = 1.0 - smoothstep(0.0, 0.06, max(edgeDist, 0.0));
     emission += vec3(1.0, 0.46, 0.11) * emb * emb * 3.4 * gFlick * uEmberIntensity * angMod * gLit;
+    float seg = abs(fract((p.x - gXEmber) * 20.0 + gPhase) - 0.5);
+    float segCrack = smoothstep(0.44, 0.5, seg) * smoothstep(0.0, 0.05, edgeDist);
+    col = mix(col, vec3(0.05, 0.045, 0.04), segCrack * 0.7);
+    emission += vec3(1.0, 0.32, 0.06) * segCrack * prox * 0.9 * gFlick * uEmberIntensity * gLit;
     float tipProx = smoothstep(gXTip - 0.10, gXTip + R, p.x);
     col = mix(col, vec3(0.10, 0.09, 0.085), tipProx * 0.6 * gLit);
     emission += vec3(1.0, 0.5, 0.15) * tipProx * 0.3 * gFlick * gLit;
@@ -626,7 +726,10 @@ void main(){
     float burn = clamp(uBurn, 0.0, 0.93);
     gLit = smoothstep(0.0, 0.025, burn);
     gXEmber = mix(X_FRESH, X_FILTER_END + 0.03, burn);
-    gXTip   = gXEmber + (0.115 + 0.015 * sin(uTime * 0.9)) * gLit;
+    gXTip   = gXEmber + (0.108 + 0.012 * sin(uTime * 0.9)) * gLit;
+    gPhase  = uSeed * 0.61803;
+    gRotC = cos(gPhase * 2.1); gRotS = sin(gPhase * 2.1);
+    gCenA = vec2(0.007 * sin(gPhase * 3.0), 0.010 * cos(gPhase * 2.3));
     gWindVec = vec2(cos(uWindAngle), sin(uWindAngle));
     gWindW = uWindStrength * gustFactor();
     gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7))
@@ -670,7 +773,9 @@ void main(){
         vec3 emission;
         float rough, spec;
         vec3 albedo;
-        if (p.x < X_FILTER_END && kind < 4.5){
+        if (kind > 4.5){
+            albedo = paperCol(p, -0.2, emission, rough, spec) * vec3(0.82, 0.72, 0.55);
+        } else if (p.x < X_FILTER_END && kind < 4.5){
             albedo = filterCol(p, kind, emission, rough, spec);
         } else if (edgeDist < -0.015){
             albedo = paperCol(p, edgeDist, emission, rough, spec);
@@ -876,6 +981,15 @@ function setUniforms(time){
   gl.uniform3fv(U('uStripeColor'), b.stripeColor);
   gl.uniform2f(U('uStripeDir'), Math.cos(b.stripeAngle), Math.sin(b.stripeAngle));
   gl.uniform1f(U('uRecess'), b.recess ? 1 : 0);
+  const phase = cfg.seed * 0.61803;
+  gl.uniform2f(U('uCanoe'), Math.cos(phase * 2.7), Math.sin(phase * 2.7));
+  for (let i = 0; i < 3; i++){
+    const ang = phase * 2.1 + i * 2.35 + 0.7;
+    const rr = 0.115 * (0.62 + 0.16 * Math.sin(phase * 1.3 + i * 1.9));
+    gl.uniform3f(U('uFlake' + i),
+      -0.045 + 0.028 * Math.sin(phase + i * 1.7),
+      Math.cos(ang) * rr, Math.sin(ang) * rr);
+  }
 }
 function draw(time){
   setUniforms(time);

@@ -250,6 +250,9 @@ uniform float uBend;
 float gButt, gFresh, gEmberX, gTipX, gLit, gFlick, gPhase;
 float gA1, gA2, gB1, gB2;
 vec3  gEmberPos;
+vec2  gCanoe;
+float gRotC;
+float gRotS;
 
 float hash21(vec2 p){
     vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -290,20 +293,74 @@ float radiusAt(float x, vec2 dir){
         float m = smoothstep(gButt + 0.36, gButt + 0.26, x);
         r *= 1.0 - 0.14 * m;
     }
-    /* ash column shrinks + sags past the burn edge */
+    /* ash column shrinks + sags past the burn edge: lobed, segment-grooved,
+       one side eaten faster (canoe) — never a smooth tube */
     if (gLit > 0.001 && x > gEmberX){
         float a = clamp((x - gEmberX) / 0.16, 0.0, 1.0);
-        r *= 1.0 - 0.22 * a * gLit;
+        float ashAmt = mix(0.30, 1.0, uAshEnabled);
+        float cos3 = dir.x * (4.0 * dir.x * dir.x - 3.0);
+        float dx2 = dir.x * dir.x;
+        float cos5 = dir.x * (16.0 * dx2 * dx2 - 20.0 * dx2 + 5.0);
+        r *= 1.0 - 0.24 * a * gLit;
+        r *= 1.0 + (0.075 * cos3 + 0.050 * cos5) * a * ashAmt;
+        r *= 1.0 - 0.13 * a * max(dot(dir, gCanoe), 0.0);
+        float seg = abs(fract((x - gEmberX) * 17.0 + gPhase) - 0.5);
+        r -= 0.009 * smoothstep(0.40, 0.5, seg) * a * ashAmt;
     }
     return r;
+}
+float sdCapsule(vec3 p, vec3 a, vec3 b, float r){
+    vec3 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return length(pa - ba * h) - r;
+}
+/* Cratered, torn end: rim length varies by angle, centre recessed,
+   spikes where the harmonics peak, canoe tilt. Silhouette, not texture. */
+float tipEndX(vec2 dir, float rf){
+    vec2 rd2 = vec2(dir.x * gRotC - dir.y * gRotS, dir.x * gRotS + dir.y * gRotC);
+    float cos3 = rd2.x * (4.0 * rd2.x * rd2.x - 3.0);
+    float x2 = rd2.x * rd2.x;
+    float cos5 = rd2.x * (16.0 * x2 * x2 - 20.0 * x2 + 5.0);
+    float sp = max(cos3, 0.0); sp = sp * sp; sp = sp * sp * sp;
+    float sp2 = max(-cos5, 0.0); sp2 = sp2 * sp2; sp2 = sp2 * sp2;
+    float ashAmt = mix(0.30, 1.0, uAshEnabled);
+    return gTipX - 0.034
+         - 0.055 * (1.0 - rf * rf)
+         + (0.026 * cos3 + 0.017 * cos5) * ashAmt
+         + (0.062 * sp + 0.040 * sp2) * ashAmt
+         + dot(dir, gCanoe) * 0.036;
 }
 float mapBlunt(vec3 p){
     float xc = clamp(p.x, gButt, gTipX);
     vec3 q = p - centerAt(xc);
     float rl = length(q.yz);
     vec2 dir = rl > 1e-4 ? q.yz / rl : vec2(1.0, 0.0);
-    float d = length(q) - radiusAt(xc, dir);
+    float rHere = radiusAt(xc, dir);
+    float d = length(q) - rHere;
     d = max(d, gButt - p.x);              /* flat mouth end */
+    if (gLit > 0.001){
+        /* cut the rounded capsule end into a cratered torn tip */
+        float rf = clamp(length(q.yz) / max(rHere, 0.001), 0.0, 1.0);
+        d = max(d, p.x - tipEndX(dir, rf));
+        if (uAshEnabled > 0.5 && p.x > gEmberX - 0.03){
+            /* ash spikes + one torn leaf flake sticking off the rim */
+            vec3 tc = centerAt(gTipX - 0.05);
+            float rr = uShape.x * 0.62;
+            for (int i = 0; i < 3; i++){
+                float ang = gPhase * 2.1 + float(i) * 2.35 + 0.7;
+                vec2 sd = vec2(cos(ang), sin(ang));
+                vec3 a3 = tc + vec3(0.0, sd.x * rr, sd.y * rr);
+                vec3 b3 = a3 + vec3(0.075 + 0.035 * sin(gPhase + float(i) * 1.7),
+                                    sd.x * 0.030, sd.y * 0.030);
+                d = min(d, sdCapsule(p, a3, b3, 0.020 - 0.004 * float(i)));
+            }
+            float fang = gPhase * 2.1 + 3.6;
+            vec2 fd = vec2(cos(fang), sin(fang));
+            vec3 fc = tc + vec3(0.045, fd.x * uShape.x * 0.85, fd.y * uShape.x * 0.85);
+            vec3 fq = (p - fc) / vec3(0.070, 0.038, 0.024);
+            d = min(d, (length(fq) - 1.0) * 0.026);
+        }
+    }
     if (uAshEnabled > 0.5 && gLit > 0.001 && p.x > gEmberX - 0.02){
         /* cheap trig ash roughness, gated to the ash zone only */
         float m = smoothstep(gEmberX - 0.02, gEmberX + 0.05, p.x) * gLit;
@@ -332,12 +389,12 @@ float raymarch(vec3 ro, vec3 rd, out float tHit){
     float t = max(-b - sq, 0.0);
     float tEnd = -b + sq;
     if (tEnd <= t) return 0.0;
-    for (int i = 0; i < 44; i++){
+    for (int i = 0; i < 52; i++){
         vec3 p = ro + rd * t;
         float d = mapBlunt(p);
         float eps = 0.0007 + 0.0004 * t;
         if (d < eps){ tHit = t; return 1.0; }
-        t += max(d * 0.95, 0.0015);
+        t += max(d * (p.x > gEmberX ? 0.68 : 0.95), 0.0012);
         if (t > tEnd) break;
     }
     tHit = t;
@@ -364,7 +421,7 @@ vec3 shadeSurface(vec3 p, out vec3 emission, out float rough, out float spec, ou
     float ang = atan(dir.y, dir.x);
     float x = p.x;
     /* burn edge: angular wobble, same function family as geometry gate */
-    float edge = gEmberX + (noise2(dir * 3.0 + gPhase) - 0.5) * 0.07 * gLit;
+    float edge = gEmberX + ((noise2(dir * 3.0 + gPhase) - 0.5) * 0.07 + dot(dir, gCanoe) * 0.036) * gLit;
     float edgeDist = x - edge;
     emission = vec3(0.0); rough = 0.9; spec = 0.08; aoMul = 1.0;
     vec3 col;
@@ -374,15 +431,17 @@ vec3 shadeSurface(vec3 p, out vec3 emission, out float rough, out float spec, ou
         float n1 = noise2(vec2(ang * 3.0, x * 26.0) + gPhase);
         float n2 = noise2(vec2(dir.x * 9.0 + x * 40.0, dir.y * 9.0));
         float charAmt = smoothstep(0.01, 0.11, edgeDist);
-        col = mix(vec3(0.07,0.05,0.04), mix(vec3(0.16,0.15,0.14), vec3(0.40,0.38,0.36), n1 * 1.4), charAmt);
+        col = mix(vec3(0.07,0.05,0.04), mix(vec3(0.14,0.13,0.12), vec3(0.33,0.31,0.29), n1 * 1.4), charAmt);
         col *= 0.82 + 0.38 * n2;
         float crack = smoothstep(0.78, 0.96, 1.0 - abs(2.0 * n1 - 1.0));
+        float seg = abs(fract((x - gEmberX) * 17.0 + gPhase) - 0.5);
+        crack = max(crack, smoothstep(0.44, 0.5, seg) * smoothstep(0.0, 0.05, edgeDist));
         col = mix(col, vec3(0.05), crack * 0.8);
         float prox = 1.0 / (1.0 + max(edgeDist, 0.0) * 15.0); prox *= prox;
         float angMod = 0.55 + noise2(dir * 4.0 + gPhase * 2.0);
         emission += vec3(1.0, 0.30, 0.06) * crack * prox * 2.4 * gFlick * uEmberIntensity * angMod;
         float emb = 1.0 - smoothstep(0.0, 0.07, edgeDist);
-        emission += vec3(1.0, 0.47, 0.12) * emb * emb * 2.1 * gFlick * uEmberIntensity * angMod;
+        emission += vec3(1.0, 0.47, 0.12) * emb * emb * 1.6 * gFlick * uEmberIntensity * angMod;
         rough = 0.96; spec = 0.03;
         return col;
     }
@@ -531,7 +590,9 @@ void main()
     gFresh = 0.95 * uShape.y;
     float mouthEnd = gButt + (uStyle.z > 0.5 ? 0.40 : 0.12);
     gEmberX = mix(gFresh, mouthEnd, burn);
-    gTipX = gEmberX + (0.105 + 0.015 * sin(uTime * 0.9)) * gLit;
+    gTipX = gEmberX + (0.100 + 0.012 * sin(uTime * 0.9)) * gLit;
+    gCanoe = vec2(cos(gPhase * 2.7), sin(gPhase * 2.7));
+    gRotC = cos(gPhase * 2.1); gRotS = sin(gPhase * 2.1);
     if (burn < 0.001) gTipX = gFresh;
     gEmberPos = centerAt(clamp(gEmberX, gButt, gFresh));
     float windFlick = 1.0 + uWindStrength * gustFactor() * 0.5;
