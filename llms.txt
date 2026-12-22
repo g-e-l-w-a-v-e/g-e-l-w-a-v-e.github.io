@@ -48,6 +48,7 @@
 - [AI Prompts](https://g-e-l-w-a-v-e.github.io/posts/prompts.html): Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
 - [Snippets](https://g-e-l-w-a-v-e.github.io/posts/snippets.html): Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
 - [Truth, Cold and Complete — AI Prompt](https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html): Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
+- [Verify Before You Ship — Vibe Coding Audit Prompt](https://g-e-l-w-a-v-e.github.io/posts/verify-before-you-ship.html): Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
 - [Vibe Coder Before AI — Snippet](https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html): Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
 
 ## About
