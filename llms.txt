@@ -27,6 +27,7 @@
 
 ## Posts
 - [Daily life](https://g-e-l-w-a-v-e.github.io/posts/daily-life/): Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
+- [No Code in Months — Daily Life, 2026-12-22](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-no-code-in-months.html): I haven't written a single line of code in months (I don't miss it). Building more, typing less: judgment, specification and verification remain; the hands go for a walk.
 - [Publish Less, Verify More — Daily Life, 2026-12-21](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-21-publish-less-verify-more.html): Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
 - [Deviation Report — Habit Tracking Prompt](https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html): Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
 - [Posts](https://g-e-l-w-a-v-e.github.io/posts/): GELWAVE posts: daily life logs, Linux snippets, narcissism mechanisms, and evidence-first AI prompts. Plain HTML, dated entries, no feed-bait.
