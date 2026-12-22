@@ -107,6 +107,10 @@
     <div class="control-label"><label for="s-burn">Burn Amount</label><span class="control-value" id="v-burn">0.45</span></div>
     <input type="range" id="s-burn" min="0" max="0.93" step="0.001" value="0.45">
   </div>
+  <div class="control-group">
+    <div class="control-label"><label for="s-rim">Jagged Rim Depth</label><span class="control-value" id="v-rim">50%</span></div>
+    <input type="range" id="s-rim" min="0" max="1" step="0.01" value="0.5">
+  </div>
   <div class="btn-row" style="margin-bottom:14px">
     <button class="btn primary full" id="btn-newseed" type="button">🎲 New Burn Pattern</button>
   </div>
@@ -142,6 +146,7 @@
     <input type="range" id="s-exp" min="0.4" max="2.5" step="0.01" value="1.05">
   </div>
   <button class="toggle-row" id="t-ash" type="button" role="switch" aria-checked="true"><span>Ash Displacement</span><span class="toggle-switch" aria-hidden="true"></span></button>
+  <button class="toggle-row" id="t-mouth" type="button" role="switch" aria-checked="false"><span>Lipstick Mouth</span><span class="toggle-switch" aria-hidden="true"></span></button>
   <button class="toggle-row" id="t-rotate" type="button" role="switch" aria-checked="false"><span>Auto-Rotate</span><span class="toggle-switch" aria-hidden="true"></span></button>
   <div class="control-group" style="margin-top:14px">
     <div class="control-label"><span id="quality-label">Quality</span></div>
@@ -215,6 +220,8 @@ const cfg = {
   burn: numParam('burn', 0.45, 0, 0.93),
   smoke: 0.6, ember: 1.0, glow: 0.85, exposure: 1.05,
   ash: true, autoRotate: false, quality: 'high',
+  rim: numParam('rim', 0.5, 0, 1), mouth: params.get('mouth') === '1',
+  breath: numParam('breath', -1, -1, 7),
   wind: false, windAngle: 0, windStrength: 0.8, gusts: false,
   seed: Number.isFinite(seedParam) ? seedParam : Math.random() * 100
 };
@@ -240,6 +247,9 @@ uniform float uEmberIntensity;
 uniform float uPaperGlow;
 uniform float uExposure;
 uniform float uAshEnabled;
+uniform float uRim;        /* 0 flat edge .. 0.5 default .. 1 deep crater */
+uniform float uMouth;      /* lipstick mouth toggle */
+uniform float uBreathPhase; /* >=0 freezes breath cycle (shareable stills) */
 uniform float uSeed;
 uniform float uWindAngle;
 uniform float uWindStrength;
@@ -275,6 +285,7 @@ float gRotS;
 vec2  gCenA;
 vec2 gWindVec;
 float gWindW;
+float gRimF; float gInhale; float gExhale; vec3 gMouthC; float gMouthS;
 
 float hash13(vec3 p3){
     p3 = fract(p3 * 0.1031);
@@ -347,7 +358,7 @@ float gustFactor(){
 vec2 rotDir(vec2 dir){
     return vec2(dir.x * gRotC - dir.y * gRotS, dir.x * gRotS + dir.y * gRotC);
 }
-float ashAmt(){ return mix(0.30, 1.0, uAshEnabled); }
+float ashAmt(){ return mix(0.30, 1.0, uAshEnabled) * gRimF; }
 float ashRadius(float x, vec2 dir){
     float a = clamp((x - gXEmber) / 0.16, 0.0, 1.0);
     vec2 rd2 = rotDir(dir);
@@ -369,13 +380,13 @@ float tipEndX(vec2 dir, float rf){
     float sp = max(cos3, 0.0); sp = sp * sp; sp = sp * sp * sp;
     float sp2 = max(-cos5, 0.0); sp2 = sp2 * sp2; sp2 = sp2 * sp2;
     return gXTip - 0.030
-         - 0.048 * (1.0 - rf * rf)                       /* cratered centre */
+         - 0.048 * (1.0 - rf * rf) * gRimF               /* crater depth (rim slider) */
          + (0.021 * cos3 + 0.014 * cos5) * ashAmt()      /* jagged rim */
          + (0.048 * sp + 0.030 * sp2) * ashAmt()         /* spikes */
-         + dot(dir, uCanoe) * 0.030;                     /* canoe tilt */
+         + dot(dir, uCanoe) * 0.030 * mix(0.4, 1.0, clamp(gRimF, 0.0, 1.0)); /* canoe tilt */
 }
 float flakeSDF(vec3 p, vec3 off, vec3 rad){
-    vec3 q = (p - vec3(gXTip + off.x, off.y, off.z)) / rad;
+    vec3 q = (p - vec3(gXTip + off.x * gRimF, off.y, off.z)) / (rad * mix(0.45, 1.30, uRim));
     return (length(q) - 1.0) * 0.020;
 }
 float mapAsh(vec3 p){
@@ -390,7 +401,7 @@ float mapAsh(vec3 p){
         ? p.x - tipEndX(dir, clamp(rl / max(r, 0.001), 0.0, 1.0))
         : p.x - (gXTip - 0.02));
     d = max(d, gXEmber - 0.035 - p.x);
-    if (uAshEnabled > 0.5 && p.x > gXTip - 0.13){
+    if (uAshEnabled > 0.5 && gRimF > 0.03 && p.x > gXTip - 0.13 - 0.05 * uRim){
         d = min(d, flakeSDF(p, uFlake0, vec3(0.052, 0.030, 0.019)));
         d = min(d, flakeSDF(p, uFlake1, vec3(0.044, 0.024, 0.030)));
         d = min(d, flakeSDF(p, uFlake2, vec3(0.038, 0.032, 0.022)));
@@ -403,6 +414,128 @@ vec3 ashNormal(vec3 p){
              e.yxy * mapAsh(p + e.yxy) + e.xxx * mapAsh(p + e.xxx);
     float nl = length(n);
     return nl > 1e-6 ? n / nl : vec3(1.0, 0.0, 0.0);
+}
+
+
+/* ---- Lipstick mouth (optional, gated) ----------------------------------
+   Stylized floating lips around the mouth end: analytic ellipsoid SDF,
+   cupid's bow, fuller lower lip, skin hint behind, dark interior.
+   Breath cycle 7 s: purse + ember flare on the draw, part + exhale plume
+   from the mouth corner. Only rays through the bounding sphere pay. */
+/* globals gRimF/gInhale/gExhale/gMouthC/gMouthS declared with scene globals */
+void breathCycle(){
+    float cyc = uBreathPhase >= 0.0 ? uBreathPhase : mod(uTime, 7.0);
+    gInhale = smoothstep(0.2, 1.1, cyc) * (1.0 - smoothstep(2.0, 2.9, cyc));
+    gExhale = smoothstep(3.2, 4.0, cyc) * (1.0 - smoothstep(5.2, 6.4, cyc));
+    if (uMouth < 0.5){ gInhale = 0.0; gExhale = 0.0; }
+}
+float sdEll(vec3 p, vec3 r){
+    float k0 = length(p / r);
+    float k1 = length(p / (r * r));
+    return k0 * (k0 - 1.0) / max(k1, 1e-4);
+}
+float smin2(float a, float b, float k){
+    float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+    return mix(b, a, h) - k * h * (1.0 - h);
+}
+/* returns vec2(distance, material) mat: 6 lips, 7 skin, 8 mouth interior */
+vec2 mapMouth(vec3 p){
+    vec3 q = (p - gMouthC) / gMouthS;
+    float purse = gInhale, part = gExhale;
+    q.z /= 1.0 - 0.12 * purse + 0.05 * part;      /* lips narrow on draw */
+    float xo = 0.030 * purse - 0.010 * part;      /* protrude / relax */
+    float upY =  0.128 - 0.032 * purse + 0.052 * part;
+    float loY = -(0.138 - 0.034 * purse + 0.062 * part);
+    /* upper lip: two cupid peaks + bridge */
+    float d = sdEll(q - vec3(xo, upY + 0.016,  0.115), vec3(0.102, 0.076, 0.142));
+    d = smin2(d, sdEll(q - vec3(xo, upY + 0.016, -0.115), vec3(0.102, 0.076, 0.142)), 0.050);
+    d = smin2(d, sdEll(q - vec3(xo - 0.012, upY - 0.014, 0.0), vec3(0.086, 0.056, 0.205)), 0.045);
+    /* lower lip: fuller, single mound */
+    d = smin2(d, sdEll(q - vec3(xo + 0.012, loY, 0.0), vec3(0.112, 0.092, 0.232)), 0.055);
+    /* corners, slight smile lift when parting */
+    float corY = (upY + loY) * 0.5 + 0.012 + 0.020 * part;
+    d = smin2(d, sdEll(q - vec3(xo - 0.038, corY,  0.322), vec3(0.068, 0.050, 0.112)), 0.042);
+    d = smin2(d, sdEll(q - vec3(xo - 0.038, corY, -0.322), vec3(0.068, 0.050, 0.112)), 0.042);
+    float dLip = d;
+    /* skin hint behind the lips */
+    float dSkin = sdEll(q - vec3(-0.235, -0.01, 0.0), vec3(0.095, 0.230, 0.325));
+    /* dark interior, opens when lips part */
+    float dDark = sdEll(q - vec3(-0.055, (upY + loY) * 0.5, 0.0),
+                        vec3(0.090, 0.042 + 0.055 * part, 0.205));
+    vec2 res = vec2(dLip, 6.0);
+    if (dSkin < res.x) res = vec2(dSkin, 7.0);
+    if (dDark < res.x) res = vec2(dDark, 8.0);
+    res.x *= gMouthS;
+    return res;
+}
+vec3 mouthNormal(vec3 p){
+    vec2 e = vec2(1.0, -1.0) * 0.0016;
+    vec3 n = e.xyy * mapMouth(p + e.xyy).x + e.yyx * mapMouth(p + e.yyx).x +
+             e.yxy * mapMouth(p + e.yxy).x + e.xxx * mapMouth(p + e.xxx).x;
+    float nl = length(n);
+    return nl > 1e-6 ? n / nl : vec3(1.0, 0.0, 0.0);
+}
+/* gated march; returns t or 1e9, sets kind 6/7/8 */
+float intersectMouth(vec3 ro, vec3 rd, float tLimit, out vec3 nrm, out float kind){
+    vec3 oc = ro - (gMouthC + vec3(-0.04, 0.0, 0.0) * gMouthS);
+    float boundR = 0.50 * gMouthS;
+    float b = dot(oc, rd);
+    float c = dot(oc, oc) - boundR * boundR;
+    float disc = b * b - c;
+    if (disc <= 0.0) return 1e9;
+    float sq = sqrt(disc);
+    float t = max(-b - sq, 0.001);
+    float tEnd = min(-b + sq, tLimit);
+    for (int i = 0; i < 24; i++){
+        if (t >= tEnd) break;
+        vec3 p = ro + rd * t;
+        vec2 dm = mapMouth(p);
+        if (dm.x < 0.0007){
+            nrm = mouthNormal(p);
+            kind = dm.y;
+            return t;
+        }
+        t += max(dm.x * 0.90, 0.0015);
+    }
+    return 1e9;
+}
+vec3 mouthCol(vec3 p, float kind, out vec3 emission, out float rough, out float spec){
+    emission = vec3(0.0);
+    vec3 q = (p - gMouthC) / gMouthS;
+    if (kind > 7.5){ /* interior */
+        rough = 0.92; spec = 0.04;
+        return vec3(0.045, 0.014, 0.018);
+    }
+    if (kind > 6.5){ /* skin hint */
+        float n = vnoise2(q.zy * 9.0 + 3.7);
+        rough = 0.62; spec = 0.28;
+        return vec3(0.255, 0.150, 0.105) * (0.92 + 0.16 * n);
+    }
+    /* glossy red lipstick: darker rim, lit centre, vertical creases */
+    float crease = 0.5 + 0.5 * sin(q.z * 95.0 + vnoise2(q.zy * 14.0) * 6.0);
+    vec3 col = mix(vec3(0.300, 0.016, 0.038), vec3(0.520, 0.045, 0.075),
+                   clamp(1.0 - abs(q.y) * 4.5, 0.0, 1.0));
+    col = mix(col, vec3(0.620, 0.090, 0.110), clamp(-q.y * 3.0, 0.0, 0.55)); /* lower-lip light */
+    col *= (0.88 + 0.16 * crease) * (1.0 - 0.35 * smoothstep(0.18, 0.42, abs(q.z)));
+    rough = 0.16;
+    spec = 0.92 + 0.25 * sin(uTime * 2.1 + q.z * 9.0); /* gloss shimmer */
+    return col;
+}
+/* exhale plume from the mouth corner (+z side) */
+float exhaleDensity(vec3 p, float t){
+    if (uMouth < 0.5 || gExhale < 0.01 || gLit < 0.001) return 0.0;
+    vec3 o = gMouthC + vec3(0.05, -0.040, 0.30) * gMouthS;
+    vec3 dir = vec3(0.72, -0.22, 0.46);
+    float s = dot(p - o, dir);
+    if (s < 0.0 || s > 1.10) return 0.0;
+    vec3 cen = o + dir * s + vec3(0.0, s * s * 0.35 + 0.02 * sin(s * 7.0 - t * 2.2), 0.0);
+    float w = 0.040 + s * 0.22;
+    float rad = length(p - cen);
+    float env = (1.0 - smoothstep(w * 0.2, w, rad))
+              * smoothstep(0.0, 0.08, s) * (1.0 - smoothstep(0.60, 1.10, s));
+    if (env <= 0.001) return 0.0;
+    float n = vnoise2(vec2(p.x * 6.0 + p.z * 4.0, p.y * 6.0 - t * 1.4));
+    return env * smoothstep(0.32, 0.88, n) * gExhale;
 }
 
 /* Analytic intersection: finite cylinder + flat butt (+ recess cavity) +
@@ -479,7 +612,8 @@ float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
         vec3 center = vec3(gXEmber + 0.055, 0.0, 0.0);
         vec3 oc = ro - center;
         float b = dot(oc, rd);
-        float c = dot(oc, oc) - 0.215 * 0.215;
+        float boundR = 0.215 + 0.060 * uRim;
+        float c = dot(oc, oc) - boundR * boundR;
         float disc = b * b - c;
         if (disc > 0.0){
             float sq = sqrt(disc);
@@ -509,6 +643,12 @@ float intersectCig(vec3 ro, vec3 rd, out vec3 nrm, out float kind){
                 kind = 5.0;
             }
         }
+    }
+    /* Lipstick mouth: gated SDF, occludes the butt correctly by depth. */
+    if (uMouth > 0.5){
+        vec3 mNrm; float mKind;
+        float tM = intersectMouth(ro, rd, tBest, mNrm, mKind);
+        if (tM < tBest){ tBest = tM; nrm = mNrm; kind = mKind; }
     }
     return tBest;
 }
@@ -549,6 +689,12 @@ vec3 filterCol(vec3 p, float kind, out vec3 emission, out float rough, out float
     col = mix(col, uFilterSpeckle1, smoothstep(0.62, 0.80, n1) * 0.85);
     col = mix(col, uFilterSpeckle2, smoothstep(0.72, 0.88, n2) * 0.55);
     col *= 0.86 + 0.28 * vnoise(vec3(ca * 3.0, sa * 3.0, p.x * 14.0));
+    /* Lipstick smudge ring where the lips grip the filter. */
+    if (uMouth > 0.5){
+        float smudge = smoothstep(-0.905, -0.865, p.x) * (1.0 - smoothstep(-0.80, -0.74, p.x));
+        smudge *= 0.45 + 0.55 * vnoise(vec3(ca * 6.0, sa * 6.0, p.x * 40.0));
+        col = mix(col, vec3(0.48, 0.05, 0.08), clamp(smudge, 0.0, 1.0) * 0.75);
+    }
     /* Seam: angular proximity via dot with seam direction (no atan). */
     col *= 1.0 - 0.20 * smoothstep(0.9985, 0.99985, ca * -0.323 + sa * 0.946);
     emission = vec3(0.0);
@@ -681,7 +827,7 @@ float smokeDensity(vec3 p, float t, out float shadeN){
     n /= 1.35;
     n = smoothstep(0.50, 0.95, n);
     shadeN = n;
-    return env * n;
+    return env * n * (1.0 - 0.55 * gInhale); /* draw pulls smoke in */
 }
 
 vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
@@ -690,20 +836,25 @@ vec4 marchSmoke(vec3 ro, vec3 rd, float tLimit, float t){
     float ez = abs(gWindVec.y) * uWindStrength * 1.2;
     vec3 bmin = vec3(gXEmber - 0.20 - ex, -0.02, -0.45 - ez);
     vec3 bmax = vec3(gXEmber + 0.85 + ex,  1.50,  0.45 + ez);
+    if (uMouth > 0.5){ /* exhale plume volume */
+        bmin = min(bmin, vec3(gMouthC.x - 0.15, -0.38, -0.45));
+        bmax = max(bmax, vec3(gMouthC.x + 0.85,  0.35,  0.80));
+    }
     float s0, s1;
     if (rayBox(ro, rd, bmin, bmax, s0, s1) < 0.5) return vec4(0.0, 0.0, 0.0, 1.0);
     float t0 = max(s0, 0.0);
     float t1 = min(s1, tLimit);
     if (t1 <= t0) return vec4(0.0, 0.0, 0.0, 1.0);
-    float dt = (t1 - t0) / uSmokeSteps;
+    float steps = uSmokeSteps + (uMouth > 0.5 ? 5.0 : 0.0);
+    float dt = (t1 - t0) / steps;
     vec3  acc   = vec3(0.0);
     float trans = 1.0;
-    for (int i = 0; i < 12; i++){
-        if (float(i) >= uSmokeSteps) break;
+    for (int i = 0; i < 20; i++){
+        if (float(i) >= steps) break;
         float tt = t0 + (float(i) + 0.5) * dt;
         vec3  p  = ro + rd * tt;
         float shadeN;
-        float d = smokeDensity(p, t, shadeN);
+        float d = smokeDensity(p, t, shadeN) + exhaleDensity(p, t) * 3.2;
         if (d > 0.001){
             float a = 1.0 - exp(-d * dt * 3.2 * uSmokeDensity * gLit);
             vec3 sc = mix(vec3(0.22, 0.215, 0.21), vec3(0.78, 0.77, 0.75), shadeN);
@@ -734,6 +885,12 @@ void main(){
     gWindW = uWindStrength * gustFactor();
     gFlick  = (0.85 + 0.15 * sin(uTime * 11.0) * sin(uTime * 7.3 + 1.7))
             * (1.0 + gWindW * 0.5);
+    gRimF = uRim * 2.0;
+    breathCycle();
+    gFlick *= 1.0 + 1.6 * gInhale * gLit; /* ember flares on the draw */
+    gMouthS = 1.25;
+    gMouthC = vec3(X_BUTT + 0.10 + 0.010 * gInhale,
+                   0.008 * sin(uTime * 0.85) + 0.006 * gInhale, 0.0);
     vec3 ro = uCamPos;
     vec3 ww = uCamTarget - uCamPos;
     float wwLen = length(ww);
@@ -773,7 +930,9 @@ void main(){
         vec3 emission;
         float rough, spec;
         vec3 albedo;
-        if (kind > 4.5){
+        if (kind > 5.5){
+            albedo = mouthCol(p, kind, emission, rough, spec);
+        } else if (kind > 4.5){
             albedo = paperCol(p, -0.2, emission, rough, spec) * vec3(0.82, 0.72, 0.55);
         } else if (p.x < X_FILTER_END && kind < 4.5){
             albedo = filterCol(p, kind, emission, rough, spec);
@@ -794,7 +953,8 @@ void main(){
             spec = mix(sP, sA, k);
         }
         float ao = 0.86 + 0.14 * clamp(nrm.y * 0.5 + 0.5, 0.0, 1.0);
-        if (kind > 1.5) ao *= 0.55;
+        if (kind > 1.5 && kind < 5.5) ao *= 0.55;
+        if (kind > 7.5) ao *= 0.40;
         surfCol = lighting(p, nrm, rd, albedo, rough, spec, ao) + emission;
     }
 
@@ -810,9 +970,9 @@ void main(){
     if (zc > 0.0 && gLit > 0.001){
         vec2 sc = vec2(dot(rel, uu), dot(rel, vv)) / (zc * uFovTan);
         float d2 = dot(uv - sc, uv - sc);
-        float glow = d2 < 0.12 ? exp(-sqrt(d2) * 30.0) * 0.80 + exp(-sqrt(d2) * 9.0) * 0.10 : 0.0;
+        float glow = d2 < 0.30 ? (exp(-sqrt(d2) * 30.0) * 0.80 + exp(-sqrt(d2) * 9.0) * 0.10) * (1.0 - smoothstep(0.10, 0.30, d2)) : 0.0;
         float occl = (hit && tHit < length(rel) - R * 0.5) ? 0.12 : 1.0;
-        col += vec3(1.0, 0.36, 0.08) * glow * 0.55 * gFlick * sm.a
+        col += vec3(1.0, 0.36, 0.08) * glow * 0.55 * min(gFlick, 1.7) * sm.a
              * uEmberIntensity * gLit * occl;
     }
     col = aces(col * uExposure);
@@ -871,18 +1031,20 @@ function U(name){ return uniforms[name] || null; }
 
 /* Camera: spherical orbit around a fixed target, with inertia. */
 const TARGET = [0.05, 0.12, 0];
+function target(){ return cfg.mouth ? [-0.10, 0.12, 0] : TARGET; }
 function homeRadius(){ const a = innerWidth / Math.max(1, innerHeight); return a < 0.7 ? 2.55 : a < 1 ? 2.95 : 3.3; }
 const HOME = { theta: Math.atan2(2.2, 2.1), phi: Math.acos(1.23 / 3.3), radius: 3.3 };
-const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius(),
+const cam = { theta: HOME.theta, phi: HOME.phi, radius: homeRadius() * (cfg.mouth ? 1.14 : 1),
               vTheta: 0, vPhi: 0, vRadius: 0 };
 function camPos(){
   const sp = Math.sin(cam.phi);
-  return [TARGET[0] + cam.radius * sp * Math.cos(cam.theta),
-          TARGET[1] + cam.radius * Math.cos(cam.phi),
-          TARGET[2] + cam.radius * sp * Math.sin(cam.theta)];
+  const tg = target();
+  return [tg[0] + cam.radius * sp * Math.cos(cam.theta),
+          tg[1] + cam.radius * Math.cos(cam.phi),
+          tg[2] + cam.radius * sp * Math.sin(cam.theta)];
 }
 function resetView(){
-  cam.theta = HOME.theta; cam.phi = HOME.phi; cam.radius = homeRadius();
+  cam.theta = HOME.theta; cam.phi = HOME.phi; cam.radius = homeRadius() * (cfg.mouth ? 1.14 : 1);
   cam.vTheta = cam.vPhi = cam.vRadius = 0;
 }
 
@@ -956,7 +1118,7 @@ function setUniforms(time){
   const b = BRANDS[cfg.brandIndex];
   const pos = camPos();
   gl.uniform3f(U('uCamPos'), pos[0], pos[1], pos[2]);
-  gl.uniform3f(U('uCamTarget'), TARGET[0], TARGET[1], TARGET[2]);
+  { const tg = target(); gl.uniform3f(U('uCamTarget'), tg[0], tg[1], tg[2]); }
   gl.uniform1f(U('uFovTan'), fovTan);
   gl.uniform2f(U('uResolution'), renderW, renderH);
   gl.uniform1f(U('uTime'), time);
@@ -966,6 +1128,9 @@ function setUniforms(time){
   gl.uniform1f(U('uPaperGlow'), cfg.glow);
   gl.uniform1f(U('uExposure'), cfg.exposure);
   gl.uniform1f(U('uAshEnabled'), cfg.ash ? 1 : 0);
+  gl.uniform1f(U('uRim'), cfg.rim);
+  gl.uniform1f(U('uMouth'), cfg.mouth ? 1 : 0);
+  gl.uniform1f(U('uBreathPhase'), cfg.breath);
   gl.uniform1f(U('uSeed'), cfg.seed);
   gl.uniform1f(U('uWindAngle'), cfg.windAngle * Math.PI / 180);
   gl.uniform1f(U('uWindStrength'), cfg.wind ? cfg.windStrength : 0);
@@ -1163,18 +1328,21 @@ backdrop.addEventListener('click', () => setPanel(false));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && panel.classList.contains('open')) setPanel(false);
 });
-function bindSlider(id, valId, key, digits, suffix){
+function bindSlider(id, valId, key, digits, suffix, fmt, onChange){
   const s = $(id), l = $(valId);
+  const show = v => { l.textContent = fmt ? fmt(v) : v.toFixed(digits) + (suffix || ''); };
   s.value = cfg[key];
-  l.textContent = cfg[key].toFixed(digits) + (suffix || '');
+  show(cfg[key]);
   s.addEventListener('input', () => {
     const v = parseFloat(s.value);
     if (!Number.isFinite(v)) return;
     cfg[key] = v;
-    l.textContent = v.toFixed(digits) + (suffix || '');
+    show(v);
+    if (onChange) onChange(v);
   });
 }
 bindSlider('s-burn', 'v-burn', 'burn', 2);
+bindSlider('s-rim', 'v-rim', 'rim', 2, '', v => Math.round(v * 100) + '%', () => syncSeedUrl());
 bindSlider('s-smoke', 'v-smoke', 'smoke', 2);
 bindSlider('s-ember', 'v-ember', 'ember', 2);
 bindSlider('s-glow', 'v-glow', 'glow', 2);
@@ -1197,6 +1365,7 @@ bindToggle('t-gusts', 'gusts', on => {
   if (on && !cfg.wind){ cfg.wind = true; setToggle('t-wind', true); toast('Wind on — gusts need wind.'); }
 });
 bindToggle('t-ash', 'ash');
+bindToggle('t-mouth', 'mouth', on => { syncSeedUrl(); if (on) cam.radius = Math.max(cam.radius, homeRadius() * 1.06); });
 document.querySelectorAll('#quality-seg button').forEach(btn => {
   btn.setAttribute('aria-pressed', btn.dataset.q === cfg.quality ? 'true' : 'false');
   btn.addEventListener('click', () => {
@@ -1212,6 +1381,8 @@ function syncSeedUrl(){
     const u = new URL(location.href);
     u.searchParams.set('seed', cfg.seed.toFixed(2));
     u.searchParams.set('brand', BRANDS[cfg.brandIndex].id);
+    u.searchParams.set('rim', cfg.rim.toFixed(2));
+    if (cfg.mouth) u.searchParams.set('mouth', '1'); else u.searchParams.delete('mouth');
     history.replaceState(null, '', u);
   } catch (e) { /* file:// etc. */ }
 }
