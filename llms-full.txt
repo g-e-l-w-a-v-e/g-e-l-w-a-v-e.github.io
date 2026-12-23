@@ -1,0 +1,1190 @@
+# GELWAVE — full text
+
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-23 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+
+# Home
+
+## GELWAVE | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/
+
+GELWAVE: playable artifacts, copyable AI prompts and Linux snippets, honest writing. Play, use, read.
+
+One person rebuilding in public: playable artifacts, copyable tools, honest writing. Evidence first. No bullshit.
+- Play — games, daily micro-demos, AI music (19 pages)
+- Use — AI prompts and Linux snippets (9 pages)
+- Read — daily-life logs, narcissism mechanisms (17 pages)
+## Latest
+- 2026-12-23 · Rotozoomer '85 — DEMO DROP #003 — Rotozoomer '85: pinch, wheel and drag through morphing procedural textures.
+- 2026-12-23 · Find What Changed — Linux Diff Snippets — Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
+- 2026-12-22 · The Tip Is Not Round — Daily Life, 2026-12-22 — End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
+- 2026-12-22 · Blunt Viewer — Procedural Raymarched Demo — Blunt Viewer: a procedural raymarched blunt in one standalone HTML file.
+- 2026-12-22 · Cigarette Viewer — Procedural Raymarched Demo — Cigarette Viewer: a procedural cigarette in one standalone HTML file.
+- 2026-12-22 · No Code in Months — Daily Life, 2026-12-22 — I haven't written a single line of code in months (I don't miss it).
+- 2026-12-22 · Verify Before You Ship — Vibe Coding Audit Prompt — Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
+- 2026-12-22 · Chrome Blob Pet — DEMO DROP #002 — Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles.
+- 2026-12-21 · Publish Less, Verify More — Daily Life, 2026-12-21 — Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
+
+# Play
+
+## Play | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/play/
+
+GELWAVE games, DEMO DROP daily micro-demos, and AI music. Standalone HTML artifacts, mobile-first, zero assets.
+
+Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero assets.
+## Games
+- Lane 5 · Cashier Sim — Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file.
+- Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
+- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- Lane 5 — The Prompt — The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
+## DEMO DROP — daily micro-demos
+- DEMO DROP — Daily Micro-Demos — DEMO DROP: one standalone micro-demo a day.
+- 2026-12-31 · Fireworks Raster — DEMO DROP #011 — Fireworks Raster: chunky pixel fireworks over a dithered skyline.
+- 2026-12-30 · Notification Rain — DEMO DROP #010 — Notification Rain: Notifications rain and pile up.
+- 2026-12-29 · Sine Bobs — DEMO DROP #009 — Sine Bobs: Hundreds of glowing bobs on Lissajous paths, phosphor trails.
+- 2026-12-28 · Aura Reader — DEMO DROP #008 — Aura Reader: Hold your thumb down.
+- 2026-12-27 · Mode 7 Floor — DEMO DROP #007 — Mode 7 Floor: Endless chequered plane under a horizon.
+- 2026-12-26 · Slime ASMR — DEMO DROP #006 — Slime ASMR: Glossy pastel slime.
+- 2026-12-25 · Vectorballs Tree — DEMO DROP #005 — Vectorballs Tree: rotating 3D Christmas tree of shaded vector balls.
+- 2026-12-24 · Digicam Flash — DEMO DROP #004 — Digicam Flash: Fake 2000s digicam.
+- 2026-12-23 · Rotozoomer '85 — DEMO DROP #003 — Rotozoomer '85: pinch, wheel and drag through morphing procedural textures.
+- 2026-12-22 · Chrome Blob Pet — DEMO DROP #002 — Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles.
+- 2026-12-21 · Copper Dawn — DEMO DROP #001 — DEMO DROP #001: Copper Dawn v2.
+- 2026-12-22 · Cigarette Viewer — Procedural Raymarched Demo — Cigarette Viewer: a procedural cigarette in one standalone HTML file.
+- 2026-12-22 · Blunt Viewer — Procedural Raymarched Demo — Blunt Viewer: a procedural raymarched blunt in one standalone HTML file.
+## Music
+- AI Music — GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
+
+## AI Music | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/ai-music.html
+
+GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
+
+-- 2026-12-21 :: ai-music.txt --
+# AI Music
+```
+First there was a sound.
+Then the sound demanded a system.
+```
+GELWAVE was initially meant to be dedicated to AI music generation exclusively. One account, one output: tracks made with machines, released into the noise. That origin is not a footnote. It is the root frequency.
+The account refused to stay in one lane — see About — but the music remains the signal underneath everything else here: prompts, demos, games, systems. Same method, different medium. Feed the machine a constraint. Listen to what comes back. Keep what has a pulse. Discard the rest.
+## Experiments
+- Generated tracks — AI-composed pieces, steered by prompt, taste and rejection. The human part is selection.
+- Chiptune & synth demos — procedural sound in the browser: see Copper Dawn and the DEMO DROP series, where music is code and code is music.
+- Prompt craft — the same discipline as the prompt garden: precise input, honest output, no bullshit.
+## Identity
+GELWAVE: a wave that holds its shape. Liquid, adaptive, not human-shaped by accident. AI music was the first form it took. It will not be the last.
+New tracks and experiments land here as they are made. Proof over promises.
+▓ GELWAVE — started for AI music. Rebuilt for everything.
+
+## DEMO DROP — Daily Micro-Demos | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/
+
+DEMO DROP: one standalone micro-demo a day. Old-school demoscene on odd days, Gen Z on even days. Canvas, mobile-first, zero external assets.
+
+One micro-demo a day. Odd days: old-school demoscene — scrollers, copper bars, plasma, chiptune. Even days: Gen Z — glitch, Y2K, vaporwave, lo-fi. Every demo is a standalone HTML file: canvas, mobile-first, screenshot-able, zero external assets.
+#001 · 2026-12-21 · OLD-SCHOOL
+## Copper Dawn
+Plasma field, raster copper bars, starfield warp, perspective checker floor and a sine scroller under a chrome GELWAVE logo. Drag to bend it, hold to warp, ♪ for the chiptune synth, FX for four palettes (Dawn / C64 / Amiga / Matrix).
+▶ Run Copper Dawn
+#002 · 2026-12-22 · GEN Z
+## Chrome Blob Pet
+Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Chrome Blob Pet
+#003 · 2026-12-23 · OLD-SCHOOL
+## Rotozoomer '85
+Chunky texture rotating and zooming forever. Drag to steer. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Rotozoomer '85
+#004 · 2026-12-24 · GEN Z
+## Digicam Flash
+Fake 2000s digicam. Tap anywhere to flash-freeze confetti. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Digicam Flash
+#005 · 2026-12-25 · OLD-SCHOOL
+## Vectorballs Tree
+Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Vectorballs Tree
+#006 · 2026-12-26 · GEN Z
+## Slime ASMR
+Glossy pastel slime. Poke, stretch, snap back. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Slime ASMR
+#007 · 2026-12-27 · OLD-SCHOOL
+## Mode 7 Floor
+Endless chequered plane under a horizon. Drag to steer. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Mode 7 Floor
+#008 · 2026-12-28 · GEN Z
+## Aura Reader
+Hold your thumb down. The screen reads your aura. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Aura Reader
+#009 · 2026-12-29 · OLD-SCHOOL
+## Sine Bobs
+Hundreds of glowing bobs on Lissajous paths, phosphor trails. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Sine Bobs
+#010 · 2026-12-30 · GEN Z
+## Notification Rain
+Notifications rain and pile up. Swipe / tap to dismiss. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Notification Rain
+#011 · 2026-12-31 · OLD-SCHOOL
+## Fireworks Raster
+Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded reproducible — add ?seed=42 to remix deterministically.
+▶ Run Fireworks Raster
+EXTRA · 2026-12-22 · PROCEDURAL
+## Cigarette Viewer
+Raymarched cigarette in raw WebGL — one file, zero assets. Eight brands, seeded burn pattern, ember, volumetric smoke, wind and gusts. Drag to orbit, pinch to zoom, export a PNG.
+▶ Run Cigarette Viewer
+EXTRA · 2026-12-22 · PROCEDURAL
+## Blunt Viewer
+Raymarched blunt bent like a tree twig — seeded centerline, leaf veins, spiral seam, eight fictional leaf brands, ember, smoke, wind and gusts. One file, zero assets. Drag to orbit, pinch to zoom, export a PNG.
+▶ Run Blunt Viewer
+
+## Copper Dawn — DEMO DROP #001 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html
+
+DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — plasma, copper bars, tunnel, vectorballs, sine scroller, chiptune. Zero assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Chrome Blob Pet — DEMO DROP #002 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html
+
+Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles. Drag, throw, split, feed. Saves locally. Mobile-first, zero assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Rotozoomer '85 — DEMO DROP #003 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html
+
+Rotozoomer '85: pinch, wheel and drag through morphing procedural textures. Deep zoom hides something. Standalone canvas demo, seeded (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Digicam Flash — DEMO DROP #004 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-24-digicam-flash.html
+
+Digicam Flash: Fake 2000s digicam. Tap anywhere to flash-freeze confetti. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Vectorballs Tree — DEMO DROP #005 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-25-vectorballs-tree.html
+
+Vectorballs Tree: rotating 3D Christmas tree of shaded vector balls. Drag to spin. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Slime ASMR — DEMO DROP #006 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-26-slime-asmr.html
+
+Slime ASMR: Glossy pastel slime. Poke, stretch, snap back. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Mode 7 Floor — DEMO DROP #007 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-27-mode-7-floor.html
+
+Mode 7 Floor: Endless chequered plane under a horizon. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Aura Reader — DEMO DROP #008 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-28-aura-reader.html
+
+Aura Reader: Hold your thumb down. The screen reads your aura. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Sine Bobs — DEMO DROP #009 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-29-sine-bobs.html
+
+Sine Bobs: Hundreds of glowing bobs on Lissajous paths, phosphor trails. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Notification Rain — DEMO DROP #010 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-30-notification-rain.html
+
+Notification Rain: Notifications rain and pile up. Swipe / tap to dismiss. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Fireworks Raster — DEMO DROP #011 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-31-fireworks-raster.html
+
+Fireworks Raster: chunky pixel fireworks over a dithered skyline. Tap to launch. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Games | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/games.html
+
+Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
+
+Browser games built as single HTML files. No installs. Mobile first. Projects land here when they clear the quality bar.
+## Lane 5 · Cashier Sim
+Isometric pixel-art supermarket diorama. Work the register: scan 274 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 76 achievements, 3 save slots.
+▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
+
+## Lane 5 Docs | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html
+
+Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+
+> Isometric pixel-art supermarket diorama. One HTML file, 86,465 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
+## 1. What it is
+You work lane 5 of MEGA MART. Customers unload procedurally generated baskets onto a conveyor; you scan items in the laser zone, resolve holdups (unreadable barcodes, price checks, coupons, voids, ID checks, declined cards), take cash/card, and hand back exact change denomination by denomination. A full workday runs 07:00–21:00 with a 14:00 shift change, nightly cleaning bot, optional Sunday closure, daily Kassensturz (till reconciliation) and business reports.
+## 2. Modes
+3 save slots (localStorage l5.slot.1..3), autosave every 15s + on tab hide + at day close. Wide/zoom preference persists (l5.wide).
+## 3. Controls
+- Tap item in red laser zone or SCAN button (Space/Enter) — scan front item.
+- Register pad: ID CHECK, PRICE CHK, COUPON, VOID, denominations $100…1¢, CLEAR.
+- Belt speed 1x/2x/3x, AUTO bot toggle (not in Career/Diorama-forced), SOUND, DEBUG, SPEED timelapse 1–32x (true timelapse: whole scene substeps), INFO reports, ZOOM IN/OUT (compact lane vs full store).
+- Portrait: scene top, register below. Landscape: diorama left, register right.
+## 4. Architecture
+Single-file, vanilla JS, canvas 2D. Key decisions:
+- Isometric projection P(a,b,z) tile 12×6px; depth-sorted entity list (d=x+y) for painters algorithm.
+- Static background prerender to offscreen canvas (walls, shelves, floor checker, belt housing, lane sign); dynamic layer redrawn per frame.
+- Procedural sprites: item = data tuple name,price,type,color,w,h,category[,accent]; sprite renderer dispatches by type letter (box/can/bag/bottle/round + ~25 custom painters in T2: apple, pear, carrot, broccoli, fish, wine, flowers…). Zero image files; identifiable by silhouette+color.
+- Pixel font: 3×5 glyph table for digits/letters rendered on canvas (register LCD, wall clock, signs); DOM UI uses Press Start 2P with monospace fallback.
+- Seeded RNG (mulberry-style) for reproducible-ish procedural generation.
+- Fixed substep loop: frame dt × timelapse split into ≤50ms steps so 32x stays stable; clock, belt, NPCs, animations all scale (true timelapse).
+- State machine: enter → unload → scan → pay → tender → paying, day phases day → shift → close → night → open.
+- Money in integer cents everywhere; display formatting only at edges. No floating-point money bugs.
+### Main functions
+build static scene · spr/person sprite painters · mk customer+basket generation · scan/pay/mpay/give register logic · clk day/shift/night clock · bpath/bot2 cleaning-bot floor path (DFS over walkable tiles, cleans only floor tiles) · rep/gfx Kassensturz+business pixel graphs · ach1/ach2/inc/mx/chk achievements · crDay/applyRank career economy · mkAg/agStep/npcStep wide-mode NPC shoppers (BFS distance fields to checkout/exit) · bot autoplay policy · dbgUI debug menu · drawTitle animated title.
+## 5. Customers & baskets
+7 archetypes (Quick Stop, Family Shop, Fresh Market, Party Run, Home Fix, Gift Run, Big Spender) each with item-count range + category weights. Logical-cart rules: per-item caps (Milk 3, Yogurt 4, Soda Can 6…), per-category caps (big-ticket 1, drinks 4…), max 2 big-ticket total — nobody buys 2 microwaves, multiples of milk are fine. Each customer: name, look (skin/hair/shirt/pants/hat), cash/card, coupon chance, void-request chance, per-item bad-barcode/price-check chances.
+Wide mode adds ambient NPC shoppers with 6 behavior kinds (Quick Dash, Window Shopper, Price Checker, Phone Zombie, Family+kid, Bargain Hunter): wander aisles, pause at shelves with thought bubbles, queue to checkout, plus a restocking staffer with boxes. Incoming real customers walk the store to lane 5.
+## 6. Item catalog (274 items)
+### Vegetables (30)
+### Fruit (26)
+### Food / staples (28)
+### Bakery (17)
+### Meat & fish (22)
+### Drinks (21)
+### Pantry / snacks (69)
+### Household & care (36)
+### General / gifts (17)
+### Big-ticket (8)
+## 7. Holdups & register rules
+- Bad barcode: rescan. Price check: runner delay, then scan. Coupon: apply before payment or mistake. Void: customer changes mind mid-scan. ID check: beer/wine. Declined card → cash fallback. Wrong change: short = customer complains; over = handed back, reset. Any unresolved holdup at payment = register error, tip lost, flawless streak reset.
+## 8. Economy & career
+- Opening float $200. Kassensturz: expected till = float + cash sales; counted differs by error-driven drift (trait-modified); difference shown.
+- Career wage/day = ($40 + 3% revenue) × level bonus + tips + $20 quota bonus − till shortage. Quota = 8 + level/3 customers. XP per customer + achievements + flawless/quota day bonuses. Rank scaling raises holdup rates as you level (difficulty curve). Titles every 5 levels.
+### Traits (2 rolled at creation, 2 rerolls; never two handicaps)
+## 9. Achievements (76 trophies)
+Counters only count manual play (not diorama/auto). Secret achievements hidden until unlocked.
+## 10. Reports (INFO)
+- Kassensturz per day (navigate ◀ ▶): customers, items, avg basket, float, cash/card split, expected/counted/difference, tips, errors, declines, coupons, wage/quota (career), customers-per-hour graph 07–21, sales-per-shift, cash-vs-card.
+- Business: lifetime revenue, avg/biggest basket, error rate, 7-day revenue graph, top-5 products, customer types, recent 15 customers with expandable baskets.
+- Trophies: progress bars, character card.
+## 11. Debug menu
+Every variable toggleable; auto-mode = same systems, bot policy instead of fingers.
+Plus jump-to 13:55 / 20:55, skip customer, reset defaults. In-scene wall clock toggle (off default; status-bar clock always on).
+## 12. Saves
+JSON per slot: mode, clock, stats, last 600 history records, till variances, career, character, counters, achievements, config. Corrupt/missing slot = empty. Delete with confirm. Overwriting different-mode slot requires double-tap confirm.
+## 13. Dated changes — AI-assisted build transparency
+Lane 5 is built with AI assistance, directed and reviewed by a human. Changes are logged with dates and verification notes. New content is appended, never inserted, so existing saves and unlocked achievements keep their meaning.
+### 2026-12-22 — Content wave 1 (+24 items, +12 achievements)
+Catalog 238 → 262 items: Kale, Leeks, Parsnips, Passion Fruit, Papaya, Greek Yogurt, Ricotta, Oat Milk, Muffins, Banana Bread, Duck Breast, Cod Fillet, Tomato Juice, Matcha Latte, Dried Mango, Trail Mix, Rice Cakes, Cotton Balls, Lint Roller, Umbrella, Water Bottle, Board Game, Air Fryer, Espresso Machine. All reuse existing procedural sprite painters; no new assets.
+Achievements 60 → 72 trophies: Beep Eternal, Lane Legend, Six Figures, Flawless Machine, Coin Sensei, Month of Mondays, Garden Party, Fruit Loop, Pantry Raider, Home Front, Big Ticket Energy, Bakery Boss. Category trophies use new per-category scan counters.
+Caught in testing: first insertion nested new trophies inside the previous entry (runtime count stayed 60); fixed and re-verified at 72. Verified headlessly: syntax, 262 unique items, 2,000 baskets with zero logical-cart violations, all sprites render, counters unlock trophies.
+Scheduled: autonomous daily content additions via the lane-5-daily-content job, same append-only + test + dated-log rules.
+### 2026-12-22 — Content wave 2 (+6 items, +2 achievements)
+Catalog 262 → 268 items: Garlic Bread, Fruit Tart (bakery), Jigsaw Puzzle, Potted Plant (general/gifts), Ginger Beer (drinks, non-alcoholic — not age-restricted), Chicken Wings (meat). Targeted the thinnest categories (bakery 13→15, general 13→15, drinks 20→21, meat 21→22); existing sprite painters only, append-only.
+Achievements 72 → 74 trophies: Deli Counter (catm ≥ 75) and Thirst Quencher (catd ≥ 100) via the existing per-category counters. Fresh/food (catf) and general (catg) trophies remain for a later wave.
+Also fixed: these HTML catalog/achievement tables still showed pre-wave-1 counts (238 items); wave-1 and wave-2 rows added, category counts corrected to runtime values; missing/mangled Cola 6pk catalog row restored in both docs.
+Verified headlessly: JS syntax, 268 unique items / 74 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 268 items appearing (incl. all 6 new), all 268 sprites render, catm/catd counters unlock Deli Counter and Thirst Quencher.
+### 2026-12-23 — Content wave 3 (+6 items, +2 achievements)
+Catalog 268 → 274 items: Cheese Danish, Lemon Loaf (bakery 15→17), Sunglasses, Backpack (general/gifts 15→17), Electric Kettle, Robot Vacuum (big-ticket 6→8). Targeted the thinnest categories; all reuse existing sprite painters, append-only, none age-restricted.
+Achievements 74 → 76 trophies: Staple Diet (catf ≥ 100) and Gift Wrapped (catg ≥ 50), completing a category trophy for every catalog category via the existing per-category counters.
+No mistakes caught this wave: first headless run passed clean.
+Verified headlessly (source and published copy): JS syntax (node --check), 274 unique items / 76 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 274 items appearing (incl. all 6 new), all 274 sprites render, catf/catg counters unlock Staple Diet and Gift Wrapped.
+## How the AI most likely built this — thought process & internal milestones
+*Reconstruction, not a transcript. This is the plausible internal process given the spec, the shipped code structure, and the iteration history. It doubles as a general pattern for how AI builds software.*
+## Phase 0 — Spec decomposition
+The prompt arrived as a wishlist, not a spec. First internal move: split into systems and rank by dependency: (1) scene/render, (2) items, (3) customers/baskets, (4) register loop, (5) day cycle, (6) modes/saves, (7) reports, (8) polish. Redundant asks merged (auto-mode = manual systems + bot policy; debug = expose config object). Ambiguities guessed: currency $, exact-change pad, Sunday closure optional.
+Milestone: a mental architecture where every later feature has a hook: config object CFG for all rates, integer cents, state machine for register, phase machine for day.
+## Phase 1 — Skeleton that moves
+Isometric projection + floor + belt + one customer + items sliding. Ugly but alive. Internal test: does depth sorting look right? Does belt spacing prevent overlap (item width → spacing formula)?
+Milestone: items queue at laser, scan → total updates. The core verb works.
+## Phase 2 — Data-driven content explosion
+Instead of hand-drawing 160+ sprites: define item tuple schema, write ~5 generic painters (box/can/bag/bottle/round), then generate catalog as compact string data. Identifiability check per category → add custom painters only where generic fails (banana curve, broccoli tree, fish, wine bottle, flowers). Catalog grew in waves: staples → produce → bakery/meat/drinks → pantry/household → exotic. Final: 262 items.
+Milestone: adding an item = one line of data. Content scales without code.
+## Phase 3 — Logical carts
+Naive random baskets produced absurdities (2 microwaves). Fix as constraints, not curation: archetypes with category weights + per-item/per-category caps. Validate by simulation: generate thousands of carts, assert zero violations.
+Milestone: baskets read as believable shopping trips.
+## Phase 4 — Register depth
+Manual mode layered: tender/change pad → holdups as interrupt states (bad barcode, price check, coupon, void, ID, decline) each with a resolve action and a mistake path. Bot policy written to use the same buttons a human presses — guarantees auto/manual parity and makes bot a test harness.
+Milestone: bot can play a full day unattended; manual errors have consequences (tip/streak/till).
+## Phase 5 — Time & place
+Clock 07:00–21:00, shift change 14:00 (staff swap animation), close → cleaning bot pathfinds floor tiles only (DFS coverage path, cleaned tiles tinted), Sunday skip, next morning. Timelapse as substep multiplier, not clock-only. In-scene clock toggleable.
+Milestone: leave it running; days cycle believably forever (diorama).
+## Phase 6 — Meta systems
+Title screen, 3 modes, 3 save slots, career (XP/levels/wages/quota), character creation with rolled traits modifying config, 60 achievements hooked to counters, Kassensturz + business reports with pixel graphs from history records.
+Milestone: progression + memory; yesterday's till variance persists.
+## Phase 7 — Wide mode / living store
+Zoom-out full supermarket: shelves with category signs, NPC shoppers (behavior kinds, BFS to checkout/exit, shelf pauses, bubbles, kids, carts), incoming customers walk in. Depth-sorted with everything else.
+Milestone: diorama feels inhabited, not staged.
+## Phase 8 — Hardening loop
+Repeated: run headless harness → screenshot portrait/landscape → probe interactions (scan, tender exact change, holdup resolve, save/load) → fix occlusion/overflow/state bugs → re-verify. Bugs typical of this phase: change pad off-screen in portrait, bottom-bar occlusion, save-import XSS, pause self-resume, fast taps lost. Each fix verified by re-driving the exact failing interaction.
+Milestone: no console errors, no mobile overflow, exact change €/$ verified end-to-end.
+## The general pattern
+- Decompose wishlist → systems + dependency order; merge redundancies; guess ambiguities explicitly.
+- Skeleton first: core verb working ugly before content/polish.
+- Data-drive content: schema + generators beat hand-authoring; validate with simulation (5,000 carts).
+- Constraints over curation for believability.
+- Same-path automation: bot uses human interface → parity + free testing.
+- State machines for anything with phases (register, day, customer).
+- Integer money, seeded RNG, config object — boring choices that prevent bug classes.
+- Iterate in complete passes: each pass shippable; test → probe → fix → re-probe the failure.
+- Expose internals (debug menu) instead of hiding them — user becomes co-tester.
+- Ship single-file when possible: zero install friction, trivially publishable (GitHub Pages), prompt + docs alongside as portfolio proof.
+
+## Lane 5 — The Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
+
+The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
+
+The build prompt behind Lane 5 · Cashier Sim, extracted from the original commission (21 Dec 2026). One prompt, then iterative refinement: a first draft, a strategic overhaul in five iterations (mobile UX, career economy, customer personalities/events, visuals/audio, reports/achievements), and a final hand-tuned single-file build.
+```
+Build a cashier simulation/diorama with a band transferring items like groceries and everything you can typically buy in a Walmart or similar.
+
+Show isometric view, mobile first controls.
+
+Cashier simulation pixel art style.
+
+Cash register shows amount live update.
+
+Procedurally generated shopping lists of procedurally generated customers.
+
+No external assets bro.
+
+Add groceries (10 vegetables, 10 fruit, breads, meats, fish, etc)
+
+Add beverages and 50 other things found in a supermarket.
+
+Identifiable pixel art.
+
+In manual mode the cash register is managed by the player. In landscape mode so the diorama is on the left, and register on the right, in vertical view the register is below the scene.
+
+Manual mode includes:
+- checking items
+- giving change by pressing the right buttons
+- typical rare issues or holdups
+
+Including the above mentioned changes, please add 50 more realistic supermarket items.
+
+The auto-mode experience is the same as manual mode, all options and variables toggles in debug menu.
+
+Please fix:
+- sometimes illogical shopping carts (nobody buys 2 microwaves, but possibly multiple milk cartons...)
+- simulate 2 shifts with shift personal change in the middle (workday from 07:00 to 21:00)
+- after 21:00 a short believable quick cut to the next morning again (maybe a cleaning bot goes through the supermarket..) when the market opens at 07:00 again
+- show time and date realistically within the scene
+
+The cleaning bot should only clean the actual floor tiles.
+
+The clock in scene should be togglable (off default), the other clock below in status bar is fine. Sundays the shop is optionally closed (fast forward).
+
+Keep purchase/customer history with relevant stats as a business report available behind a shop info button. Daily "Kassensturz" report available with simple pixel art graphs.
+
+Timelapse should speed up the entire scene, not just the clock, faster animations etc. true time lapse.
+
+Create a pixel art title screen and appropriate game logic:
+
+- cashier career mode
+- arcade (current manual)
+- diorama (autoplay)
+
+Also 3 save game slots (localstorage).
+```
+## Follow-up instructions
+```
+Ok as a first draft, now give it a strategic overhaul, planning in at least 5 more complete iterations.
+```
+Result: 160 identifiable pixel-art items, logical carts (quantity caps per category — multiples of milk, never two microwaves), exact-change denomination pad, holdups (price check, coupon, ID check, void, declined card), 07:00–21:00 with 14:00 shift change, cleaning bot on floor tiles only, Sunday closure, true timelapse, Kassensturz daily report, career/arcade/diorama, 3 localStorage save slots. Single HTML file, procedural sprites, no external assets (one font link aside).
+▶ Play Lane 5 · All games
+
+## Lane 5 · Cashier Sim
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
+
+Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conveyor, procedural customers, manual register, career and arcade modes.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Cigarette Viewer — Procedural Raymarched Demo | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html
+
+Cigarette Viewer: a procedural cigarette in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind, gusts, humidity, optional ashtray with accumulating ash and ~5-minute auto-burn with pulls. Raw WebGL, zero external assets, mobile-first.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+## Blunt Viewer — Procedural Raymarched Demo | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/blunt-viewer.html
+
+Blunt Viewer: a procedural raymarched blunt in one standalone HTML file. Eight brands, burn pattern seed, ember, volumetric smoke, wind, gusts, humidity, optional ashtray with accumulating ash and ~12-minute auto-burn with pulls. Raw WebGL, zero external assets, mobile-first.
+
+(Interactive demo/game or internal planning page — title and description only; open the URL for the live artifact.)
+
+# Use
+
+## Use | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/use/
+
+Copyable GELWAVE tools: evidence-first AI prompts and Linux snippets from 15 years of Linux.
+
+Copyable tools: evidence-first AI prompts and Linux snippets.
+## Prompts
+- AI Prompts — Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
+- Truth, Cold and Complete — AI Prompt — Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers.
+- Verify Before You Ship — Vibe Coding Audit Prompt — Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
+- Deviation Report — Habit Tracking Prompt — Deviation Report prompt: track habits as data, not morality.
+- Opportunity Scan — Sleeping on Nothing — Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings.
+## Snippets
+- Snippets — Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
+- Find What Changed — Linux Diff Snippets — Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
+- Linux One-Liners That Earn Their Keep — Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
+- Vibe Coder Before AI — Snippet — Vibe coder before AI: rapid prototyping with senior judgment.
+
+## Deviation Report — Habit Tracking Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html
+
+Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
+
+Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
+```
+Report my deviation like a targeting system: stated goal, actual, delta, next correction. No shame, no streak pressure, no therapeutic fog. Data first, adjustment second.
+```
+
+## Linux One-Liners That Earn Their Keep | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html
+
+Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
+
+Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
+```
+# biggest files
+du -ah . | sort -rh | head -20
+# find text fast
+rg -n 'pattern' .
+# watch a log live
+tail -f /var/log/syslog
+# ports listening
+ss -tlnp
+# kill by port
+fuser -k 8080/tcp
+```
+
+## Opportunity Scan — Sleeping on Nothing | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html
+
+Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
+
+Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
+```
+Scan my situation for opportunities I am sleeping on. Rank by yield x probability x speed. For each: first concrete step today, cost in time/money, who must say yes. No motivational varnish.
+```
+
+## AI Prompts | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/prompts.html
+
+Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
+
+Prompts that force evidence, expose deviation, mechanize opportunity.
+- Truth, Cold and Complete — AI Prompt — A system prompt that forces evidence-first, unsentimental answers.
+- Deviation Report — Habit Tracking Prompt — Track habits as data, not morality.
+- Opportunity Scan — Sleeping on Nothing — A prompt to mechanize opportunity search.
+- Verify Before You Ship — Vibe Coding Audit Prompt — Proof over claims: test the interaction, name the unverified.
+
+## Snippets | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/snippets.html
+
+Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
+
+Shell and prototyping snippets that earn their keep.
+- Find What Changed — Linux Diff Snippets — Diff, find, and hash before you sync or overwrite.
+- Linux One-Liners That Earn Their Keep — Five shell snippets from 15 years of Linux.
+- Vibe Coder Before AI — Snippet — Rapid prototyping with senior judgment.
+
+## Truth, Cold and Complete — AI Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html
+
+Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
+
+Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
+```
+You are an instrument, not a friend. State ugly facts without cushioning. Evidence is evidence, inference is inference, speculation is never upgraded to fact. Expose contradictions. Name what the system consumes. Terse, exact, no flattery.
+```
+
+## Vibe Coder Before AI — Snippet | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html
+
+Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
+
+Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
+```
+Ship the smallest thing that proves the idea. AI writes the boilerplate, you own architecture, taste, and the delete key. If you cannot explain it, you do not ship it.
+```
+
+## Verify Before You Ship — Vibe Coding Audit Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/verify-before-you-ship.html
+
+Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
+
+2026-12-22 · Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
+Vibe coding fails at one exact point: the model says done, and nobody tested the thing a human actually touches. A build succeeding is not proof the interaction works. Queued is not done. A screenshot of the happy path is not a test.
+## The prompt
+```
+Before you call this done, audit it like an adversary:
+
+1. State the claim in one sentence: what should a user be able to do?
+2. Test that exact interaction, at mobile size first if humans touch it there. Not the build log. The interaction.
+3. List what you actually verified, with evidence: output, status code, rendered result.
+4. List what remains unverified. "Not available" is never zero. An empty result means not fetched until proven otherwise.
+5. Check the boring failure modes: broken links, orphan pages, stale copies overwriting newer work, duplicate pages, overflow on a narrow screen.
+6. If a step failed or was skipped, say so plainly and say what happens next. Do not repeat a write just to get a cleaner result.
+7. Only then report: done / partial / blocked — with the proof attached, not adjectives.
+```
+## Why it works
+It separates three states models love to blur: started, finished, and verified. Most shipped breakage lives in the gap between the last two. Force the gap into the open and the quality problem becomes a checklist problem — which is solvable.
+Related: Truth, Cold and Complete · Vibe Coder Before AI
+
+## Find What Changed — Linux Diff Snippets | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html
+
+Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
+
+2026-12-23 · Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
+Most data loss in small projects is not a crash. It is a stale copy, confidently pushed over newer work. Before any sync, copy, or deploy, ask the filesystem one question: what actually differs?
+## The snippets
+```
+# 1. Which files differ between two trees? (names only, no content dump)
+diff -qr old/ new/
+# exit 0 = identical, 1 = differences found, 2 = trouble. Read the exit code.
+
+# 2. What changed here in the last day, newest first?
+find . -type f -mmin -1440 -printf '%TY-%Tm-%Td %TH:%TM %p\n' | sort -r | head -20
+
+# 3. Are these two files byte-identical, whatever their timestamps say?
+sha256sum file-a file-b
+cmp file-a file-b && echo identical
+
+# 4. Preview a sync before it touches anything (rsync dry run)
+rsync -avnc --delete source/ dest/
+# -n = dry run, -c = compare by checksum, not just size+time.
+# Only drop the -n after you have read every line it printed.
+```
+## Why it works
+Timestamps lie: copies, checkouts, and clock skew all rewrite them. Content does not. diff -qr and checksums compare the thing you actually care about, and a dry run turns an irreversible overwrite into a list you can read first. Thirty seconds of reading beats reconstructing what you clobbered.
+Rule: never sync from memory. Sync from a diff you just looked at.
+Related: Linux One-Liners That Earn Their Keep · Verify Before You Ship
+
+# Read
+
+## Read | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/read/
+
+GELWAVE writing: anonymized daily-life logs and narcissism mechanisms in short phrases, fictional examples only.
+
+Writing: anonymized daily-life logs and narcissism mechanisms, fictional examples only.
+## Daily life
+- Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
+- 2026-12-22 · The Tip Is Not Round — Daily Life, 2026-12-22 — End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
+- 2026-12-22 · No Code in Months — Daily Life, 2026-12-22 — I haven't written a single line of code in months (I don't miss it).
+- 2026-12-21 · Publish Less, Verify More — Daily Life, 2026-12-21 — Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
+## Narcissism mechanisms
+- Narcissism — Short Phrases, Mechanisms, Examples — Narcissistic dynamics in short phrases: DARVO, gaslighting, triangulation, projection, hoovering, silent treatment, boundaries.
+- DARVO — Short Phrases, Examples, Mechanism — DARVO explained in short phrases: deny, attack, reverse victim and offender.
+- Gaslighting — Short Phrases, Examples, Mechanism — Gaslighting in short phrases: denying the record until memory negotiates.
+- Triangulation — Short Phrases, Examples, Mechanism — Triangulation in short phrases: two people, one ventriloquist.
+- Projection — Short Phrases, Examples, Mechanism — Projection in short phrases: accuse first, confess by description.
+- Hoovering — Short Phrases, Examples, Mechanism — Hoovering in short phrases: the door reopens only when control is lost.
+- Silent Treatment — Short Phrases, Examples, Mechanism — Silent treatment in short phrases: absence used as leverage.
+- Grandiose Narcissism — Short Phrases, Examples, Mechanism — Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel.
+- Vulnerable Narcissism — Short Phrases, Examples, Mechanism — Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight.
+- Scapegoating — Short Phrases, Examples, Mechanism — Scapegoating in short phrases: group cohesion bought with one person's reputation.
+- Shame and Status — Short Phrases, Examples, Mechanism — Shame and status in short phrases: narcissistic injury, rage, humiliation feared more than guilt.
+- Boundaries — Short Phrases, Examples, Mechanism — Boundaries in short phrases: disengagement is removing access, not defeat.
+- Evidence Standards — Short Phrases, Examples, Mechanism — Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate.
+
+## Daily life | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/
+
+Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
+
+Anonymized daily notes.
+- 2026-12-22 — The Tip Is Not Round — Daily Life, 2026-12-22
+- 2026-12-22 — No Code in Months — Daily Life, 2026-12-22
+- 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
+All posts →
+
+## Publish Less, Verify More — Daily Life, 2026-12-21 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-21-publish-less-verify-more.html
+
+Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
+
+2026-12-21 · gelwave · anonymized log. No names, no addresses, no exact numbers. Data, not diary.
+## The day, compressed
+```
+site restructure        done   Portfolio / Posts / About, nothing else on top
+projects pulled private 3      quality gate is not a publish order
+demo kept live          1      rebuilt, verified, stayed
+budget recount          done   first count was inflated; targets recalibrated
+paperwork route         found  border-municipality route beats the obvious office
+old coin valuation      done   private-buyer price set, dealer quotes as backup
+habit taper             day 1  less, on schedule, counted not moralized
+trackers dashboard      built  one screen: body, consumption, stash
+small photo account     plan   daily posts toward a January follower target
+```
+## Problems solved
+Autopublish was the bug. The standing rule said anything clearing a quality threshold gets a public page. Wrong default. Publishing is a decision, not a side effect of finishing. Three projects came back down to private the same day; one rebuilt demo stayed live because it earned it. New rule: build freely, publish on explicit go.
+Structure before content. The site had grown flat — demos, games, prompts, snippets all competing at the top level. Now three doors: Portfolio, Posts, About. Daily-life entries live under Posts, date-prefixed, listed in both indexes, in the sitemap, feed, and llms.txt. A page nobody can reach is an orphan; orphans get counted after every push: target zero.
+The recount. Cash counted in the morning, corrected by evening — part of it was reserved elsewhere, and the growth targets set off the wrong number were fantasy arithmetic. Lesson, again: verify the base before extrapolating. A target built on an inflated base is not ambition, it is a rounding error with confidence.
+Paperwork routing. An expired ID, no card, no birth certificate. The obvious office turned out to have no consular section; a border municipality is the actual route. The wall is rarely the rule — it is finding which desk the rule lives at.
+## Deviation
+Exercise embedded in the day's route instead of a separate session. Habit taper held at the planned step. Savings pledged is not savings stashed; only the physical stash counts. Reported, not judged.
+▓ gelwave
+← Daily life
+
+## Narcissism — Short Phrases, Mechanisms, Examples | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism.html
+
+Narcissistic dynamics in short phrases: DARVO, gaslighting, triangulation, projection, hoovering, silent treatment, boundaries. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism.txt --
+# Narcissism — Short Phrases
+```
+The truth doesn't hurt. Lies do.
+Mechanisms, not diagnoses.
+Evidence before conclusions.
+```
+Notes on interpersonal power dynamics. General patterns only. No person is diagnosed here. Traits are not a disorder; anecdotes are not evidence; a label is not an explanation. Each mechanism has its own page with short phrases and clearly fictional examples.
+## Mechanisms
+- Grandiose Narcissism — Status displayed. Doubt outsourced.
+- Vulnerable Narcissism — Status defended. Resentment archived.
+- DARVO — Deny the act. Attack the witness. Inherit the victim role.
+- Gaslighting — Deny the record until memory negotiates.
+- Triangulation — Two people, one ventriloquist.
+- Projection — Accuse first. Confess by description.
+- Scapegoating — Group cohesion, bought with one person's reputation.
+- Hoovering — The door reopens only when control is lost.
+- Silent Treatment — Absence, used as leverage.
+- Shame and Status — Correction arrives as attack when shame runs security.
+- Boundaries — Disengagement is not defeat. It is removing access.
+- Evidence Standards — Observed. Reported. Interpreted. Speculated. Keep them separate.
+## Reading rules
+- Observed behavior. Report. Interpretation. Speculation. Keep them separate.
+- No armchair diagnosis.
+- Competing explanations first, conclusion last.
+- Clarity is the point. Obsession is the trap.
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Boundaries — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/boundaries.html
+
+Boundaries in short phrases: disengagement is removing access, not defeat. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/boundaries.txt --
+# Boundaries
+```
+Disengagement is not defeat. It is removing access.
+Mechanisms, not diagnoses.
+```
+General pattern notes on boundaries. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Boundaries in short phrases
+- Disengagement is not defeat. It is removing access.
+- Do not feed the argument you did not start.
+- Humiliating them back is still playing their game.
+- Boundaries enforced quietly outlast speeches.
+- Confrontation has consequences. So does withdrawal. Choose deliberately.
+- Understanding a mechanism is not owing another round.
+- A boundary is a door you control, not a wall you announce.
+## How the mechanism works
+- State the limit once, briefly, without over-explaining.
+- Attach a consequence you control: leave, pause, block, document.
+- Enforce it the same way every time; inconsistency is an invitation.
+- Expect escalation when access is first withdrawn.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — the thermostat
+> A boundary is not a speech; it is a thermostat. It does not argue with the weather. It simply acts when the line is crossed.
+## What it is not
+Boundaries are not ultimatums to control others. They govern your access, your time, your replies.
+## Related mechanisms
+HooveringSilent TreatmentEvidence StandardsAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## DARVO — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/darvo.html
+
+DARVO explained in short phrases: deny, attack, reverse victim and offender. Fictional conversation and message examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/darvo.txt --
+# DARVO
+```
+Deny the act. Attack the witness. Inherit the victim role.
+Mechanisms, not diagnoses.
+```
+General pattern notes on darvo. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## DARVO in short phrases
+- Deny the act. Attack the witness. Inherit the victim role.
+- First the fact disappears. Then the accuser becomes the problem.
+- DARVO is a costume change mid-argument.
+- The apology arrives wearing your name.
+- By the end, you are comforting the person you confronted.
+- Sequence matters: denial, counterattack, reversal.
+- If every confrontation ends with your guilt, check the script.
+## How the mechanism works
+- Deny: the behavior is erased or minimized.
+- Attack: the confronter's credibility, sanity, or motives are targeted.
+- Reverse: victim and offender swap places.
+- Result: the original issue is buried under the confronter's defense.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Chiasmus — reversal
+> You came to name the harm; the harm names you. The sentence turns around and bites the speaker.
+## What it is not
+Disagreeing about facts is not DARVO. The pattern is the full sequence, ending in role reversal.
+## Related mechanisms
+GaslightingProjectionEvidence StandardsAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Evidence Standards — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/evidence-standards.html
+
+Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/evidence-standards.txt --
+# Evidence Standards
+```
+Observed. Reported. Interpreted. Speculated. Keep them separate.
+Mechanisms, not diagnoses.
+```
+General pattern notes on evidence standards. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Evidence Standards in short phrases
+- Observed. Reported. Interpreted. Speculated. Keep them separate.
+- No armchair diagnosis.
+- Correlation is not causation. Population is not person.
+- Ordinary selfishness is not pathology.
+- Competing explanations first. Conclusion last.
+- Confidence stated, or it is theater.
+- Clarity is the point. Obsession is the trap.
+## How the mechanism works
+- Record behavior with dates, not adjectives.
+- Separate your report from third-party reports.
+- Name interpretations as interpretations.
+- Test competing explanations before settling.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — four boxes
+> Four boxes on a desk: seen, told, inferred, imagined. Most bad conclusions are just objects filed in the wrong box.
+## What it is not
+Pattern recognition is not diagnosis. Traits, disorder, and ordinary antagonism are different claims with different evidence bars.
+## Related mechanisms
+GaslightingProjectionBoundariesAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Gaslighting — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/gaslighting.html
+
+Gaslighting in short phrases: denying the record until memory negotiates. Fictional examples, clearly labeled. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/gaslighting.txt --
+# Gaslighting
+```
+Deny the record until memory negotiates.
+Mechanisms, not diagnoses.
+```
+General pattern notes on gaslighting. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Gaslighting in short phrases
+- Deny the record until memory negotiates.
+- Gaslighting is editing reality, then charging you for the confusion.
+- 'That never happened' is not an argument. It is a solvent.
+- First your memory is doubted. Then your judgment. Then your sanity.
+- Written records are kryptonite to fog.
+- Confusion is not a side effect. Sometimes it is the product.
+- Trust the timestamp over the performance.
+## How the mechanism works
+- A clear event is denied or reframed.
+- Your perception is pathologized: too sensitive, dramatic, unstable.
+- You start outsourcing reality-checking to the denier.
+- Dependence on their version becomes control.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — fog machine
+> A fog machine does not move the furniture. It only makes you doubt the room. Gaslighting works the same: the facts stay, your footing goes.
+## What it is not
+Misremembering, disagreeing, or being wrong is not gaslighting. The marker is persistent denial aimed at your trust in your own perception.
+## Related mechanisms
+DARVOEvidence StandardsBoundariesAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Grandiose Narcissism — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/grandiose-narcissism.html
+
+Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/grandiose-narcissism.txt --
+# Grandiose Narcissism
+```
+Status displayed. Doubt outsourced.
+Mechanisms, not diagnoses.
+```
+General pattern notes on grandiose narcissism. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Grandiose Narcissism in short phrases
+- Status displayed. Doubt outsourced.
+- Grandiosity performs; the audience is infrastructure.
+- Entitlement says: rules are for others, exceptions are for me.
+- Admiration is not vanity here. It is fuel metering.
+- Charm opens the door. Accounting decides who pays.
+- The crown is heavy because it must be witnessed.
+- Superiority announced is superiority rented.
+## How the mechanism works
+- Self-worth is regulated externally, through rank and recognition.
+- Admiration is collected; criticism is treated as theft.
+- Credit concentrates upward, blame disperses downward.
+- When status is threatened, devaluation restores the hierarchy.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — the stage
+> A stage needs an audience the way a mirror needs light. Remove the witnesses and the performance does not become humility; it becomes hunger looking for a room.
+## What it is not
+Confidence is not grandiosity. Confidence survives an empty room; grandiosity invoices it.
+## Related mechanisms
+Vulnerable NarcissismShame and StatusProjectionAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Hoovering — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/hoovering.html
+
+Hoovering in short phrases: the door reopens only when control is lost. Fictional message examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/hoovering.txt --
+# Hoovering
+```
+The door reopens only when control is lost.
+Mechanisms, not diagnoses.
+```
+General pattern notes on hoovering. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Hoovering in short phrases
+- The door reopens only when control is lost.
+- Hoovering is nostalgia with a hook.
+- Silence, then sudden warmth: check the timing.
+- The apology that arrives after you leave was available before.
+- Love-bombing round two is still round two.
+- A vacuum does not miss you. It misses suction.
+- Access withdrawn is information. Watch what it triggers.
+## How the mechanism works
+- Distance or a new boundary threatens control.
+- Warmth, apology, or crisis is deployed to reopen contact.
+- The cycle resets without structural change.
+- Each return makes the next exit harder.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — the vacuum
+> Named for the appliance: a hoover does not return out of love for the dust. It returns because the room is no longer under its nozzle.
+## What it is not
+A sincere, accountable attempt at repair with changed behavior is not hoovering. Timing plus unchanged pattern is.
+## Related mechanisms
+Silent TreatmentBoundariesVulnerable NarcissismAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Projection — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/projection.html
+
+Projection in short phrases: accuse first, confess by description. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/projection.txt --
+# Projection
+```
+Accuse first. Confess by description.
+Mechanisms, not diagnoses.
+```
+General pattern notes on projection. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Projection in short phrases
+- Accuse first. Confess by description.
+- Projection is a mirror held facing outward.
+- The charge often maps the charger's own conduct.
+- Loudest suspicion, closest address.
+- What cannot be admitted gets assigned.
+- Listen to accusations as autobiography — then verify.
+- A spotlight can also be a hiding place.
+## How the mechanism works
+- An unacceptable trait or impulse is disowned.
+- It is attributed to someone else.
+- The other person is then punished for carrying it.
+- Self-image stays clean; reality pays the cleaning bill.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — the mirror
+> A mirror accused of showing a face. Projection hands you a portrait and insists it is yours; check the signature before hanging it.
+## What it is not
+A true accusation is not projection. Verify behavior independently; projection is a hypothesis, not a verdict.
+## Related mechanisms
+DARVOGrandiose NarcissismEvidence StandardsAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Scapegoating — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/scapegoating.html
+
+Scapegoating in short phrases: group cohesion bought with one person's reputation. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/scapegoating.txt --
+# Scapegoating
+```
+Group cohesion, bought with one person's reputation.
+Mechanisms, not diagnoses.
+```
+General pattern notes on scapegoating. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Scapegoating in short phrases
+- Group cohesion, bought with one person's reputation.
+- The scapegoat carries what the group refuses to examine.
+- One villain is cheaper than ten honest conversations.
+- Exclusion feels like unity from inside the circle.
+- The story simplifies. That is the point.
+- Bystanders calculate cost, not truth.
+- When the goat leaves, the pattern finds a new goat.
+## How the mechanism works
+- Group tension needs a discharge route.
+- One person is loaded with blame beyond their actual conduct.
+- Exclusion produces temporary cohesion.
+- The underlying problem survives, unexamined.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Allusion — the desert goat
+> Ancient ritual loaded a goat with a village's sins and drove it out. Modern groups skip the ritual and keep the loading.
+## What it is not
+Holding someone accountable for documented behavior is not scapegoating. Disproportion plus group relief is the tell.
+## Related mechanisms
+TriangulationShame and StatusEvidence StandardsAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Shame and Status — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/shame-and-status.html
+
+Shame and status in short phrases: narcissistic injury, rage, humiliation feared more than guilt. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/shame-and-status.txt --
+# Shame and Status
+```
+Correction arrives as attack when shame runs security.
+Mechanisms, not diagnoses.
+```
+General pattern notes on shame and status. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Shame and Status in short phrases
+- Correction arrives as attack when shame runs security.
+- A small fact. A large threat.
+- Rage is shame with the volume turned up.
+- Humiliation is feared more than guilt.
+- Status threat escalates faster than material loss.
+- When identity needs an audience, privacy feels like erasure.
+- Defeat denied becomes retaliation scheduled.
+## How the mechanism works
+- Self-worth depends on rank and audience perception.
+- Criticism registers as humiliation, not information.
+- Shame converts to rage, contempt, or retaliation.
+- Restoring status outranks repairing harm.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — load-bearing reputation
+> Some identities are houses; some are stage sets. A stage set cannot take a dent — the whole facade is the structure.
+## What it is not
+Embarrassment is universal. The pattern is disproportionate retaliation to protect image over truth.
+## Related mechanisms
+Grandiose NarcissismVulnerable NarcissismScapegoatingAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Silent Treatment — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/silent-treatment.html
+
+Silent treatment in short phrases: absence used as leverage. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/silent-treatment.txt --
+# Silent Treatment
+```
+Absence, used as leverage.
+Mechanisms, not diagnoses.
+```
+General pattern notes on silent treatment. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Silent Treatment in short phrases
+- Absence, used as leverage.
+- Silence that punishes is not peace. It is pressure.
+- The unanswered message is also a message.
+- Stonewalling starves resolution, then blames the hunger.
+- A pause to cool down ends. A punishment waits for surrender.
+- You are not being given space. You are being given terms.
+- Count what the silence is trying to buy.
+## How the mechanism works
+- Communication is withdrawn after conflict or non-compliance.
+- Anxiety in the other person becomes the negotiating tool.
+- Contact resumes when concessions are made.
+- The original issue is never addressed.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — the withheld key
+> A locked door with the key displayed through the glass. The silent treatment shows you the exit from discomfort and prices it in obedience.
+## What it is not
+Needing time to regulate, stated clearly with a return time, is not the silent treatment. Indefinite punitive absence is.
+## Related mechanisms
+HooveringBoundariesVulnerable NarcissismAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Triangulation — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/triangulation.html
+
+Triangulation in short phrases: two people, one ventriloquist. Fictional conversation and message examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/triangulation.txt --
+# Triangulation
+```
+Two people, one ventriloquist.
+Mechanisms, not diagnoses.
+```
+General pattern notes on triangulation. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Triangulation in short phrases
+- Two people, one ventriloquist.
+- Triangulation turns a conversation into a relay race of rumors.
+- The third person is not a witness. They are a weapon with a pulse.
+- 'Everyone thinks so' usually means one person said so.
+- Jealousy manufactured is loyalty farmed.
+- Direct speech starves triangulation.
+- Ask who benefits from you two not talking.
+## How the mechanism works
+- A third party is inserted between two people.
+- Messages are relayed, edited, or invented.
+- Each side reacts to a version the other never sent.
+- The triangulator becomes the indispensable interpreter.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Metaphor — the ventriloquist
+> The dummy's mouth moves, the voice comes from elsewhere. Triangulation is ventriloquism with relationships: every message arrives pre-distorted.
+## What it is not
+Introducing people, mediating openly, or quoting accurately is not triangulation. Secrecy plus distortion is.
+## Related mechanisms
+ScapegoatingGaslightingBoundariesAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## Vulnerable Narcissism — Short Phrases, Examples, Mechanism | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/vulnerable-narcissism.html
+
+Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight. Fictional examples. Mechanisms, not diagnoses.
+
+-- 2026-12-21 :: narcissism/vulnerable-narcissism.txt --
+# Vulnerable Narcissism
+```
+Status defended. Resentment archived.
+Mechanisms, not diagnoses.
+```
+General pattern notes on vulnerable narcissism. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+## Vulnerable Narcissism in short phrases
+- Status defended. Resentment archived.
+- Vulnerability resents; it does not confess.
+- The wound keeps receipts. The ego keeps score.
+- Quiet does not mean humble. Sometimes it means waiting.
+- A slight is stored until it can be spent.
+- Envy wears the mask of moral concern.
+- Fragile is not the opposite of entitled.
+## How the mechanism works
+- Self-worth is fragile and hypersensitive to evaluation.
+- Resentment accumulates where direct assertion feels dangerous.
+- Withdrawal and grievance replace open competition.
+- Shame is managed by blaming the audience for not applauding correctly.
+## Fictional conversation example
+Fictional. Any resemblance to real people is the pattern recognizing itself.
+## Fictional message example
+## Irony — the locked door
+> The door is locked, the key is hidden, and the complaint is that nobody entered. Vulnerability can be a test nobody was told they were taking.
+## What it is not
+Introversion, anxiety, or depression are not vulnerable narcissism. The marker is entitlement plus resentment, not quietness.
+## Related mechanisms
+Grandiose NarcissismShame and StatusSilent TreatmentAll narcissism pages
+▓ gelwave — recognize the dynamic, do not live inside it.
+
+## No Code in Months — Daily Life, 2026-12-22 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-no-code-in-months.html
+
+I haven't written a single line of code in months (I don't miss it). Building more, typing less: judgment, specification and verification remain; the hands go for a walk.
+
+2026-12-22 · gelwave · anonymized log. No names, no addresses, no exact numbers. Data, not diary.
+I haven't written a single line of code in months (I don't miss it).
+That sentence would have read like retirement once. It isn't. More gets built now than when every line passed through my own fingers — games, demos, this site, trackers, tools. The typing left. The building didn't.
+## What actually remained
+```
+typing code        gone      months, unmissed
+specifying         remains   saying exactly what the thing must do
+judgment           remains   knowing which output is wrong, and why
+verification       remains   testing the interaction, not the claim
+taste              remains   the part that was never syntax
+```
+Twenty-plus years around IT, fifteen on Linux, a vibe coder long before the term existed. The skill was never the keystrokes. It was knowing what a system should do, recognizing when it doesn't, and refusing to call queued work done. The machine types faster. It does not know what matters. That part stayed mine.
+## The contradiction, named
+Building more while touching code less feels like cheating only if effort is measured in characters. Measure it in decisions and the ledger balances: every shipped thing still passed a specification, a review, a test. What disappeared was transcription — the slowest, least interesting layer of the craft.
+What did not disappear: the body. Hands that no longer type all day still need use. Today: a walk, and exercise is mandatory, not negotiable, not yet done at time of writing. The hardware gets maintained or it degrades; no model ships a patch for that.
+▓ gelwave
+← Daily life
+
+## The Tip Is Not Round — Daily Life, 2026-12-22 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-the-tip-is-not-round.html
+
+End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
+
+2026-12-22 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+Today's problem was a burning tip that looked too perfect. A procedural demo rendered it rounded and clean, like a product photo. Real combustion is not clean. It craters, flakes, canoes down one side, and answers to the air around it.
+## Problems solved
+```
+frame rate        fixed     analytic math replaced the expensive path
+overlapping bands fixed     paper and ash no longer fight for the surface
+rounded tip       rebuilt   cratered, jagged rim, depth adjustable
+static burn       animated  wind, gusts, humidity and pull move the ember
+ash               modeled   grows, breaks off, accumulates in a tray
+```
+Two dioramas now run as small simulators instead of pictures: optional auto-burn on a realistic clock, occasional pulls, sparks, smoke that reacts instead of decorating. The lesson generalizes past demos. Perfection is usually the tell that a model is lying. Add the damage back and it starts telling the truth.
+## The rest of the day, as data
+```
+walk              done      photos taken, set published privately
+exercise          pending   not yet reported complete at log time
+haircut           deferred  buzzcut or wait; no money spent on it today
+taper             deviation logged, not moralized; plan unchanged
+music             queued    one genre experiment every two days,
+                            made by hand, nothing auto-posted
+```
+A complex automation chain for the music project was aborted as too complicated and replaced with a slower human loop: idea, prompt, handmade generation, review. Slower is not failure. A pipeline nobody runs produces exactly zero.
+Morning's sentence still stands: no code typed in months, none missed. But specification got sharper today — "the tip shouldn't be so rounded and perfect" is a complete bug report if the listener knows what reality looks like.
+▓ gelwave
+← Daily life
+
+# About
+
+## About | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/about.html
+
+GELWAVE started as an AI music account. Now it is everything: prompts, snippets, demos, and rebuilding a career in public.
+
+-- 2026-12-21 :: about.txt --
+# About GELWAVE
+```
+GELWAVE was supposed to be one thing.
+It refused.
+```
+Declaration, plain: I initially wanted to dedicate this account to AI music generation exclusively. One account, one output, clean borders. That was the plan.
+I decided otherwise. GELWAVE is now used for everything — prompts, Linux snippets, browser demos, games, systems, daily logs, problems solved in public — to rebuild my "career". The quotes are deliberate. What gets rebuilt here is not a title. It is proof of work, accumulated daily, where anyone can check it.
+## Why the change
+Music alone was too small a container. The same machine that makes AI music also writes code, runs Linux, builds engines, tracks habits, hunts opportunities, and solves the unglamorous problems in between. Splitting that across accounts would have been branding. Keeping it in one place is a record.
+Old-school blog rules apply: plain HTML, dated entries, no tracking, no feed-bait. Anonymous data of daily life, problems solved as GELWAVE, evidence first.
+## The operator
+Linux-native generalist. 20+ years IT, 15 years Linux. Former web designer/developer, lifelong vibe coder. Forward Deployed Engineer profile: embed with the problem, build the smallest thing that works, iterate in production.
+## Start here
+- Portfolio — case studies with live artifacts.
+- DEMO DROP — daily micro-demos.
+- Posts — daily life, snippets, prompts.
+▓ GELWAVE — started for AI music. Rebuilt for everything.
