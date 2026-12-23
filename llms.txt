@@ -1,11 +1,17 @@
 # GELWAVE
-> Portfolio, posts, about. 1985 terminal style, coded subtle.
+> Play, use, read. Greyscale, plain HTML. Full text: https://g-e-l-w-a-v-e.github.io/llms-full.txt
 
 ## Home
-- [Prompt / Snippet Garden](https://g-e-l-w-a-v-e.github.io/): AI prompts and Linux snippets. Linux-native generalist: 20+ years IT, 15 years Linux, rapid AI prototyping. Forward-deployed engineering skills, live artifacts.
+- [GELWAVE](https://g-e-l-w-a-v-e.github.io/): Playable artifacts, copyable tools, honest writing. Latest items across Play, Use, Read.
 
-## Portfolio
+## Play
+- [Play](https://g-e-l-w-a-v-e.github.io/play/): Games, DEMO DROP daily micro-demos, AI music.
+- [Games](https://g-e-l-w-a-v-e.github.io/portfolio/games.html): Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
+- [Lane 5 · Cashier Sim](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html): Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conveyor, procedural customers, manual register, career and arcade modes.
+- [Lane 5 Docs](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html): Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- [Lane 5 — The Prompt](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html): The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
 - [AI Music](https://g-e-l-w-a-v-e.github.io/portfolio/ai-music.html): GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
+- [DEMO DROP — Daily Micro-Demos](https://g-e-l-w-a-v-e.github.io/portfolio/demos/): DEMO DROP: one standalone micro-demo a day. Old-school demoscene on odd days, Gen Z on even days. Canvas, mobile-first, zero external assets.
 - [Copper Dawn — DEMO DROP #001](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html): DEMO DROP #001: Copper Dawn v2. Old-school demoscene in one HTML file — plasma, copper bars, tunnel, vectorballs, sine scroller, chiptune. Zero assets.
 - [Chrome Blob Pet — DEMO DROP #002](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-22-chrome-blob-pet.html): Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles. Drag, throw, split, feed. Saves locally. Mobile-first, zero assets.
 - [Rotozoomer '85 — DEMO DROP #003](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html): Rotozoomer '85: Chunky texture rotating and zooming forever. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets.
@@ -19,42 +25,38 @@
 - [Fireworks Raster — DEMO DROP #011](https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-31-fireworks-raster.html): Fireworks Raster: chunky pixel fireworks over a dithered skyline. Tap to launch. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
 - [Cigarette Viewer — Procedural Raymarched Demo](https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html): Raymarched cigarette in raw WebGL, one standalone HTML file, zero assets. Eight brands, seeded burn pattern (?seed=), ember, volumetric smoke, wind/gusts, PNG export. Mobile-first.
 - [Blunt Viewer — Procedural Raymarched Demo](https://g-e-l-w-a-v-e.github.io/portfolio/demos/blunt-viewer.html): Raymarched blunt bent like a tree twig in raw WebGL, one standalone HTML file, zero assets. Eight fictional leaf brands, seeded bend/burn pattern (?seed=), leaf veins, spiral seam, ember, volumetric smoke, wind/gusts, PNG export. Mobile-first, performance-tuned.
-- [DEMO DROP 30-Day Backlog](https://g-e-l-w-a-v-e.github.io/portfolio/demos/backlog.html): 30 days of DEMO DROP queued: old-school demoscene on odd days, Gen Z on even days, 2026-12-22 to 2027-01-20.
-- [DEMO DROP — Daily Micro-Demos](https://g-e-l-w-a-v-e.github.io/portfolio/demos/): DEMO DROP: one standalone micro-demo a day. Old-school demoscene on odd days, Gen Z on even days. Canvas, mobile-first, zero external assets.
-- [Games](https://g-e-l-w-a-v-e.github.io/portfolio/games.html): Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
-- [Portfolio](https://g-e-l-w-a-v-e.github.io/portfolio/): Case studies: Lane 5 cashier sim, Engine Moonshot 26, GELWAVE site, Felines growth system, Kleinanzeigen outlier hunt. Forward-deployed engineering, live artifacts.
-- [Lane 5 Docs](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html): Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
-- [Lane 5 — The Prompt](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html): The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
-- [Lane 5 · Cashier Sim](https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html): Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conveyor, procedural customers, manual register, career and arcade modes.
 
-## Posts
+## Use
+- [Use](https://g-e-l-w-a-v-e.github.io/use/): Copyable AI prompts and Linux snippets.
+- [AI Prompts](https://g-e-l-w-a-v-e.github.io/posts/prompts.html): Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
+- [Truth, Cold and Complete — AI Prompt](https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html): Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
+- [Verify Before You Ship — Vibe Coding Audit Prompt](https://g-e-l-w-a-v-e.github.io/posts/verify-before-you-ship.html): Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
+- [Deviation Report — Habit Tracking Prompt](https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html): Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
+- [Opportunity Scan — Sleeping on Nothing](https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html): Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
+- [Snippets](https://g-e-l-w-a-v-e.github.io/posts/snippets.html): Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
+- [Find What Changed — Linux Diff Snippets](https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html): Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
+- [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
+- [Vibe Coder Before AI — Snippet](https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html): Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
+
+## Read
+- [Read](https://g-e-l-w-a-v-e.github.io/read/): Daily-life logs and narcissism mechanisms.
 - [Daily life](https://g-e-l-w-a-v-e.github.io/posts/daily-life/): Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
 - [The Tip Is Not Round — Daily Life, 2026-12-22](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-the-tip-is-not-round.html): End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
 - [No Code in Months — Daily Life, 2026-12-22](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-no-code-in-months.html): I haven't written a single line of code in months (I don't miss it). Building more, typing less: judgment, specification and verification remain; the hands go for a walk.
 - [Publish Less, Verify More — Daily Life, 2026-12-21](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-21-publish-less-verify-more.html): Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
-- [Deviation Report — Habit Tracking Prompt](https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html): Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
-- [Posts](https://g-e-l-w-a-v-e.github.io/posts/): GELWAVE posts: daily life logs, Linux snippets, narcissism mechanisms, and evidence-first AI prompts. Plain HTML, dated entries, no feed-bait.
-- [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
-- [Find What Changed — Linux Diff Snippets](https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html): Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
 - [Narcissism — Short Phrases, Mechanisms, Examples](https://g-e-l-w-a-v-e.github.io/posts/narcissism.html): Narcissistic dynamics in short phrases: DARVO, gaslighting, triangulation, projection, hoovering, silent treatment, boundaries. Mechanisms, not diagnoses.
-- [Boundaries — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/boundaries.html): Boundaries in short phrases: disengagement is removing access, not defeat. Fictional examples. Mechanisms, not diagnoses.
 - [DARVO — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/darvo.html): DARVO explained in short phrases: deny, attack, reverse victim and offender. Fictional conversation and message examples. Mechanisms, not diagnoses.
-- [Evidence Standards — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/evidence-standards.html): Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate. Mechanisms, not diagnoses.
 - [Gaslighting — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/gaslighting.html): Gaslighting in short phrases: denying the record until memory negotiates. Fictional examples, clearly labeled. Mechanisms, not diagnoses.
-- [Grandiose Narcissism — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/grandiose-narcissism.html): Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel. Fictional examples. Mechanisms, not diagnoses.
-- [Hoovering — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/hoovering.html): Hoovering in short phrases: the door reopens only when control is lost. Fictional message examples. Mechanisms, not diagnoses.
+- [Triangulation — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/triangulation.html): Triangulation in short phrases: two people, one ventriloquist. Fictional conversation and message examples. Mechanisms, not diagnoses.
 - [Projection — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/projection.html): Projection in short phrases: accuse first, confess by description. Fictional examples. Mechanisms, not diagnoses.
+- [Hoovering — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/hoovering.html): Hoovering in short phrases: the door reopens only when control is lost. Fictional message examples. Mechanisms, not diagnoses.
+- [Silent Treatment — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/silent-treatment.html): Silent treatment in short phrases: absence used as leverage. Fictional examples. Mechanisms, not diagnoses.
+- [Grandiose Narcissism — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/grandiose-narcissism.html): Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel. Fictional examples. Mechanisms, not diagnoses.
+- [Vulnerable Narcissism — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/vulnerable-narcissism.html): Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight. Fictional examples. Mechanisms, not diagnoses.
 - [Scapegoating — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/scapegoating.html): Scapegoating in short phrases: group cohesion bought with one person&#x27;s reputation. Fictional examples. Mechanisms, not diagnoses.
 - [Shame and Status — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/shame-and-status.html): Shame and status in short phrases: narcissistic injury, rage, humiliation feared more than guilt. Fictional examples. Mechanisms, not diagnoses.
-- [Silent Treatment — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/silent-treatment.html): Silent treatment in short phrases: absence used as leverage. Fictional examples. Mechanisms, not diagnoses.
-- [Triangulation — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/triangulation.html): Triangulation in short phrases: two people, one ventriloquist. Fictional conversation and message examples. Mechanisms, not diagnoses.
-- [Vulnerable Narcissism — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/vulnerable-narcissism.html): Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight. Fictional examples. Mechanisms, not diagnoses.
-- [Opportunity Scan — Sleeping on Nothing](https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html): Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
-- [AI Prompts](https://g-e-l-w-a-v-e.github.io/posts/prompts.html): Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
-- [Snippets](https://g-e-l-w-a-v-e.github.io/posts/snippets.html): Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
-- [Truth, Cold and Complete — AI Prompt](https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html): Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
-- [Verify Before You Ship — Vibe Coding Audit Prompt](https://g-e-l-w-a-v-e.github.io/posts/verify-before-you-ship.html): Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
-- [Vibe Coder Before AI — Snippet](https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html): Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
+- [Boundaries — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/boundaries.html): Boundaries in short phrases: disengagement is removing access, not defeat. Fictional examples. Mechanisms, not diagnoses.
+- [Evidence Standards — Short Phrases, Examples, Mechanism](https://g-e-l-w-a-v-e.github.io/posts/narcissism/evidence-standards.html): Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate. Mechanisms, not diagnoses.
 
 ## About
 - [About](https://g-e-l-w-a-v-e.github.io/about.html): GELWAVE started as an AI music account. Now it is everything: prompts, snippets, demos, and rebuilding a career in public.
