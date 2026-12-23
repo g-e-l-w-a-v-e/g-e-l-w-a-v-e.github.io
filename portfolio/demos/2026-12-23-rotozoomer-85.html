@@ -1,42 +1,124 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rotozoomer '85 — DEMO DROP #003 | GELWAVE</title><meta name="description" content="Rotozoomer '85: Chunky texture rotating and zooming forever. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html">
-
+<title>Rotozoomer '85 — DEMO DROP #003 | GELWAVE</title><meta name="description" content="Rotozoomer '85: pinch, wheel and drag through morphing procedural textures. Deep zoom hides something. Standalone canvas demo, seeded (?seed=), mobile-first, zero external assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html">
 <style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#0a0a14;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
-#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#7df9ff}
+#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.9;margin-top:3px;max-width:72vw}#ui a{color:#7df9ff;pointer-events:auto}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
-body.hide #ui{display:none}body.hide #bar{display:block;pointer-events:none}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);opacity:.6;pointer-events:auto}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Rotozoomer '85","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Rotozoomer &#x27;85 — DEMO DROP #003 | GELWAVE"><meta property="og:description" content="Rotozoomer &#x27;85: Chunky texture rotating and zooming forever. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Rotozoomer &#x27;85 — DEMO DROP #003 | GELWAVE"><meta name="twitter:description" content="Rotozoomer &#x27;85: Chunky texture rotating and zooming forever. Drag to steer. Standalone canvas demo, seeded reproducible (?seed=), mobile-first, zero external assets."></head><body>
-<canvas id="c" role="img" aria-label="Rotozoomer '85 — DEMO DROP #003 interactive canvas demo"></canvas><div id="ui"><div><h1>▓ Rotozoomer '85</h1><p>Chunky texture rotating and zooming forever. Drag to steer.</p></div><div><a href="./">DEMOS</a></div></div>
-<div id="bar"><button id="act">REVERSE</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
+body.hide #ui{display:none}body.hide #bar{display:block;pointer-events:none}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);opacity:.6;pointer-events:auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Rotozoomer '85","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#0b0e11"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Rotozoomer '85 — DEMO DROP #003 | GELWAVE"><meta property="og:description" content="Pinch, wheel and drag through morphing procedural textures. Deep zoom hides something."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-23-rotozoomer-85.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Rotozoomer '85 — DEMO DROP #003 | GELWAVE"><meta name="twitter:description" content="Pinch, wheel and drag through morphing procedural textures. Deep zoom hides something."></head><body>
+<canvas id="c" role="img" aria-label="Rotozoomer '85 interactive canvas demo"></canvas>
+<div id="ui"><div><h1>▓ Rotozoomer '85</h1><p>Pinch / wheel zoom · drag steer · double-tap pulse · tap ripple. Zoom deep.</p></div><div><a href="./">DEMOS</a></div></div>
+<div id="bar"><button id="act">SURPRISE</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
 <script>
-"use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
-function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',fit);fit();
-const DEFSEED=2301;let seed=(+new URLSearchParams(location.search).get('seed'))||DEFSEED;
-function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+"use strict";
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W=innerWidth,H=innerHeight;
+function fit(){W=innerWidth;H=innerHeight;cv.width=W;cv.height=H}
+addEventListener('resize',fit);fit();
+const q=new URLSearchParams(location.search);
+let seed=(+q.get('seed'))||2301;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let R=rng(seed);document.getElementById('sv').textContent=seed;
-const P={x:W/2,y:H/2,down:false,px:W/2,py:H/2,vx:0,vy:0};
-cv.addEventListener('pointerdown',e=>{P.down=true;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY;tap&&tap(e)});
-cv.addEventListener('pointermove',e=>{P.vx=e.clientX-P.x;P.vy=e.clientY-P.y;P.px=P.x;P.py=P.y;P.x=e.clientX;P.y=e.clientY});
-addEventListener('pointerup',()=>P.down=false);addEventListener('pointercancel',()=>P.down=false);
-let paused=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused=false;
 document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE'};
 document.getElementById('hide').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.textContent=h?'SHOW UI':'HIDE UI';e.target.setAttribute('aria-pressed',h)};
-document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init&&init()};
-document.getElementById('act').onclick=()=>action&&action();
-addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.getElementById('hide').click();if(e.key==' '&&!/BUTTON|INPUT/.test((e.target&&e.target.tagName)||'')){e.preventDefault();document.getElementById('pause').click()}});
-let tap=null,action=null,init=null;const T0=performance.now();
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')document.getElementById('hide').click();if(e.key===' '&&!/BUTTON/.test(e.target.tagName||'')){e.preventDefault();document.getElementById('pause').click()}if(e.key==='+'||e.key==='=')zoomVel+=2.2;if(e.key==='-')zoomVel-=2.2});
 
-let tex=document.createElement('canvas');tex.width=tex.height=128;let dir=1,spd=.35;
-init=()=>{let c=tex.getContext('2d');for(let j=0;j<8;j++)for(let i=0;i<8;i++){c.fillStyle=(i+j)%2?'#002b36':'#2aa198';c.fillRect(i*16,j*16,16,16)}c.fillStyle='#ffcf3f';c.font='900 34px monospace';c.textAlign='center';c.fillText('G85',64,74);c.strokeStyle='#d33682';c.lineWidth=5;c.strokeRect(4,4,120,120);for(let i=0;i<40;i++){c.fillStyle=`hsl(${R()*360},90%,65%)`;c.fillRect(R()*128,R()*128,4,4)}};
-action=()=>dir*=-1;
-function frame(t){let s=3,iw=Math.ceil(W/s),ih=Math.ceil(H/s);let img=x.createImageData(iw,ih),d=img.data,td=tex.getContext('2d').getImageData(0,0,128,128).data;
-let a=t*.45*dir+(P.x-W/2)*.0015,z=.012+Math.abs(Math.sin(t*.5))*.05,ca=Math.cos(a)*z,sa=Math.sin(a)*z;
-for(let j=0;j<ih;j++)for(let i=0;i<iw;i++){let u=((i-iw/2)*ca-(j-ih/2)*sa+64+t*18)&127,v=((i-iw/2)*sa+(j-ih/2)*ca+64)&127;let si=((v|0)*128+(u|0))*4,di=(j*iw+i)*4;d[di]=td[si];d[di+1]=td[si+1];d[di+2]=td[si+2];d[di+3]=255}
-let off=document.createElement('canvas');off.width=iw;off.height=ih;off.getContext('2d').putImageData(img,0,0);x.imageSmoothingEnabled=false;x.drawImage(off,0,0,W,H);
-x.fillStyle='rgba(0,0,0,.25)';for(let y=0;y<H;y+=4)x.fillRect(0,y,W,1);
-x.fillStyle='#ffcf3f';x.font='900 22px monospace';x.textAlign='center';x.fillText("ROTOZOOMER '85",W/2,86)}
+// ---- procedural textures (256, tileable-ish) ----
+const TS=256,texes=[],texData=[];
+function mkTex(fn){const c=document.createElement('canvas');c.width=c.height=TS;fn(c.getContext('2d'));texes.push(c);texData.push(c.getContext('2d').getImageData(0,0,TS,TS).data)}
+function buildTexes(){texes.length=texData.length=0;R=rng(seed);
+ mkTex(c=>{for(let j=0;j<8;j++)for(let i=0;i<8;i++){c.fillStyle=(i+j)%2?'#002b36':'#2aa198';c.fillRect(i*32,j*32,32,32)}c.fillStyle='#ffcf3f';c.font='900 64px monospace';c.textAlign='center';c.fillText('G85',128,148);c.strokeStyle='#d33682';c.lineWidth=8;c.strokeRect(6,6,244,244)});
+ mkTex(c=>{c.fillStyle='#0b0e2a';c.fillRect(0,0,TS,TS);c.textAlign='center';for(let r=0;r<4;r++){c.fillStyle=['#7df9ff','#ff2e88','#ffcf3f','#7CFC00'][r];c.font='900 44px monospace';c.fillText('GELWAVE',128,58+r*62)}for(let i=0;i<90;i++){c.fillStyle=`hsl(${R()*360},95%,70%)`;c.fillRect(R()*TS,R()*TS,5,5)}});
+ mkTex(c=>{const im=c.createImageData(TS,TS),d=im.data;for(let j=0;j<TS;j++)for(let i=0;i<TS;i++){const v=Math.sin(i*.09)+Math.sin(j*.11)+Math.sin((i+j)*.05)+Math.sin(Math.hypot(i-128,j-128)*.09);const k=(j*TS+i)*4;d[k]=128+127*Math.sin(v*1.7);d[k+1]=128+127*Math.sin(v*1.7+2.1);d[k+2]=128+127*Math.sin(v*1.7+4.2);d[k+3]=255}c.putImageData(im,0,0)});
+ mkTex(c=>{for(let r=180;r>0;r-=16){c.fillStyle=`hsl(${(r*2.2)%360},90%,${28+(r/16%2)*26}%)`;c.beginPath();c.arc(128,128,r,0,7);c.fill()}c.fillStyle='#fff';c.font='900 40px monospace';c.textAlign='center';c.fillText('1985',128,142)});
+ mkTex(c=>{c.fillStyle='#160a2e';c.fillRect(0,0,TS,TS);const spr=['..XX..XX..','.XXXXXXXX.','XX.XXXX.XX','XXXXXXXXXX','..XXXXXX..','.XX.XX.XX.','XX......XX'];for(let gy=0;gy<2;gy++)for(let gx=0;gx<2;gx++)spr.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='X'){c.fillStyle=(gx+gy)%2?'#ff2e88':'#7df9ff';c.fillRect(gx*128+14+i*10,gy*128+22+j*12,10,12)}}))});
+ mkTex(c=>{for(let j=0;j<TS;j++){c.fillStyle=`hsl(${(j*1.4)%360},92%,${22+34*Math.abs(Math.sin(j*.12))}%)`;c.fillRect(0,j,TS,1)}c.fillStyle='rgba(0,0,0,.85)';c.font='900 92px monospace';c.textAlign='center';c.fillText('85',128,168)});
+ // deep-zoom secret: nested face + 1985
+ mkTex(c=>{c.fillStyle='#050510';c.fillRect(0,0,TS,TS);for(let r=124;r>8;r-=14){c.strokeStyle=`hsl(${r*3%360},95%,65%)`;c.lineWidth=5;c.strokeRect(128-r,128-r,r*2,r*2)}c.fillStyle='#ffcf3f';c.beginPath();c.arc(92,104,17,0,7);c.arc(164,104,17,0,7);c.fill();c.strokeStyle='#ff2e88';c.lineWidth=9;c.beginPath();c.arc(128,138,52,.25,Math.PI-.25);c.stroke();c.fillStyle='#fff';c.font='900 34px monospace';c.textAlign='center';c.fillText('1985',128,238)});
+}
+buildTexes();
 
-init&&init();(function loop(n){requestAnimationFrame(loop);if(paused)return;frame((n-T0)/1000*(RM?.35:1))})(T0);
+// ---- state ----
+let logZoom=0,zoomVel=0,angle=0,angVel=.32,dir=1,cx=0,cy=0,texIdx=0,texBlend=0,nextTex=1,texTimer=0;
+let glitch=0,glitchTimer=5+Math.random()*5,burst=0,pulse=0,deep=false;
+const ripples=[];
+const ptrs=new Map();let pinchD=0,lastTap=0,lastTapX=0,lastTapY=0,dragMoved=0;
+function surprise(){nextTex=(texIdx+1+Math.floor(Math.random()*(texes.length-2)))%(texes.length-1);texBlend=Math.max(texBlend,.001);burst=1;glitch=Math.max(glitch,.35)}
+document.getElementById('act').onclick=surprise;
+document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);buildTexes();surprise()};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});dragMoved=0;
+ if(ptrs.size===2){const p=[...ptrs.values()];pinchD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
+ const now=performance.now();
+ if(now-lastTap<320&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<60){ // double-tap
+   if(logZoom>1.6){zoomVel=-6;pulse=1}else{zoomVel+=5.5;pulse=1;burst=Math.max(burst,.6)} lastTap=0;
+ }else{lastTap=now;lastTapX=e.clientX;lastTapY=e.clientY;ripples.push({x:e.clientX,y:e.clientY,r:6,a:.9})}});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;dragMoved+=Math.abs(dx)+Math.abs(dy);
+ if(ptrs.size===2){const v=[...ptrs.values()];const d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);if(pinchD>0){const dz=Math.log(d/pinchD);logZoom+=dz*1.6;zoomVel=dz*22}pinchD=d}
+ else if(ptrs.size===1){angVel+=dx*.00045;cx-=dx*.9;cy-=dy*.9;zoomVel+=dy*.0012}});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinchD=0};
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomVel+=-Math.sign(e.deltaY)*1.9;burst=Math.max(burst,.25)},{passive:false});
+cv.addEventListener('dblclick',e=>e.preventDefault());
+
+// ---- render: low-res buffer, adaptive pixel size ----
+let px=3,off=document.createElement('canvas'),img=null,iw=0,ih=0,emaMs=16;
+function frame(t,dt){
+ // physics
+ zoomVel*=Math.pow(.12,dt);logZoom+=zoomVel*dt;
+ logZoom=Math.max(-2.4,Math.min(3.4,logZoom));
+ if(logZoom<=-2.4||logZoom>=3.4)zoomVel*=.4;
+ angVel+=(.32*dir-angVel)*dt*.35;angle+=angVel*dt*(1+burst*2.2);
+ burst*=Math.pow(.25,dt);pulse*=Math.pow(.08,dt);glitch*=Math.pow(.02,dt);
+ texTimer+=dt;if(texTimer>7&&texBlend===0){texTimer=0;surprise()}
+ if(texBlend>0){texBlend+=dt*1.4;if(texBlend>=1){texIdx=nextTex;texBlend=0}}
+ glitchTimer-=dt;if(glitchTimer<0){glitchTimer=5+Math.random()*7;glitch=.8;if(Math.random()<.4)burst=1}
+ deep=logZoom>1.55;
+ const bass=1+.05*Math.sin(t*Math.PI*2*2.2)*(1+burst);
+ const zoom=Math.exp(logZoom)*bass*(1+pulse*.35);
+ const z=1.15/zoom; // texels per buffer px; zoom 1 ≈ one full tile across
+ const ca=Math.cos(angle)*z,sa=Math.sin(angle)*z;
+ const niw=Math.max(60,Math.ceil(W/px)),nih=Math.max(60,Math.ceil(H/px));
+ if(niw!==iw||nih!==ih){iw=niw;ih=nih;off.width=iw;off.height=ih;img=off.getContext('2d').createImageData(iw,ih)}
+ const d=img.data;
+ const A=deep?texData[texes.length-1]:texData[texIdx],B=texData[nextTex],bl=deep?0:texBlend;
+ const ox=cx+t*14*(1+burst*3),oy=cy+Math.sin(t*.4)*20;
+ const wob=ripples.length?1:0;
+ for(let j=0;j<ih;j++){const jj=j-ih/2;
+  for(let i=0;i<iw;i++){const ii=i-iw/2;
+   let u=(ii*ca-jj*sa+128+ox),v=(ii*sa+jj*ca+128+oy);
+   if(wob){const sx=i*px,sy=j*px;for(const r of ripples){const dd=Math.hypot(sx-r.x,sy-r.y)-r.r;const w=Math.exp(-dd*dd/900)*r.a;u+=w*14;v+=w*9}}
+   const uu=((u|0)&255),vv=((v|0)&255),si=(vv*TS+uu)*4,di=(j*iw+i)*4;
+   if(bl>0){d[di]=A[si]+(B[si]-A[si])*bl;d[di+1]=A[si+1]+(B[si+1]-A[si+1])*bl;d[di+2]=A[si+2]+(B[si+2]-A[si+2])*bl}
+   else{d[di]=A[si];d[di+1]=A[si+1];d[di+2]=A[si+2]}
+   d[di+3]=255}}
+ off.getContext('2d').putImageData(img,0,0);
+ x.imageSmoothingEnabled=false;
+ if(glitch>.12){ // slice burst
+   const slices=7;for(let s=0;s<slices;s++){const y0=H*s/slices,hh=H/slices+2,offx=(Math.random()-.5)*90*glitch;
+     x.drawImage(off,0,ih*s/slices,iw,ih/slices+1,offx,y0,W,hh)}
+   x.fillStyle=`hsla(${Math.random()*360},100%,60%,${.16*glitch})`;x.fillRect(0,Math.random()*H,W,3+Math.random()*22*glitch);
+ }else x.drawImage(off,0,0,W,H);
+ // palette wash, cycling
+ x.globalCompositeOperation='overlay';x.fillStyle=`hsla(${(t*36)%360},90%,55%,.20)`;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+ // scanlines + vignette
+ x.fillStyle='rgba(0,0,0,.22)';for(let y=0;y<H;y+=4)x.fillRect(0,y,W,1);
+ const g=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ // ripples
+ for(let i=ripples.length-1;i>=0;i--){const r=ripples[i];r.r+=dt*420;r.a-=dt*1.5;if(r.a<=0){ripples.splice(i,1);continue}
+   x.strokeStyle=`rgba(125,249,255,${r.a})`;x.lineWidth=3;x.beginPath();x.arc(r.x,r.y,r.r,0,7);x.stroke()}
+ x.fillStyle='#ffcf3f';x.font='900 22px monospace';x.textAlign='center';x.shadowColor='#000';x.shadowBlur=6;
+ x.fillText(deep?"YOU FOUND 1985":"ROTOZOOMER '85",W/2,86);x.shadowBlur=0;
+ x.font='700 12px monospace';x.fillStyle='rgba(255,255,255,.85)';
+ x.fillText('zoom '+zoom.toFixed(2)+'×',W/2,H-64);
+}
+let last=performance.now(),simT=0;
+(function loop(n){requestAnimationFrame(loop);const dtRaw=Math.min(.05,(n-last)/1000);last=n;if(paused)return;
+ const dt=dtRaw*(RM?.4:1);simT+=dt;
+ const t0=performance.now();frame(simT,dt);const ms=performance.now()-t0;emaMs=emaMs*.92+ms*.08;
+ if(emaMs>15&&px<6)px+=.5;else if(emaMs<7&&px>2.2)px-=.25;
+})(last);
+window.__rz={get logZoom(){return logZoom},get angle(){return angle},get texIdx(){return texIdx},get deep(){return deep},get px(){return px},get emaMs(){return emaMs},surprise};
 </script></body></html>
