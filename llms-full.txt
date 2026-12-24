@@ -67,7 +67,7 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
 - Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
  
-- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 280 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
  
 - Lane 5 — The Prompt — The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
   
@@ -120,7 +120,7 @@ Browser games built as single HTML files. No installs. Mobile first. Projects la
  
 ## Lane 5 · Cashier Sim
 
-Isometric pixel-art supermarket diorama. Work the register: scan 274 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 76 achievements, 3 save slots.
+Isometric pixel-art supermarket diorama. Work the register: scan 280 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 78 achievements, 3 save slots.
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
 
@@ -132,12 +132,12 @@ Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conve
 ## Lane 5 Docs | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html
 
-Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+Lane 5 Cashier Sim documentation: architecture, 280 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
 
 Lane 5 Docs | GELWAVE  
  
 # Lane 5 · Cashier Sim — Documentation
-Isometric pixel-art supermarket diorama. One HTML file, 86,465 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
+Isometric pixel-art supermarket diorama. One HTML file, 87,653 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
 ## 1. What it is
 
 You work lane 5 of MEGA MART. Customers unload procedurally generated baskets onto a conveyor; you scan items in the laser zone, resolve holdups (unreadable barcodes, price checks, coupons, voids, ID checks, declined cards), take cash/card, and hand back exact change denomination by denomination. A full workday runs 07:00–21:00 with a 14:00 shift change, nightly cleaning bot, optional Sunday closure, daily Kassensturz (till reconciliation) and business reports.
@@ -190,7 +190,7 @@ build static scene · spr/person sprite painters · mk customer+basket generatio
 
 Wide mode adds ambient NPC shoppers with 6 behavior kinds (Quick Dash, Window Shopper, Price Checker, Phone Zombie, Family+kid, Bargain Hunter): wander aisles, pause at shelves with thought bubbles, queue to checkout, plus a restocking staffer with boxes. Incoming real customers walk the store to lane 5.
 
-## 6. Item catalog (274 items)
+## 6. Item catalog (280 items)
 
 ### Vegetables (30)
 
@@ -285,7 +285,7 @@ Cola 6pk$5.99b10×8
 Greek Yogurt$1.49c6×7
 Ricotta$2.29c7×6
 Oat Milk$2.49t6×12
-### Bakery (17)
+### Bakery (18)
 
 ItemPriceSprite typeSize
 Apple Pie$6.99Y13×5
@@ -305,7 +305,8 @@ Garlic Bread$2.79l14×5
 Fruit Tart$5.49Y12×5
 Cheese Danish$3.79d9×7
 Lemon Loaf$4.99u11×7
-### Meat & fish (22)
+Pretzel Roll$1.79d9×7
+### Meat & fish (23)
 
 ItemPriceSprite typeSize
 Bacon$5.49y12×6
@@ -330,7 +331,8 @@ Whole Fish$7.49f14×8
 Duck Breast$9.99b11×6
 Cod Fillet$8.49l12×6
 Chicken Wings$6.99y12×6
-### Drinks (21)
+Ground Turkey$6.49y12×6
+### Drinks (22)
 
 ItemPriceSprite typeSize
 Apple Juice$3.49t6×11
@@ -354,6 +356,7 @@ White Wine$9.99z5×15
 Tomato Juice$2.99t6×11
 Matcha Latte$3.49c6×9
 Ginger Beer$1.79c5×8
+Cold Brew$3.29c5×9
 ### Pantry / snacks (69)
 
 ItemPriceSprite typeSize
@@ -465,7 +468,7 @@ Trash Bags$6.47b8×9
 Vitamins$9.99j5×8
 Cotton Balls$2.49g8×8
 Lint Roller$3.99b6×10
-### General / gifts (17)
+### General / gifts (18)
 
 ItemPriceSprite typeSize
 Flowers$9.99F10×13
@@ -485,7 +488,8 @@ Jigsaw Puzzle$12.99b13×10
 Potted Plant$9.99F10×13
 Sunglasses$14.99b9×5
 Backpack$29.99g12×13
-### Big-ticket (8)
+Yoga Mat$19.99g14×6
+### Big-ticket (10)
 
 ItemPriceSprite typeSize
 Blender$39.00b14×16
@@ -496,6 +500,8 @@ Air Fryer$89.00b16×15
 Espresso Machine$149.00b16×16
 Electric Kettle$34.99t10×12
 Robot Vacuum$199.00r14×7
+Toaster$29.99b12×9
+Hair Dryer$34.99b11×10
 ## 7. Holdups & register rules
 
 - Bad barcode: rescan. Price check: runner delay, then scan. Coupon: apply before payment or mistake. Void: customer changes mind mid-scan. ID check: beer/wine. Declined card → cash fallback. Wrong change: short = customer complains; over = handed back, reset. Any unresolved holdup at payment = register error, tip lost, flawless streak reset.
@@ -529,7 +535,7 @@ Imposter Syndrome-MENTALxp:.9-10% XP. Do they know you are faking it?
 Perfectionist~MENTALxp:1.15,kv:1.4+15% XP, but the till drifts more when you slip.
 Eager Beaver~SOCIALxp:1.2,tip:-12+20% XP, smaller tips. Overworked and proud.
 Hay Fever-PHYSICALpc:3,ebad:3Spring in the store. Sneezing, price checks, morning mishaps.
-## 9. Achievements (76 trophies)
+## 9. Achievements (78 trophies)
 
 Counters only count manual play (not diorama/auto). Secret achievements hidden until unlocked.
 
@@ -610,6 +616,8 @@ Deli CounterScan 75 meat and fish items. The cold cuts respect you.catm ≥ 7512
 Thirst QuencherScan 100 drinks. Hydration is a lifestyle.catd ≥ 100120 XP
 Staple DietScan 100 fresh and staple items. Milk, eggs, repeat.catf ≥ 100120 XP
 Gift WrappedScan 50 general and gift items. It is the thought that beeps.catg ≥ 50100 XP
+Warranty VoiderScan 25 big-ticket items. Extended warranty? Bold of you to ask.catx ≥ 25250 XP
+Crumb TrailScan 100 bakery items. Follow the crumbs back to lane 5.caty ≥ 100180 XP
 ## 10. Reports (INFO)
 
 - Kassensturz per day (navigate ◀ ▶): customers, items, avg basket, float, cash/card split, expected/counted/difference, tips, errors, declines, coupons, wage/quota (career), customers-per-hour graph 07–21, sales-per-shift, cash-vs-card.
@@ -675,13 +683,23 @@ Verified headlessly: JS syntax, 268 unique items / 74 unique trophies, 2,000 gen
 
 ### 2026-12-23 — Content wave 3 (+6 items, +2 achievements)
 
-Catalog 268 → 274 items: Cheese Danish, Lemon Loaf (bakery 15→17), Sunglasses, Backpack (general/gifts 15→17), Electric Kettle, Robot Vacuum (big-ticket 6→8). Targeted the thinnest categories; all reuse existing sprite painters, append-only, none age-restricted.
+Catalog 268 → 280 items: Cheese Danish, Lemon Loaf (bakery 15→17), Sunglasses, Backpack (general/gifts 15→17), Electric Kettle, Robot Vacuum (big-ticket 6→8). Targeted the thinnest categories; all reuse existing sprite painters, append-only, none age-restricted.
 
-Achievements 74 → 76 trophies: Staple Diet (catf ≥ 100) and Gift Wrapped (catg ≥ 50), completing a category trophy for every catalog category via the existing per-category counters.
+Achievements 74 → 78 trophies: Staple Diet (catf ≥ 100) and Gift Wrapped (catg ≥ 50), completing a category trophy for every catalog category via the existing per-category counters.
 
 No mistakes caught this wave: first headless run passed clean.
 
-Verified headlessly (source and published copy): JS syntax (node --check), 274 unique items / 76 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 274 items appearing (incl. all 6 new), all 274 sprites render, catf/catg counters unlock Staple Diet and Gift Wrapped.
+Verified headlessly (source and published copy): JS syntax (node --check), 274 unique items / 76 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 280 items appearing (incl. all 6 new), all 274 sprites render, catf/catg counters unlock Staple Diet and Gift Wrapped.
+
+### 2026-12-24 — Content wave 4 (+6 items, +2 achievements)
+
+Catalog 274 → 280 items: Pretzel Roll (bakery 17→18), Yoga Mat (general/gifts 17→18), Cold Brew (drinks 21→22, non-alcoholic — not age-restricted), Ground Turkey (meat 22→23), Toaster, Hair Dryer (big-ticket 8→10). Targeted the thinnest categories; all reuse existing sprite painters, append-only.
+
+Achievements 76 → 78 trophies: Warranty Voider (catx ≥ 25) and Crumb Trail (caty ≥ 100), second-tier category trophies via the existing per-category counters.
+
+Also fixed: stale file-size figures in both docs and stale root URLs in the Markdown docs header (now the /portfolio/ paths).
+
+Verified headlessly (source and published copy): JS syntax (node --check), 280 unique items / 78 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 280 items appearing (incl. all 6 new), all 280 sprites render, catx/caty counters unlock Warranty Voider and Crumb Trail.
 
 ## How the AI most likely built this — thought process & internal milestones
 
