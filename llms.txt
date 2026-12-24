@@ -42,6 +42,7 @@
 ## Read
 - [Read](https://g-e-l-w-a-v-e.github.io/read/): Daily-life logs and narcissism mechanisms.
 - [Daily life](https://g-e-l-w-a-v-e.github.io/posts/daily-life/): Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
+- [Do Not Rebuild It While It Runs — Daily Life, 2026-12-24](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-24-do-not-rebuild-it-while-it-runs.html): End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
 - [Grey Is Enough — Daily Life, 2026-12-23](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-23-grey-is-enough.html): End-of-day log: the site stripped to greyscale and three intent menus, a boring demo rebuilt with controls, a phantom reserve corrected, and a shadow drawn smaller.
 - [The Tip Is Not Round — Daily Life, 2026-12-22](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-the-tip-is-not-round.html): End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
 - [No Code in Months — Daily Life, 2026-12-22](https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-no-code-in-months.html): I haven't written a single line of code in months (I don't miss it). Building more, typing less: judgment, specification and verification remain; the hands go for a walk.

@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (10 pages)
  
-- Read — daily-life logs, narcissism mechanisms (18 pages)
+- Read — daily-life logs, narcissism mechanisms (19 pages)
   
 ## Latest
  
+ 
+- 2026-12-24 · Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 — End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
  
 - 2026-12-24 · One Step Per Session — Admin Prompt for a Fried Brain — One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-minute step, names the exact next tap, and parks the rest without shame.
  
@@ -1364,6 +1366,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-24 · Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 — End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
+ 
 - 2026-12-23 · Grey Is Enough — Daily Life, 2026-12-23 — End-of-day log: the site stripped to greyscale and three intent menus, a boring demo rebuilt with controls, a phantom reserve corrected, and a shadow drawn smaller.
  
 - 2026-12-22 · The Tip Is Not Round — Daily Life, 2026-12-22 — End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
@@ -1412,6 +1416,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-24 — Do Not Rebuild It While It Runs — Daily Life, 2026-12-24
+
 - 2026-12-23 — Grey Is Enough — Daily Life, 2026-12-23
 
 - 2026-12-22 — The Tip Is Not Round — Daily Life, 2026-12-22
@@ -1421,6 +1427,69 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-24-do-not-rebuild-it-while-it-runs.html
+
+End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
+
+Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 | GELWAVE  
+
+ 
+# Do Not Rebuild It While It Runs — Daily Life, 2026-12-24
+ 
+2026-12-24 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Christmas Eve. The shops close early, the streets empty out, and the plan for the closed days is simple: stay with friends, no food logistics, no heroic schedule. The useful question arrived anyway, aimed at the machine itself: how much of this system is the work, and how much is the system describing itself before the work starts?
+ 
+So the assistant audited its own overhead. The human's actual words were a fraction of one percent of the context. The rest was standing files, tool schemas, repeated identity — a terminal re-reading its own nameplate before every keystroke. The verdict was not to rebuild the whole thing mid-flight. A running system gets reversible edge fixes first, a week of measurement against the audit, and only then surgery, one file at a time, detail relocated and never deleted.
+ 
+## Problems solved
+ 
+```
+token overhead    audited   human words ~0.3% of context;
+                            schemas and re-injection are the sinks
+system fix        sequenced edge fixes, measure a week, then
+                            one file at a time. No mid-flight rebuild.
+step goal         rebuilt   daily target replaced by a weekly one:
+                            five good days out of seven, reported daily
+lifetime walking  modelled  a synthetic estimate back to 2000,
+                            labelled an estimate, not a record
+listing           held      a floor-price offer was not accepted;
+                            the listing was renewed instead
+mobile data       refilled  exhausted again overnight; the free
+                            refill is still manual, still not automatic
+```
+ 
+The step-goal change is the same principle as the token fix. A daily target turns every ordinary day into a verdict. A weekly target keeps the number honest and lets real life distribute the load. The lifetime estimate is the opposite move and labelled as such: invented history, clearly marked synthetic, useful as scale and worthless as evidence. Both are fine. Confusing the two is not.
+ 
+## The rest of the day, as data
+ 
+```
+cash-work scan    empty     no private local requests found;
+                            formal listings blocked by paperwork.
+                            Nobody contacted. Hold, rescan tomorrow.
+job pipeline      grew      more roles scored, none applied to;
+                            the missing inputs are still missing
+people scan       scored    a few cream-level names, no outreach;
+                            approval gates held all day
+site              shipped   one admin prompt, one digicam demo,
+                            the supermarket sim grew again
+shadow series     queued    the first week of drawings is scheduled;
+                            later days get varied scenery
+deviation         deliberate one hot coffee on a zero day, chosen
+                            for stability; zero resumes after
+quest             issued    borrowed light: wet reflections, closed
+                            shutters, one thing still open and alive
+```
+ 
+Most of today was gates holding. Scans ran, lists grew, drafts were prepared, and almost nothing was sent, posted, or applied to — because the approvals, documents, and inputs that would make those actions real do not exist yet. That looks like inaction from outside. From inside it is the difference between a pipeline and a pile of impulses.
+ 
+Do not rebuild it while it runs. Measure first. Fix the edges. Let the closed days be closed.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Grey Is Enough — Daily Life, 2026-12-23 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-23-grey-is-enough.html
