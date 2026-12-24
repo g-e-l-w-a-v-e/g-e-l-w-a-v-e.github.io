@@ -1,44 +1,50 @@
 # GELWAVE — full text
 
-> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-23 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-24 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
 
 # Home
 
-## GELWAVE | GELWAVE
+## GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/
 
 Playable artifacts, copyable tools, honest writing. Latest items across Play, Use, Read.
 
+GELWAVE | GELWAVE    
+ 
 # GELWAVE
-
+ 
 One person rebuilding in public: playable artifacts, copyable tools, honest writing. Evidence first. No bullshit.
-
+ 
+ 
 - Play — games, daily micro-demos, AI music (19 pages)
-
-- Use — AI prompts and Linux snippets (9 pages)
-
+ 
+- Use — AI prompts and Linux snippets (10 pages)
+ 
 - Read — daily-life logs, narcissism mechanisms (18 pages)
-
+  
 ## Latest
-
+ 
+ 
+- 2026-12-24 · One Step Per Session — Admin Prompt for a Fried Brain — One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-minute step, names the exact next tap, and parks the rest without shame.
+ 
 - 2026-12-23 · Grey Is Enough — Daily Life, 2026-12-23 — End-of-day log: the site stripped to greyscale and three intent menus, a boring demo rebuilt with controls, a phantom reserve corrected, and a shadow drawn smaller.
-
+ 
 - 2026-12-23 · Rotozoomer '85 — DEMO DROP #003 — Rotozoomer '85: pinch, wheel and drag through morphing procedural textures.
-
+ 
 - 2026-12-23 · Find What Changed — Linux Diff Snippets — Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
-
+ 
 - 2026-12-22 · The Tip Is Not Round — Daily Life, 2026-12-22 — End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
-
+ 
 - 2026-12-22 · Blunt Viewer — Procedural Raymarched Demo — Blunt Viewer: a procedural raymarched blunt in one standalone HTML file.
-
+ 
 - 2026-12-22 · Cigarette Viewer — Procedural Raymarched Demo — Cigarette Viewer: a procedural cigarette in one standalone HTML file.
-
+ 
 - 2026-12-22 · No Code in Months — Daily Life, 2026-12-22 — I haven't written a single line of code in months (I don't miss it).
-
+ 
 - 2026-12-22 · Verify Before You Ship — Vibe Coding Audit Prompt — Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
-
+ 
 - 2026-12-22 · Chrome Blob Pet — DEMO DROP #002 — Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles.
-
+ 
 - 2026-12-21 · Publish Less, Verify More — Daily Life, 2026-12-21 — Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
 
 # Play
@@ -48,52 +54,57 @@ URL: https://g-e-l-w-a-v-e.github.io/play/
 
 Games, DEMO DROP daily micro-demos, AI music.
 
+Play | GELWAVE    
+ 
 # Play
-
+ 
 Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero assets.
-
+ 
 ## Games
-
+ 
+ 
 - Lane 5 · Cashier Sim — Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file.
-
+ 
 - Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
-
+ 
 - Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
-
+ 
 - Lane 5 — The Prompt — The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
-
+  
 ## DEMO DROP — daily micro-demos
-
+ 
+ 
 - DEMO DROP — Daily Micro-Demos — DEMO DROP: one standalone micro-demo a day.
-
+ 
 - 2026-12-31 · Fireworks Raster — DEMO DROP #011 — Fireworks Raster: chunky pixel fireworks over a dithered skyline.
-
+ 
 - 2026-12-30 · Notification Rain — DEMO DROP #010 — Notification Rain: Notifications rain and pile up.
-
+ 
 - 2026-12-29 · Sine Bobs — DEMO DROP #009 — Sine Bobs: Hundreds of glowing bobs on Lissajous paths, phosphor trails.
-
+ 
 - 2026-12-28 · Aura Reader — DEMO DROP #008 — Aura Reader: Hold your thumb down.
-
+ 
 - 2026-12-27 · Mode 7 Floor — DEMO DROP #007 — Mode 7 Floor: Endless chequered plane under a horizon.
-
+ 
 - 2026-12-26 · Slime ASMR — DEMO DROP #006 — Slime ASMR: Glossy pastel slime.
-
+ 
 - 2026-12-25 · Vectorballs Tree — DEMO DROP #005 — Vectorballs Tree: rotating 3D Christmas tree of shaded vector balls.
-
+ 
 - 2026-12-24 · Digicam Flash — DEMO DROP #004 — Digicam Flash: Fake 2000s digicam.
-
+ 
 - 2026-12-23 · Rotozoomer '85 — DEMO DROP #003 — Rotozoomer '85: pinch, wheel and drag through morphing procedural textures.
-
+ 
 - 2026-12-22 · Chrome Blob Pet — DEMO DROP #002 — Chrome Blob Pet v3: up to 100 soft-body blobs with ego, bonds, moods and thought bubbles.
-
+ 
 - 2026-12-21 · Copper Dawn — DEMO DROP #001 — DEMO DROP #001: Copper Dawn v2.
-
+ 
 - 2026-12-22 · Cigarette Viewer — Procedural Raymarched Demo — Cigarette Viewer: a procedural cigarette in one standalone HTML file.
-
+ 
 - 2026-12-22 · Blunt Viewer — Procedural Raymarched Demo — Blunt Viewer: a procedural raymarched blunt in one standalone HTML file.
-
+  
 ## Music
-
+ 
+ 
 - AI Music — GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
 
 ## Games | GELWAVE
@@ -101,10 +112,12 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/games.html
 
 Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
 
+Games | GELWAVE 
+
 # Games
 
 Browser games built as single HTML files. No installs. Mobile first. Projects land here when they clear the quality bar.
-
+ 
 ## Lane 5 · Cashier Sim
 
 Isometric pixel-art supermarket diorama. Work the register: scan 274 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 76 achievements, 3 save slots.
@@ -116,73 +129,13 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
 
 Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conveyor, procedural customers, manual register, career and arcade modes.
 
-- 
-
-Lane 5 · Cashier Sim
-- 
-
-- 
-
-:root{color-scheme:dark;--bg:#16122b;--pn:#241d45;--ln:#3d3470;--tx:#f1ebff;--mu:#9d93c9;--ac:#ffcf3f;--gr:#5cff9d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:inherit;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:var(--bg);color:var(--tx);font:9px/1.5 'Press Start 2P',ui-monospace,monospace;overflow:hidden;touch-action:manipulation;user-select:none}
-body{display:flex;flex-direction:column;gap:6px;padding:6px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-#lcd{background:#06170d;color:var(--gr);border:2px solid var(--ln);padding:7px 10px;font-size:16px;min-width:140px;text-align:right;text-shadow:0 0 6px #5cff9d88}
-#lcd.f{color:#fff}
-#sv{text-align:right;color:var(--mu);font-size:7px;line-height:1.9}
-#sv b{color:var(--ac);font-weight:400}
-#w{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d0a1c;border:2px solid var(--ln)}
-canvas{image-rendering:pixelated;display:block}
-#st{color:var(--ac);font-size:7px;min-height:11px;text-align:center}
-#tm{color:var(--mu);font-size:7px;text-align:center;min-height:10px}
-#pn{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:100px}
-.bx{background:var(--pn);border:2px solid var(--ln);padding:6px;overflow:auto;font-size:7px;line-height:1.7}
-.bx h3{font-size:7px;color:var(--ac);font-weight:400;margin-bottom:3px}
-.ch{display:inline-block;margin:0 3px 3px 0;padding:1px 4px;background:#34295f}
-.ch.d{text-decoration:line-through;opacity:.4}
-.tl{display:flex;justify-content:space-between;gap:6px}
-#ct{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#L{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
-#RP{display:flex;flex-direction:column;gap:6px}
-#rg,#rk{display:none}
-body.man #rg{display:block}body.man #rk{display:grid}
-#rg{background:#06170d;border:2px solid var(--ln);padding:6px 8px;color:var(--gr);font-size:8px;line-height:1.8;min-height:50px}
-#r1{font-size:12px}
-#rk{grid-template-columns:repeat(4,1fr);gap:5px}
-#rk button{min-height:38px;padding:6px 2px;font-size:8px}
-#kc{grid-column:3/5}
-.ch.v{opacity:.35;text-decoration:line-through;color:#ff4d5e}
-#dbg{position:fixed;inset:0;background:#000b;z-index:9;display:none;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px}#dbg.o{display:flex;align-items:center;justify-content:center}#dc{max-height:100%;width:min(100%,440px);overflow:auto;height:auto}.dr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.dr input[type=range]{flex:1;max-width:45%}.dr b{min-width:30px;text-align:right;color:var(--gr);font-weight:400}
-#rp{position:fixed;inset:0;background:#000b;z-index:9;display:none;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 8px}#rp.o{display:flex;align-items:center;justify-content:center}#rc{max-height:100%;width:min(100%,460px);overflow:auto;height:auto}.tb{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;align-items:center}.tb button,#rc .tl button{flex:1;min-height:32px;padding:4px 6px;font-size:7px}details{margin:3px 0}summary{cursor:pointer}
-#ttl{position:fixed;inset:0;z-index:8;background:#0d0a24;display:flex;flex-direction:column;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 8px);overflow:auto}#ttl.h{display:none}#tc{image-rendering:pixelated;width:100%;max-width:min(520px,52vh);height:auto;flex:none;border:2px solid var(--ln)}#tm1{display:grid;gap:8px;width:min(100%,420px)}#tm1 button,#spk .sb{padding:12px 10px;font-size:11px;text-align:left}#tm1 small,.sb small{display:block;font-size:6px;color:var(--mu);margin-top:5px;line-height:1.5}#spk{width:min(100%,420px);display:none}.sr{display:flex;gap:6px;margin-bottom:8px}.sb{flex:1}.sx{flex:none;width:64px;font-size:7px}#sbk{width:100%}
-#cc{position:fixed;inset:0;z-index:8;background:#0d0a24;display:flex;flex-direction:column;align-items:center;gap:9px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);overflow:auto}#cc.h{display:none}#cc>*{width:min(100%,420px);flex:none}#cc h2{font-size:12px;color:var(--ac);font-weight:400;text-align:center}
-#cp{image-rendering:pixelated;width:132px;height:144px;margin:0 auto;display:block;background:radial-gradient(#3d3470,#16122b);border:2px solid var(--ln)}
-#cn{font:inherit;font-size:11px;color:var(--tx);background:#06170d;border:2px solid var(--ln);padding:10px;width:100%;text-transform:uppercase}
-.rw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rw>span{font-size:7px;color:var(--mu);width:58px}.rw button{min-height:34px;padding:6px 8px;font-size:8px;flex:1}.rw button.on{border-color:var(--ac);color:var(--ac)}.rw .sw{flex:none;width:32px;min-height:32px;padding:0}.rw .sw.on{border-color:#fff;outline:2px solid var(--ac)}
-.tc{border:2px solid var(--ln);padding:7px 9px;background:var(--pn);font-size:7px;line-height:1.7}.tc b{font-weight:400;font-size:9px}.tc small{display:block;color:var(--mu);font-size:6px}.t1{color:var(--gr)}.t0{color:#ff7a8a}.t2{color:var(--ac)}
-#tst{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-160%);transition:transform .25s steps(5);z-index:12;background:#241d45;border:2px solid var(--ac);padding:8px 12px;font-size:7px;max-width:92vw;width:max-content;text-align:center;line-height:1.7;pointer-events:none}#tst.s{transform:translate(-50%,0)}#tst b{display:block;color:var(--ac);font-weight:400;font-size:9px}#tst i{display:block;color:var(--gr);font-style:normal;margin-top:3px}
-body[data-m=diorama] #rk,body[data-m=diorama] #go,body[data-m=diorama] #au{display:none}body[data-m=career] #au,body[data-m=career] #md{display:none}
-body.man #pn{height:60px}
-@media (orientation:landscape){body{flex-direction:row}#L{flex:1.5}#RP{flex:1;min-width:0;overflow:auto}#pn,body.man #pn{height:84px;flex:none}}
-button{font:inherit;font-size:8px;color:var(--tx);background:var(--pn);border:2px solid var(--ln);border-bottom-width:4px;padding:10px 2px;min-height:44px}
-button:active{transform:translateY(2px);border-bottom-width:2px}
-#go{grid-column:1/4;font-size:14px;background:var(--ac);color:#241d45;border-color:#8a6a00;min-height:58px}
-#go.p{background:var(--gr);border-color:#1f8a52}
-#go:disabled{background:#3a3260;color:var(--mu);border-color:var(--ln)}
-
-# Lane 5 · Cashier Sim
-
-$0.00
-
-ID CHECKPRICE CHKCOUPONVOID$100$50$20$10$5$125¢10¢5¢1¢CLEAR
-...BELT 2xAUTO OFFSOUND ONDEBUGSPEED 1xINFOZOOM OUTCAREERClimb the ranks. Earn your wage. Survive the rush.ARCADEEndless manual shifts. Run the register.DIORAMASit back. The bot works the lane.LOAD GAME3 save slots
-
 ## Lane 5 Docs | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html
 
 Lane 5 Cashier Sim documentation: architecture, 274 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
 
+Lane 5 Docs | GELWAVE  
+ 
 # Lane 5 · Cashier Sim — Documentation
 Isometric pixel-art supermarket diorama. One HTML file, 86,465 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
 ## 1. What it is
@@ -190,28 +143,43 @@ Isometric pixel-art supermarket diorama. One HTML file, 86,465 bytes, no build s
 You work lane 5 of MEGA MART. Customers unload procedurally generated baskets onto a conveyor; you scan items in the laser zone, resolve holdups (unreadable barcodes, price checks, coupons, voids, ID checks, declined cards), take cash/card, and hand back exact change denomination by denomination. A full workday runs 07:00–21:00 with a 14:00 shift change, nightly cleaning bot, optional Sunday closure, daily Kassensturz (till reconciliation) and business reports.
 
 ## 2. Modes
-ModeLoopProgressionCareerManual register, character creation (name/gender/hair/skin/vest + 2 rolled traits)XP, levels 1–30, titles TRAINEE→MANAGER, wages, quota bonus, till shortage deductedArcadeManual register, endless shiftsAchievements/trophies onlyDioramaAutoplay bot works the lane; zoom out for full store with NPC shoppersWatch; debug toggles still apply
 
+ModeLoopProgression
+CareerManual register, character creation (name/gender/hair/skin/vest + 2 rolled traits)XP, levels 1–30, titles TRAINEE→MANAGER, wages, quota bonus, till shortage deducted
+ArcadeManual register, endless shiftsAchievements/trophies only
+DioramaAutoplay bot works the lane; zoom out for full store with NPC shoppersWatch; debug toggles still apply
 3 save slots (localStorage l5.slot.1..3), autosave every 15s + on tab hide + at day close. Wide/zoom preference persists (l5.wide).
 
 ## 3. Controls
 
 - Tap item in red laser zone or SCAN button (Space/Enter) — scan front item.
+
 - Register pad: ID CHECK, PRICE CHK, COUPON, VOID, denominations $100…1¢, CLEAR.
+
 - Belt speed 1x/2x/3x, AUTO bot toggle (not in Career/Diorama-forced), SOUND, DEBUG, SPEED timelapse 1–32x (true timelapse: whole scene substeps), INFO reports, ZOOM IN/OUT (compact lane vs full store).
+
 - Portrait: scene top, register below. Landscape: diorama left, register right.
+
 ## 4. Architecture
 
 Single-file, vanilla JS, canvas 2D. Key decisions:
 
 - Isometric projection P(a,b,z) tile 12×6px; depth-sorted entity list (d=x+y) for painters algorithm.
+
 - Static background prerender to offscreen canvas (walls, shelves, floor checker, belt housing, lane sign); dynamic layer redrawn per frame.
+
 - Procedural sprites: item = data tuple name,price,type,color,w,h,category[,accent]; sprite renderer dispatches by type letter (box/can/bag/bottle/round + ~25 custom painters in T2: apple, pear, carrot, broccoli, fish, wine, flowers…). Zero image files; identifiable by silhouette+color.
+
 - Pixel font: 3×5 glyph table for digits/letters rendered on canvas (register LCD, wall clock, signs); DOM UI uses Press Start 2P with monospace fallback.
+
 - Seeded RNG (mulberry-style) for reproducible-ish procedural generation.
+
 - Fixed substep loop: frame dt × timelapse split into ≤50ms steps so 32x stays stable; clock, belt, NPCs, animations all scale (true timelapse).
+
 - State machine: enter → unload → scan → pay → tender → paying, day phases day → shift → close → night → open.
+
 - Money in integer cents everywhere; display formatting only at edges. No floating-point money bugs.
+
 ### Main functions
 
 build static scene · spr/person sprite painters · mk customer+basket generation · scan/pay/mpay/give register logic · clk day/shift/night clock · bpath/bot2 cleaning-bot floor path (DFS over walkable tiles, cleans only floor tiles) · rep/gfx Kassensturz+business pixel graphs · ach1/ach2/inc/mx/chk achievements · crDay/applyRank career economy · mkAg/agStep/npcStep wide-mode NPC shoppers (BFS distance fields to checkout/exit) · bot autoplay policy · dbgUI debug menu · drawTitle animated title.
@@ -225,48 +193,456 @@ Wide mode adds ambient NPC shoppers with 6 behavior kinds (Quick Dash, Window Sh
 ## 6. Item catalog (274 items)
 
 ### Vegetables (30)
-ItemPriceSprite typeSizeAsparagus$3.49E8×12Beetroot$1.49a8×8Bell Pepper$1.19a7×9Broccoli$1.99B11×11Butternut Squash$2.49p8×12Cabbage$1.79a11×10Carrot$0.89k6×12Cauliflower$2.49B11×11Celery$1.79E9×13Chili Peppers$1.49l10×3Corn$0.79o6×13Cucumber$0.79l14×5Eggplant$1.49p7×12Fresh Basil$2.29E8×10Garlic$0.69a7×7Ginger$0.99r9×5Lettuce$1.98r9×8Mushrooms$2.29m9×8Onion$0.49a8×8Potato$0.59r9×7Pumpkin$4.99a12×10Radishes$1.19a6×6Spinach$2.99g10×11Spring Onions$1.29E8×13Sweet Potato$1.09r10×6Tomato$1.29a8×8Zucchini$1.19l14×4Kale$2.49B11×11Leeks$1.79E9×13Parsnips$1.29k6×12
+
+ItemPriceSprite typeSize
+Asparagus$3.49E8×12
+Beetroot$1.49a8×8
+Bell Pepper$1.19a7×9
+Broccoli$1.99B11×11
+Butternut Squash$2.49p8×12
+Cabbage$1.79a11×10
+Carrot$0.89k6×12
+Cauliflower$2.49B11×11
+Celery$1.79E9×13
+Chili Peppers$1.49l10×3
+Corn$0.79o6×13
+Cucumber$0.79l14×5
+Eggplant$1.49p7×12
+Fresh Basil$2.29E8×10
+Garlic$0.69a7×7
+Ginger$0.99r9×5
+Lettuce$1.98r9×8
+Mushrooms$2.29m9×8
+Onion$0.49a8×8
+Potato$0.59r9×7
+Pumpkin$4.99a12×10
+Radishes$1.19a6×6
+Spinach$2.99g10×11
+Spring Onions$1.29E8×13
+Sweet Potato$1.09r10×6
+Tomato$1.29a8×8
+Zucchini$1.19l14×4
+Kale$2.49B11×11
+Leeks$1.79E9×13
+Parsnips$1.29k6×12
 ### Fruit (26)
-ItemPriceSprite typeSizeApples$3.99a8×8Apricots$3.49a7×7Avocado$1.49A8×11Bananas$1.49N12×7Blackberries$3.99q9×10Blueberries$3.49q9×10Cherries$4.99C9×11Coconut$2.49a9×9Figs$4.49a8×7Grapefruit$1.29a9×9Grapes$3.49q9×10Kiwi$0.69r7×6Lemon$0.59r9×6Lime$0.39a7×7Mango$1.99a9×8Orange$0.79a8×8Peach$1.29a8×8Pear$0.89p7×10Pineapple$3.49n9×15Plum$0.79a7×7Pomegranate$2.99a8×8Raspberries$3.99q9×10Strawberries$3.99s8×8Watermelon$5.99w14×8Passion Fruit$2.99a8×8Papaya$3.49p9×12
+
+ItemPriceSprite typeSize
+Apples$3.99a8×8
+Apricots$3.49a7×7
+Avocado$1.49A8×11
+Bananas$1.49N12×7
+Blackberries$3.99q9×10
+Blueberries$3.49q9×10
+Cherries$4.99C9×11
+Coconut$2.49a9×9
+Figs$4.49a8×7
+Grapefruit$1.29a9×9
+Grapes$3.49q9×10
+Kiwi$0.69r7×6
+Lemon$0.59r9×6
+Lime$0.39a7×7
+Mango$1.99a9×8
+Orange$0.79a8×8
+Peach$1.29a8×8
+Pear$0.89p7×10
+Pineapple$3.49n9×15
+Plum$0.79a7×7
+Pomegranate$2.99a8×8
+Raspberries$3.99q9×10
+Strawberries$3.99s8×8
+Watermelon$5.99w14×8
+Passion Fruit$2.99a8×8
+Papaya$3.49p9×12
 ### Food / staples (28)
-ItemPriceSprite typeSizeAlmond Milk$3.29J9×12Beans$0.99c6×7Bread$2.49g10×8Candy Bar$0.99b7×3Cereal$4.29b8×13Cheese$3.49b9×5Chicken$7.99b11×5Chips$3.29g9×11Coffee$8.49c8×10Cottage Cheese$2.79c6×6Cream Cheese$2.79b8×4Eggs$3.19b10×6Feta$3.99b8×5Ground Beef$5.99b10×5Ice Cream$4.99b9×9Milk$1.29b6×10Orange Juice$3.79t6×11Parmesan$5.49W10×8Pasta$1.79b6×12Tofu$2.49b8×5Tomato Soup$1.19c6×7Water$4.99t6×12Whipped Cream$3.49c5×10Yogurt$0.89c5×6Cola 6pk$5.99b10×8Greek Yogurt$1.49c6×7Ricotta$2.29c7×6Oat Milk$2.49t6×12
+
+ItemPriceSprite typeSize
+Almond Milk$3.29J9×12
+Beans$0.99c6×7
+Bread$2.49g10×8
+Candy Bar$0.99b7×3
+Cereal$4.29b8×13
+Cheese$3.49b9×5
+Chicken$7.99b11×5
+Chips$3.29g9×11
+Coffee$8.49c8×10
+Cottage Cheese$2.79c6×6
+Cream Cheese$2.79b8×4
+Eggs$3.19b10×6
+Feta$3.99b8×5
+Ground Beef$5.99b10×5
+Ice Cream$4.99b9×9
+Milk$1.29b6×10
+Orange Juice$3.79t6×11
+Parmesan$5.49W10×8
+Pasta$1.79b6×12
+Tofu$2.49b8×5
+Tomato Soup$1.19c6×7
+Water$4.99t6×12
+Whipped Cream$3.49c5×10
+Yogurt$0.89c5×6
+Cola 6pk$5.99b10×8
+Greek Yogurt$1.49c6×7
+Ricotta$2.29c7×6
+Oat Milk$2.49t6×12
 ### Bakery (17)
-ItemPriceSprite typeSizeApple Pie$6.99Y13×5Bagels$3.49d9×7Baguette$2.19l16×5Bread Rolls$2.99u10×6Brownies$4.29b10×5Cinnamon Rolls$4.49d9×7Croissant$1.49x10×6Cupcakes$4.99u10×7Donuts$4.99d9×7Sliced Bread$2.99g10×10Sourdough$3.99u12×8Muffins$3.99u10×7Banana Bread$4.49g11×7Garlic Bread$2.79l14×5Fruit Tart$5.49Y12×5Cheese Danish$3.79d9×7Lemon Loaf$4.99u11×7
+
+ItemPriceSprite typeSize
+Apple Pie$6.99Y13×5
+Bagels$3.49d9×7
+Baguette$2.19l16×5
+Bread Rolls$2.99u10×6
+Brownies$4.29b10×5
+Cinnamon Rolls$4.49d9×7
+Croissant$1.49x10×6
+Cupcakes$4.99u10×7
+Donuts$4.99d9×7
+Sliced Bread$2.99g10×10
+Sourdough$3.99u12×8
+Muffins$3.99u10×7
+Banana Bread$4.49g11×7
+Garlic Bread$2.79l14×5
+Fruit Tart$5.49Y12×5
+Cheese Danish$3.79d9×7
+Lemon Loaf$4.99u11×7
 ### Meat & fish (22)
-ItemPriceSprite typeSizeBacon$5.49y12×6Canned Tuna$1.89c7×5Drumsticks$6.99h12×9Ham$5.99y12×6Hot Dogs$3.99y12×5Lamb Chops$11.99y12×6Meatballs$6.49y12×6Pepperoni$4.99l12×4Pork Chops$6.49y12×6Prosciutto$6.99y12×6Rotisserie Chicken$7.98y14×8Salami$4.99l12×4Salmon Fillet$10.99y12×6Sausages$4.99l14×4Shrimp$8.99f10×6Smoked Salmon$8.99y12×6Steak$9.99y12×6Turkey Breast$7.49y12×6Whole Fish$7.49f14×8Duck Breast$9.99b11×6Cod Fillet$8.49l12×6Chicken Wings$6.99y12×6
+
+ItemPriceSprite typeSize
+Bacon$5.49y12×6
+Canned Tuna$1.89c7×5
+Drumsticks$6.99h12×9
+Ham$5.99y12×6
+Hot Dogs$3.99y12×5
+Lamb Chops$11.99y12×6
+Meatballs$6.49y12×6
+Pepperoni$4.99l12×4
+Pork Chops$6.49y12×6
+Prosciutto$6.99y12×6
+Rotisserie Chicken$7.98y14×8
+Salami$4.99l12×4
+Salmon Fillet$10.99y12×6
+Sausages$4.99l14×4
+Shrimp$8.99f10×6
+Smoked Salmon$8.99y12×6
+Steak$9.99y12×6
+Turkey Breast$7.49y12×6
+Whole Fish$7.49f14×8
+Duck Breast$9.99b11×6
+Cod Fillet$8.49l12×6
+Chicken Wings$6.99y12×6
 ### Drinks (21)
-ItemPriceSprite typeSizeApple Juice$3.49t6×11Beer$1.99c5×8Coconut Water$2.49c5×9Coffee Pods$9.99b7×6Cranberry Juice$3.99t6×11Energy Drink$2.29c5×8Green Tea$2.49t6×11Hot Chocolate$4.29c7×9Iced Tea$1.99t6×11Kombucha$3.99t6×11Lemonade$2.79t6×11Milk Gallon$3.99J10×12Orange Soda$1.29c5×8Red Wine$11.99z5×15Soda Can$0.99c5×8Sparkling Water$1.49t6×11Sports Drink$1.79t6×11White Wine$9.99z5×15Tomato Juice$2.99t6×11Matcha Latte$3.49c6×9Ginger Beer$1.79c5×8
+
+ItemPriceSprite typeSize
+Apple Juice$3.49t6×11
+Beer$1.99c5×8
+Coconut Water$2.49c5×9
+Coffee Pods$9.99b7×6
+Cranberry Juice$3.99t6×11
+Energy Drink$2.29c5×8
+Green Tea$2.49t6×11
+Hot Chocolate$4.29c7×9
+Iced Tea$1.99t6×11
+Kombucha$3.99t6×11
+Lemonade$2.79t6×11
+Milk Gallon$3.99J10×12
+Orange Soda$1.29c5×8
+Red Wine$11.99z5×15
+Soda Can$0.99c5×8
+Sparkling Water$1.49t6×11
+Sports Drink$1.79t6×11
+White Wine$9.99z5×15
+Tomato Juice$2.99t6×11
+Matcha Latte$3.49c6×9
+Ginger Beer$1.79c5×8
 ### Pantry / snacks (69)
-ItemPriceSprite typeSizeAlmonds$6.99g9×10Applesauce$2.19j7×7BBQ Sauce$2.79t5×11Baking Powder$2.19c6×7Black Pepper$3.99j4×7Butter$3.29b8×4Canned Tomatoes$1.49c6×7Chicken Nuggets$6.49b9×8Chickpeas$1.29c6×7Chocolate$2.49b6×11Cinnamon$3.49j4×7Cocoa Powder$3.99c6×8Coconut Milk$1.99c6×7Cookies$3.49b10×6Corn Can$1.09c6×7Couscous$2.29g9×10Crackers$2.79b9×9Fish Sticks$5.49b8×8Flour$2.99g10×13French Fries$3.49g9×11Frozen Peas$2.49g9×10Frozen Pizza$5.99b12×3Frozen Waffles$3.29b9×6Granola Bars$4.49b9×8Gummy Bears$1.99g8×9Hazelnut Spread$4.49j7×8Honey$5.49j6×8Hot Sauce$2.49t3×10Hummus$3.29c7×4Ice Pops$3.99I5×12Instant Noodles$0.89c8×6Jam$2.99j6×7Ketchup$2.19t5×12Lasagna Sheets$2.49b9×10Lentils$2.19g9×10Maple Syrup$8.99t6×11Mayo$3.29j7×7Mixed Nuts$6.49g9×10Mozzarella$2.99r8×7Mustard$1.79t5×10Oatmeal$3.99c7×10Olive Oil$8.99t5×14Olives$3.99j6×8Pancake Mix$3.29b8×11Pasta Sauce$2.99j7×8Peanut Butter$3.79j7×8Penne$1.69g9×12Pepperoni Pizza$7.99Y13×5Pickles$3.49j6×9Popcorn$2.99g9×11Pretzels$2.79g9×10Quinoa$5.99g9×11Raisins$1.99b7×6Rice$4.99g10×12Salsa$3.29j7×7Salt$0.89c5×8Sour Cream$1.99c6×6Soy Sauce$2.79t4×10Spice Jar$2.49j4×7Sriracha$2.99t5×11Sugar$2.49g9×11Swiss Cheese$3.99W10×8Tea Bags$3.79b7×9Tomato Paste$0.99c4×6Tortillas$2.99g12×5Vinegar$2.29t5×12Dried Mango$3.99g8×10Trail Mix$4.49g8×11Rice Cakes$1.99g9×9
+
+ItemPriceSprite typeSize
+Almonds$6.99g9×10
+Applesauce$2.19j7×7
+BBQ Sauce$2.79t5×11
+Baking Powder$2.19c6×7
+Black Pepper$3.99j4×7
+Butter$3.29b8×4
+Canned Tomatoes$1.49c6×7
+Chicken Nuggets$6.49b9×8
+Chickpeas$1.29c6×7
+Chocolate$2.49b6×11
+Cinnamon$3.49j4×7
+Cocoa Powder$3.99c6×8
+Coconut Milk$1.99c6×7
+Cookies$3.49b10×6
+Corn Can$1.09c6×7
+Couscous$2.29g9×10
+Crackers$2.79b9×9
+Fish Sticks$5.49b8×8
+Flour$2.99g10×13
+French Fries$3.49g9×11
+Frozen Peas$2.49g9×10
+Frozen Pizza$5.99b12×3
+Frozen Waffles$3.29b9×6
+Granola Bars$4.49b9×8
+Gummy Bears$1.99g8×9
+Hazelnut Spread$4.49j7×8
+Honey$5.49j6×8
+Hot Sauce$2.49t3×10
+Hummus$3.29c7×4
+Ice Pops$3.99I5×12
+Instant Noodles$0.89c8×6
+Jam$2.99j6×7
+Ketchup$2.19t5×12
+Lasagna Sheets$2.49b9×10
+Lentils$2.19g9×10
+Maple Syrup$8.99t6×11
+Mayo$3.29j7×7
+Mixed Nuts$6.49g9×10
+Mozzarella$2.99r8×7
+Mustard$1.79t5×10
+Oatmeal$3.99c7×10
+Olive Oil$8.99t5×14
+Olives$3.99j6×8
+Pancake Mix$3.29b8×11
+Pasta Sauce$2.99j7×8
+Peanut Butter$3.79j7×8
+Penne$1.69g9×12
+Pepperoni Pizza$7.99Y13×5
+Pickles$3.49j6×9
+Popcorn$2.99g9×11
+Pretzels$2.79g9×10
+Quinoa$5.99g9×11
+Raisins$1.99b7×6
+Rice$4.99g10×12
+Salsa$3.29j7×7
+Salt$0.89c5×8
+Sour Cream$1.99c6×6
+Soy Sauce$2.79t4×10
+Spice Jar$2.49j4×7
+Sriracha$2.99t5×11
+Sugar$2.49g9×11
+Swiss Cheese$3.99W10×8
+Tea Bags$3.79b7×9
+Tomato Paste$0.99c4×6
+Tortillas$2.99g12×5
+Vinegar$2.29t5×12
+Dried Mango$3.99g8×10
+Trail Mix$4.49g8×11
+Rice Cakes$1.99g9×9
 ### Household & care (36)
-ItemPriceSprite typeSizeAluminum Foil$4.49b12×4Band-Aids$3.29b7×4Batteries$7.88b8×10Bleach$3.29t7×13Body Lotion$6.49t5×10Candle$4.99c5×8Cat Litter$9.99g13×14Conditioner$5.99t5×11Deodorant$3.97c5×9Detergent$11.97t10×14Diapers$12.99g12×12Dish Soap$2.99t5×12Dog Treats$4.28b9×10Floor Cleaner$4.49t6×12Hand Soap$2.99t5×11Laundry Pods$11.99c9×8Light Bulb$3.47r6×7Mouthwash$5.49t6×12Napkins$2.29b8×5Pain Reliever$6.99j5×7Paper Towels$8.97c9×10Pet Food$17.98g13×14Razor$6.49b4×10Shampoo$5.47t6×11Shaving Cream$3.99c5×9Soap Bar$1.29b7×3Sponge$1.99b8×3Sunscreen$8.99t5×11Tissues$1.99b8×6Toilet Paper$6.97g12×10Toothbrush$2.99b3×11Toothpaste$2.97b4×10Trash Bags$6.47b8×9Vitamins$9.99j5×8Cotton Balls$2.49g8×8Lint Roller$3.99b6×10
+
+ItemPriceSprite typeSize
+Aluminum Foil$4.49b12×4
+Band-Aids$3.29b7×4
+Batteries$7.88b8×10
+Bleach$3.29t7×13
+Body Lotion$6.49t5×10
+Candle$4.99c5×8
+Cat Litter$9.99g13×14
+Conditioner$5.99t5×11
+Deodorant$3.97c5×9
+Detergent$11.97t10×14
+Diapers$12.99g12×12
+Dish Soap$2.99t5×12
+Dog Treats$4.28b9×10
+Floor Cleaner$4.49t6×12
+Hand Soap$2.99t5×11
+Laundry Pods$11.99c9×8
+Light Bulb$3.47r6×7
+Mouthwash$5.49t6×12
+Napkins$2.29b8×5
+Pain Reliever$6.99j5×7
+Paper Towels$8.97c9×10
+Pet Food$17.98g13×14
+Razor$6.49b4×10
+Shampoo$5.47t6×11
+Shaving Cream$3.99c5×9
+Soap Bar$1.29b7×3
+Sponge$1.99b8×3
+Sunscreen$8.99t5×11
+Tissues$1.99b8×6
+Toilet Paper$6.97g12×10
+Toothbrush$2.99b3×11
+Toothpaste$2.97b4×10
+Trash Bags$6.47b8×9
+Vitamins$9.99j5×8
+Cotton Balls$2.49g8×8
+Lint Roller$3.99b6×10
 ### General / gifts (17)
-ItemPriceSprite typeSizeFlowers$9.99F10×13Greeting Card$3.49b8×10Magazine$4.99b9×11Notebook$2.47b8×10Phone Case$9.99b7×11Pillow$9.97g14×8Socks$5.00g9×7T-Shirt$8.00g12×8Teddy Bear$12.47g11×12Toy Robot$14.97b10×13Umbrella$12.99b12×12Water Bottle$9.99t6×13Board Game$24.99b14×10Jigsaw Puzzle$12.99b13×10Potted Plant$9.99F10×13Sunglasses$14.99b9×5Backpack$29.99g12×13
+
+ItemPriceSprite typeSize
+Flowers$9.99F10×13
+Greeting Card$3.49b8×10
+Magazine$4.99b9×11
+Notebook$2.47b8×10
+Phone Case$9.99b7×11
+Pillow$9.97g14×8
+Socks$5.00g9×7
+T-Shirt$8.00g12×8
+Teddy Bear$12.47g11×12
+Toy Robot$14.97b10×13
+Umbrella$12.99b12×12
+Water Bottle$9.99t6×13
+Board Game$24.99b14×10
+Jigsaw Puzzle$12.99b13×10
+Potted Plant$9.99F10×13
+Sunglasses$14.99b9×5
+Backpack$29.99g12×13
 ### Big-ticket (8)
-ItemPriceSprite typeSizeBlender$39.00b14×16Headphones$24.88b11×12Microwave$79.00b18×14Smart TV$249.00b22×14Air Fryer$89.00b16×15Espresso Machine$149.00b16×16Electric Kettle$34.99t10×12Robot Vacuum$199.00r14×7
+
+ItemPriceSprite typeSize
+Blender$39.00b14×16
+Headphones$24.88b11×12
+Microwave$79.00b18×14
+Smart TV$249.00b22×14
+Air Fryer$89.00b16×15
+Espresso Machine$149.00b16×16
+Electric Kettle$34.99t10×12
+Robot Vacuum$199.00r14×7
 ## 7. Holdups & register rules
 
 - Bad barcode: rescan. Price check: runner delay, then scan. Coupon: apply before payment or mistake. Void: customer changes mind mid-scan. ID check: beer/wine. Declined card → cash fallback. Wrong change: short = customer complains; over = handed back, reset. Any unresolved holdup at payment = register error, tip lost, flawless streak reset.
+
 ## 8. Economy & career
 
 - Opening float $200. Kassensturz: expected till = float + cash sales; counted differs by error-driven drift (trait-modified); difference shown.
+
 - Career wage/day = ($40 + 3% revenue) × level bonus + tips + $20 quota bonus − till shortage. Quota = 8 + level/3 customers. XP per customer + achievements + flawless/quota day bonuses. Rank scaling raises holdup rates as you level (difficulty curve). Titles every 5 levels.
+
 ### Traits (2 rolled at creation, 2 rerolls; never two handicaps)
-TraitTypeDomainEffectFlavorEagle Eyes+PHYSICALbad:-3Barcodes surrender. Fewer unreadable codes.Steady Hands+PHYSICALkv:.4The till barely drifts at closing.Quick Study+MENTALxp:1.12+12% XP. You read the manual. Twice.Charming Smile+SOCIALtip:10+10c on every flawless customer.Photographic Memory+MENTALpc:-3You know the price of everything. Creepy.Polyglot+SOCIALdec:-6Tourists adore you. Fewer declined cards.Union Rep+SOCIALwage:1.1+10% wage. You know your rights.Early Bird+PHYSICALebad:-4Sharp before 14:00. Fewer bad barcodes.Night Person+PHYSICALlbad:-4Sharp after 14:00. Fewer bad barcodes.Butterfingers-PHYSICALbad:4Items slip away. More unreadable barcodes.Shaky Hands-PHYSICALkv:2The till drifts more at closing.Bad Knee-PHYSICALrng:.35Items must be closer to the laser to scan.Anxious-MENTALvd:4,pc:2More void requests and price checks.Coffee Dependent-PHYSICALlbad:4Afternoon slump. More bad barcodes after 14:00.Chatterbox-SOCIALcp:7Customers tell you about their coupons. All of them.Penny Pincher-MENTALtip:-20You count every cent. Tips are smaller.Imposter Syndrome-MENTALxp:.9-10% XP. Do they know you are faking it?Perfectionist~MENTALxp:1.15,kv:1.4+15% XP, but the till drifts more when you slip.Eager Beaver~SOCIALxp:1.2,tip:-12+20% XP, smaller tips. Overworked and proud.Hay Fever-PHYSICALpc:3,ebad:3Spring in the store. Sneezing, price checks, morning mishaps.
+
+TraitTypeDomainEffectFlavor
+Eagle Eyes+PHYSICALbad:-3Barcodes surrender. Fewer unreadable codes.
+Steady Hands+PHYSICALkv:.4The till barely drifts at closing.
+Quick Study+MENTALxp:1.12+12% XP. You read the manual. Twice.
+Charming Smile+SOCIALtip:10+10c on every flawless customer.
+Photographic Memory+MENTALpc:-3You know the price of everything. Creepy.
+Polyglot+SOCIALdec:-6Tourists adore you. Fewer declined cards.
+Union Rep+SOCIALwage:1.1+10% wage. You know your rights.
+Early Bird+PHYSICALebad:-4Sharp before 14:00. Fewer bad barcodes.
+Night Person+PHYSICALlbad:-4Sharp after 14:00. Fewer bad barcodes.
+Butterfingers-PHYSICALbad:4Items slip away. More unreadable barcodes.
+Shaky Hands-PHYSICALkv:2The till drifts more at closing.
+Bad Knee-PHYSICALrng:.35Items must be closer to the laser to scan.
+Anxious-MENTALvd:4,pc:2More void requests and price checks.
+Coffee Dependent-PHYSICALlbad:4Afternoon slump. More bad barcodes after 14:00.
+Chatterbox-SOCIALcp:7Customers tell you about their coupons. All of them.
+Penny Pincher-MENTALtip:-20You count every cent. Tips are smaller.
+Imposter Syndrome-MENTALxp:.9-10% XP. Do they know you are faking it?
+Perfectionist~MENTALxp:1.15,kv:1.4+15% XP, but the till drifts more when you slip.
+Eager Beaver~SOCIALxp:1.2,tip:-12+20% XP, smaller tips. Overworked and proud.
+Hay Fever-PHYSICALpc:3,ebad:3Spring in the store. Sneezing, price checks, morning mishaps.
 ## 9. Achievements (76 trophies)
 
 Counters only count manual play (not diorama/auto). Secret achievements hidden until unlocked.
-TrophyDescriptionTriggerRewardFirst BeepScan your first item. It beeped. You felt something.items ≥ 120 XPBeep Boop BabyScan 100 items. Your thumb files a complaint.items ≥ 10040 XPBeep Beep Beep BeepScan 1000 items. The scanner knows your name.items ≥ 1000150 XPScan-demicScan 10000 items. You hear beeps in your sleep.items ≥ 10000600 XPCustomer ZeroServe your first customer. Smiling is optional.cust ≥ 120 XPSmall Talk ProServe 50 customers. Paper or plastic is poetry now.cust ≥ 5060 XPQueue WhispererServe 250 customers. The line fears you.cust ≥ 250150 XPEmployee of the MonthServe 1000 customers. Your photo hangs next to the freezer.cust ≥ 1000500 XPBarcode WhispererRescan 25 stubborn barcodes. Have you tried turning the banana around?bad ≥ 2580 XPPrice Check on Aisle YouRun 10 price checks. A runner named Kevin is exhausted.pc ≥ 1080 XPBouncer EnergyCheck 15 IDs. You look 21. Spiritually.id ≥ 1580 XPCoupon ClipperRedeem 20 coupons. Saved: 4 cents. Time lost: 6 minutes.cp ≥ 2080 XPVoid Where ProhibitedVoid 10 items. Nobody needs three pumpkins.vd ≥ 1080 XPPlot TwistSurvive 10 declined cards. Wallets everywhere sigh.dec ≥ 1080 XPChange Is GoodGive exact change 25 times. Coins are your love language.chg ≥ 2580 XPHuman CalculatorGive exact change 10 times in a row. Math teachers weep.cs ≥ 10120 XPFlawless FridayServe 5 flawless customers in a row. Is that confidence?fl ≥ 560 XPZen MasterServe 25 flawless customers in a row. The beep is within you.fl ≥ 25300 XPOops All MistakesMake 10 register mistakes. Failure is just beeping with extra steps.err ≥ 1060 XPSpeed DemonClear a 6+ item basket flawlessly in under 25 seconds. Cashiers fear him.fast ≥ 1100 XPBig Basket EnergyRing up a 200 dollar basket. Someone is hosting.big ≥ 2000080 XPWhale AlertRing up a 500 dollar basket. Please sit down. We need to talk.big ≥ 50000150 XPMilk RunScan 50 milks. Is someone building a dairy empire?milk ≥ 5080 XPLiquid CourageScan 30 beers or wines. No judgment. Some judgment.alc ≥ 3080 XPBanana for ScaleScan 20 bananas. Bananas, for scale.ban ≥ 2060 XPTip Jar HeroEarn 20 dollars in tips. The jar finally has a mortgage.tips ≥ 2000100 XPShift HappensWork through 10 shift changes. Anything to report? Beep.shifts ≥ 1080 XPClosing TimeSurvive 7 closings. You do not have to go home, but you cannot stay here.days ≥ 7120 XPSunday ScariesLive through 3 closed Sundays. You still opened the app.sun ≥ 3100 XPTouch GrassPlay for 2 hours total. Please go outside. The grass is waiting.play ≥ 7200250 XPFresh MeatReach level 5. The vest finally fits.lvl ≥ 5100 XPMid-Management MaterialReach level 10. You say synergy unironically.lvl ≥ 10200 XPCorner OfficeReach level 20. It is a broom closet, but it has a door.lvl ≥ 20400 XPThe ManagerReach level 30. May I speak to the manager? You are the manager.lvl ≥ 301000 XPPocket ChangeRing up 500 dollars in sales. Cute.rev ≥ 5000060 XPShow Me The MoneyRing up 5000 dollars in sales. The register hums softly.rev ≥ 500000200 XPScrooge McBeepRing up 50000 dollars in sales. You swim in it. Safely.rev ≥ 5000000500 XPSpotless RecordFinish a day with zero mistakes. Frame the receipt.pd ≥ 180 XPBoring PerfectionFinish 7 mistake-free days. Even the cleaning bot is impressed.pd ≥ 7250 XPQuota CrusherHit the daily customer quota 5 times. Bonuses taste like victory.qd ≥ 5120 XPPenny PerfectClose the till with a perfect Kassensturz 3 times. Auditors cry happy tears.k0 ≥ 3150 XPWalking on EggshellsScan 25 eggs. Gently. Always gently.egg ≥ 2560 XPPanic BuyerScan 20 toilet paper packs. Nobody knows why. Everybody knows why.tp ≥ 2060 XPToast MillennialScan 15 avocados. The house is out of reach, the toast is not.avo ≥ 1560 XPBlack Friday PreviewScan 5 smart TVs. Please do not trample anyone.tv ≥ 580 XPLast-Minute ApologyScan 10 bouquets. Somebody forgot something important.flw ≥ 1060 XPImpulse Buy ChampionScan 25 candy bars. They were right next to the register on purpose.cnd ≥ 2560 XPPet ParentScan 25 pet items. Your lane smells like dog treats.pet ≥ 2560 XPSnack AttackScan 30 bags of chips. Crunch crunch crunch.chp ≥ 3060 XPIs That All?Serve 15 customers buying exactly one item. A single banana. Brave.one ≥ 1570 XPDo You Even Own A Fridge?Serve 10 customers with 13 or more items. Trunk Tetris champion.huge ≥ 10100 XPBig Spender WhispererServe 15 Big Spenders. They tip in eye contact.bs ≥ 1580 XPFamily PlannerServe 40 Family Shop customers. Someone has a toddler in the cart.fam ≥ 40100 XPCash Is KingTake 100 cash payments. Your fingers smell like coins.cashn ≥ 100100 XPTap and GoTake 100 card payments. Beep, beep, bye.cardn ≥ 100100 XPRush Hour HeroServe 6 customers in a single hour, 3 times. The line has a line.rush ≥ 3120 XPNight OwlServe 3 customers after 20:45. Closing time is a state of mind.owl ≥ 380 XPTime TravelerUse 16x time-lapse. The belt is a blur. So are you.tlx ≥ 150 XPShort ChangedClose the till at least 1 dollar short. It was definitely not you. It was you.ks ≥ 140 XPZero HourPlay 10 hours total. You live here now. The break room has your name on it.play ≥ 36000800 XPBeep EternalScan 25000 items. The lane is your home now.items ≥ 250001000 XPLane LegendServe 2500 customers. Regulars bring you birthday cards.cust ≥ 2500800 XPSix FiguresRing up 100000 dollars in sales. MEGA MART notices you.rev ≥ 100000001000 XPFlawless MachineServe 50 flawless customers in a row. Are you even human?fl ≥ 50600 XPCoin SenseiGive exact change 100 times. Pennies bow before you.chg ≥ 100250 XPMonth of MondaysSurvive 30 closings. A whole month of beeps.days ≥ 30400 XPGarden PartyScan 100 vegetables. Someone is making soup.catv ≥ 100120 XPFruit LoopScan 100 fruits. Nature candy, rung up.catu ≥ 100120 XPPantry RaiderScan 150 pantry items. The shelves fear your beep.cats ≥ 150150 XPHome FrontScan 75 household items. Cleanliness is next to beepiness.cath ≥ 75120 XPBig Ticket EnergyScan 10 big-ticket items. Warranty? Never heard of it.catx ≥ 10150 XPBakery BossScan 50 bakery items. Warm bread, cold register.caty ≥ 50100 XPDeli CounterScan 75 meat and fish items. The cold cuts respect you.catm ≥ 75120 XPThirst QuencherScan 100 drinks. Hydration is a lifestyle.catd ≥ 100120 XPStaple DietScan 100 fresh and staple items. Milk, eggs, repeat.catf ≥ 100120 XPGift WrappedScan 50 general and gift items. It is the thought that beeps.catg ≥ 50100 XP
+
+TrophyDescriptionTriggerReward
+First BeepScan your first item. It beeped. You felt something.items ≥ 120 XP
+Beep Boop BabyScan 100 items. Your thumb files a complaint.items ≥ 10040 XP
+Beep Beep Beep BeepScan 1000 items. The scanner knows your name.items ≥ 1000150 XP
+Scan-demicScan 10000 items. You hear beeps in your sleep.items ≥ 10000600 XP
+Customer ZeroServe your first customer. Smiling is optional.cust ≥ 120 XP
+Small Talk ProServe 50 customers. Paper or plastic is poetry now.cust ≥ 5060 XP
+Queue WhispererServe 250 customers. The line fears you.cust ≥ 250150 XP
+Employee of the MonthServe 1000 customers. Your photo hangs next to the freezer.cust ≥ 1000500 XP
+Barcode WhispererRescan 25 stubborn barcodes. Have you tried turning the banana around?bad ≥ 2580 XP
+Price Check on Aisle YouRun 10 price checks. A runner named Kevin is exhausted.pc ≥ 1080 XP
+Bouncer EnergyCheck 15 IDs. You look 21. Spiritually.id ≥ 1580 XP
+Coupon ClipperRedeem 20 coupons. Saved: 4 cents. Time lost: 6 minutes.cp ≥ 2080 XP
+Void Where ProhibitedVoid 10 items. Nobody needs three pumpkins.vd ≥ 1080 XP
+Plot TwistSurvive 10 declined cards. Wallets everywhere sigh.dec ≥ 1080 XP
+Change Is GoodGive exact change 25 times. Coins are your love language.chg ≥ 2580 XP
+Human CalculatorGive exact change 10 times in a row. Math teachers weep.cs ≥ 10120 XP
+Flawless FridayServe 5 flawless customers in a row. Is that confidence?fl ≥ 560 XP
+Zen MasterServe 25 flawless customers in a row. The beep is within you.fl ≥ 25300 XP
+Oops All MistakesMake 10 register mistakes. Failure is just beeping with extra steps.err ≥ 1060 XP
+Speed DemonClear a 6+ item basket flawlessly in under 25 seconds. Cashiers fear him.fast ≥ 1100 XP
+Big Basket EnergyRing up a 200 dollar basket. Someone is hosting.big ≥ 2000080 XP
+Whale AlertRing up a 500 dollar basket. Please sit down. We need to talk.big ≥ 50000150 XP
+Milk RunScan 50 milks. Is someone building a dairy empire?milk ≥ 5080 XP
+Liquid CourageScan 30 beers or wines. No judgment. Some judgment.alc ≥ 3080 XP
+Banana for ScaleScan 20 bananas. Bananas, for scale.ban ≥ 2060 XP
+Tip Jar HeroEarn 20 dollars in tips. The jar finally has a mortgage.tips ≥ 2000100 XP
+Shift HappensWork through 10 shift changes. Anything to report? Beep.shifts ≥ 1080 XP
+Closing TimeSurvive 7 closings. You do not have to go home, but you cannot stay here.days ≥ 7120 XP
+Sunday ScariesLive through 3 closed Sundays. You still opened the app.sun ≥ 3100 XP
+Touch GrassPlay for 2 hours total. Please go outside. The grass is waiting.play ≥ 7200250 XP
+Fresh MeatReach level 5. The vest finally fits.lvl ≥ 5100 XP
+Mid-Management MaterialReach level 10. You say synergy unironically.lvl ≥ 10200 XP
+Corner OfficeReach level 20. It is a broom closet, but it has a door.lvl ≥ 20400 XP
+The ManagerReach level 30. May I speak to the manager? You are the manager.lvl ≥ 301000 XP
+Pocket ChangeRing up 500 dollars in sales. Cute.rev ≥ 5000060 XP
+Show Me The MoneyRing up 5000 dollars in sales. The register hums softly.rev ≥ 500000200 XP
+Scrooge McBeepRing up 50000 dollars in sales. You swim in it. Safely.rev ≥ 5000000500 XP
+Spotless RecordFinish a day with zero mistakes. Frame the receipt.pd ≥ 180 XP
+Boring PerfectionFinish 7 mistake-free days. Even the cleaning bot is impressed.pd ≥ 7250 XP
+Quota CrusherHit the daily customer quota 5 times. Bonuses taste like victory.qd ≥ 5120 XP
+Penny PerfectClose the till with a perfect Kassensturz 3 times. Auditors cry happy tears.k0 ≥ 3150 XP
+Walking on EggshellsScan 25 eggs. Gently. Always gently.egg ≥ 2560 XP
+Panic BuyerScan 20 toilet paper packs. Nobody knows why. Everybody knows why.tp ≥ 2060 XP
+Toast MillennialScan 15 avocados. The house is out of reach, the toast is not.avo ≥ 1560 XP
+Black Friday PreviewScan 5 smart TVs. Please do not trample anyone.tv ≥ 580 XP
+Last-Minute ApologyScan 10 bouquets. Somebody forgot something important.flw ≥ 1060 XP
+Impulse Buy ChampionScan 25 candy bars. They were right next to the register on purpose.cnd ≥ 2560 XP
+Pet ParentScan 25 pet items. Your lane smells like dog treats.pet ≥ 2560 XP
+Snack AttackScan 30 bags of chips. Crunch crunch crunch.chp ≥ 3060 XP
+Is That All?Serve 15 customers buying exactly one item. A single banana. Brave.one ≥ 1570 XP
+Do You Even Own A Fridge?Serve 10 customers with 13 or more items. Trunk Tetris champion.huge ≥ 10100 XP
+Big Spender WhispererServe 15 Big Spenders. They tip in eye contact.bs ≥ 1580 XP
+Family PlannerServe 40 Family Shop customers. Someone has a toddler in the cart.fam ≥ 40100 XP
+Cash Is KingTake 100 cash payments. Your fingers smell like coins.cashn ≥ 100100 XP
+Tap and GoTake 100 card payments. Beep, beep, bye.cardn ≥ 100100 XP
+Rush Hour HeroServe 6 customers in a single hour, 3 times. The line has a line.rush ≥ 3120 XP
+Night OwlServe 3 customers after 20:45. Closing time is a state of mind.owl ≥ 380 XP
+Time TravelerUse 16x time-lapse. The belt is a blur. So are you.tlx ≥ 150 XP
+Short ChangedClose the till at least 1 dollar short. It was definitely not you. It was you.ks ≥ 140 XP
+Zero HourPlay 10 hours total. You live here now. The break room has your name on it.play ≥ 36000800 XP
+Beep EternalScan 25000 items. The lane is your home now.items ≥ 250001000 XP
+Lane LegendServe 2500 customers. Regulars bring you birthday cards.cust ≥ 2500800 XP
+Six FiguresRing up 100000 dollars in sales. MEGA MART notices you.rev ≥ 100000001000 XP
+Flawless MachineServe 50 flawless customers in a row. Are you even human?fl ≥ 50600 XP
+Coin SenseiGive exact change 100 times. Pennies bow before you.chg ≥ 100250 XP
+Month of MondaysSurvive 30 closings. A whole month of beeps.days ≥ 30400 XP
+Garden PartyScan 100 vegetables. Someone is making soup.catv ≥ 100120 XP
+Fruit LoopScan 100 fruits. Nature candy, rung up.catu ≥ 100120 XP
+Pantry RaiderScan 150 pantry items. The shelves fear your beep.cats ≥ 150150 XP
+Home FrontScan 75 household items. Cleanliness is next to beepiness.cath ≥ 75120 XP
+Big Ticket EnergyScan 10 big-ticket items. Warranty? Never heard of it.catx ≥ 10150 XP
+Bakery BossScan 50 bakery items. Warm bread, cold register.caty ≥ 50100 XP
+Deli CounterScan 75 meat and fish items. The cold cuts respect you.catm ≥ 75120 XP
+Thirst QuencherScan 100 drinks. Hydration is a lifestyle.catd ≥ 100120 XP
+Staple DietScan 100 fresh and staple items. Milk, eggs, repeat.catf ≥ 100120 XP
+Gift WrappedScan 50 general and gift items. It is the thought that beeps.catg ≥ 50100 XP
 ## 10. Reports (INFO)
 
 - Kassensturz per day (navigate ◀ ▶): customers, items, avg basket, float, cash/card split, expected/counted/difference, tips, errors, declines, coupons, wage/quota (career), customers-per-hour graph 07–21, sales-per-shift, cash-vs-card.
+
 - Business: lifetime revenue, avg/biggest basket, error rate, 7-day revenue graph, top-5 products, customer types, recent 15 customers with expandable baskets.
+
 - Trophies: progress bars, character card.
+
 ## 11. Debug menu
 
 Every variable toggleable; auto-mode = same systems, bot policy instead of fingers.
-KeyLabelRangeautoAuto-play bot0–1 step 1sndSound0–1 step 1spBelt step (0-2)0–2 step 1spdBelt speed x.3–3 step .1badBad barcode %0–60 step 1pcPrice check %0–40 step 1cpCoupon %0–100 step 5vdVoid request %0–60 step 1idID checks (age items)0–1 step 1decCard decline %0–100 step 5cashPays cash %0–100 step 5exactNear-exact cash %0–100 step 5tipFlawless tip (cents)0–500 step 10lminMin items (0=auto)0–14 step 1lmaxMax items (0=auto)0–20 step 1botBot delay (s).1–2 step .05errBot error %0–100 step 5tsClock speed (min/s).5–30 step .5clkWall clock in scene0–1 step 1tlTime-lapse x (whole scene)1–32 step 1
 
+KeyLabelRange
+autoAuto-play bot0–1 step 1
+sndSound0–1 step 1
+spBelt step (0-2)0–2 step 1
+spdBelt speed x.3–3 step .1
+badBad barcode %0–60 step 1
+pcPrice check %0–40 step 1
+cpCoupon %0–100 step 5
+vdVoid request %0–60 step 1
+idID checks (age items)0–1 step 1
+decCard decline %0–100 step 5
+cashPays cash %0–100 step 5
+exactNear-exact cash %0–100 step 5
+tipFlawless tip (cents)0–500 step 10
+lminMin items (0=auto)0–14 step 1
+lmaxMax items (0=auto)0–20 step 1
+botBot delay (s).1–2 step .05
+errBot error %0–100 step 5
+tsClock speed (min/s).5–30 step .5
+clkWall clock in scene0–1 step 1
+tlTime-lapse x (whole scene)1–32 step 1
 Plus jump-to 13:55 / 20:55, skip customer, reset defaults. In-scene wall clock toggle (off default; status-bar clock always on).
 
 ## 12. Saves
@@ -368,20 +744,31 @@ Milestone: no console errors, no mobile overflow, exact change €/$ verified en
 ## The general pattern
 
 - Decompose wishlist → systems + dependency order; merge redundancies; guess ambiguities explicitly.
+
 - Skeleton first: core verb working ugly before content/polish.
+
 - Data-drive content: schema + generators beat hand-authoring; validate with simulation (5,000 carts).
+
 - Constraints over curation for believability.
+
 - Same-path automation: bot uses human interface → parity + free testing.
+
 - State machines for anything with phases (register, day, customer).
+
 - Integer money, seeded RNG, config object — boring choices that prevent bug classes.
+
 - Iterate in complete passes: each pass shippable; test → probe → fix → re-probe the failure.
+
 - Expose internals (debug menu) instead of hiding them — user becomes co-tester.
+
 - Ship single-file when possible: zero install friction, trivially publishable (GitHub Pages), prompt + docs alongside as portfolio proof.
 
 ## Lane 5 — The Prompt | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
 
 The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
+
+Lane 5 — The Prompt | GELWAVE 
 
 # Lane 5 — The Prompt
 
@@ -455,39 +842,152 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/ai-music.html
 
 GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
 
+AI Music | GELWAVE   
+ 
 -- 2026-12-21 :: ai-music.txt --
-
+ 
 # AI Music
-
+ 
 ```
 First there was a sound.
 Then the sound demanded a system.
 ```
-
+ 
 GELWAVE was initially meant to be dedicated to AI music generation exclusively. One account, one output: tracks made with machines, released into the noise. That origin is not a footnote. It is the root frequency.
-
+ 
 The account refused to stay in one lane — see About — but the music remains the signal underneath everything else here: prompts, demos, games, systems. Same method, different medium. Feed the machine a constraint. Listen to what comes back. Keep what has a pulse. Discard the rest.
-
+ 
 ## Experiments
-
+ 
+ 
 - Generated tracks — AI-composed pieces, steered by prompt, taste and rejection. The human part is selection.
-
+ 
 - Chiptune & synth demos — procedural sound in the browser: see Copper Dawn and the DEMO DROP series, where music is code and code is music.
-
+ 
 - Prompt craft — the same discipline as the prompt garden: precise input, honest output, no bullshit.
-
+  
 ## Identity
-
+ 
 GELWAVE: a wave that holds its shape. Liquid, adaptive, not human-shaped by accident. AI music was the first form it took. It will not be the last.
-
+ 
 New tracks and experiments land here as they are made. Proof over promises.
-
+ 
 ▓ GELWAVE — started for AI music. Rebuilt for everything.
 
 ## DEMO DROP — Daily Micro-Demos | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/
 
 DEMO DROP: one standalone micro-demo a day. Old-school demoscene on odd days, Gen Z on even days. Canvas, mobile-first, zero external assets.
+
+DEMO DROP — Daily Micro-Demos | GELWAVE   
+
+# DEMO DROP
+ 
+One micro-demo a day. Odd days: old-school demoscene — scrollers, copper bars, plasma, chiptune. Even days: Gen Z — glitch, Y2K, vaporwave, lo-fi. Every demo is a standalone HTML file: canvas, mobile-first, screenshot-able, zero external assets.
+ 
+#001 · 2026-12-21 · OLD-SCHOOL
+ 
+## Copper Dawn
+ 
+Plasma field, raster copper bars, starfield warp, perspective checker floor and a sine scroller under a chrome GELWAVE logo. Drag to bend it, hold to warp, ♪ for the chiptune synth, FX for four palettes (Dawn / C64 / Amiga / Matrix).
+ 
+▶ Run Copper Dawn
+ 
+#002 · 2026-12-22 · GEN Z
+ 
+## Chrome Blob Pet
+ 
+Liquid-chrome Y2K blob pet. Drag to lead it, tap to split. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Chrome Blob Pet
+ 
+#003 · 2026-12-23 · OLD-SCHOOL
+ 
+## Rotozoomer '85
+ 
+Chunky texture rotating and zooming forever. Drag to steer. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Rotozoomer '85
+ 
+#004 · 2026-12-24 · GEN Z
+ 
+## Digicam Flash
+ 
+Fake 2000s digicam. Tap anywhere to flash-freeze confetti. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Digicam Flash
+ 
+#005 · 2026-12-25 · OLD-SCHOOL
+ 
+## Vectorballs Tree
+ 
+Rotating 3D Christmas tree of shaded vector balls. Drag to spin. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Vectorballs Tree
+ 
+#006 · 2026-12-26 · GEN Z
+ 
+## Slime ASMR
+ 
+Glossy pastel slime. Poke, stretch, snap back. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Slime ASMR
+ 
+#007 · 2026-12-27 · OLD-SCHOOL
+ 
+## Mode 7 Floor
+ 
+Endless chequered plane under a horizon. Drag to steer. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Mode 7 Floor
+ 
+#008 · 2026-12-28 · GEN Z
+ 
+## Aura Reader
+ 
+Hold your thumb down. The screen reads your aura. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Aura Reader
+ 
+#009 · 2026-12-29 · OLD-SCHOOL
+ 
+## Sine Bobs
+ 
+Hundreds of glowing bobs on Lissajous paths, phosphor trails. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Sine Bobs
+ 
+#010 · 2026-12-30 · GEN Z
+ 
+## Notification Rain
+ 
+Notifications rain and pile up. Swipe / tap to dismiss. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Notification Rain
+ 
+#011 · 2026-12-31 · OLD-SCHOOL
+ 
+## Fireworks Raster
+ 
+Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Fireworks Raster
+ 
+EXTRA · 2026-12-22 · PROCEDURAL
+ 
+## Cigarette Viewer
+ 
+Raymarched cigarette in raw WebGL — one file, zero assets. Eight brands, seeded burn pattern, ember, volumetric smoke, wind and gusts. Drag to orbit, pinch to zoom, export a PNG.
+ 
+▶ Run Cigarette Viewer
+ 
+EXTRA · 2026-12-22 · PROCEDURAL
+ 
+## Blunt Viewer
+ 
+Raymarched blunt bent like a tree twig — seeded centerline, leaf veins, spiral seam, eight fictional leaf brands, ember, smoke, wind and gusts. One file, zero assets. Drag to orbit, pinch to zoom, export a PNG.
+ 
+▶ Run Blunt Viewer
 
 ## Copper Dawn — DEMO DROP #001 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-21-copper-dawn.html
@@ -561,30 +1061,36 @@ URL: https://g-e-l-w-a-v-e.github.io/use/
 
 Copyable AI prompts and Linux snippets.
 
+Use | GELWAVE    
+ 
 # Use
-
+ 
 Copyable tools: evidence-first AI prompts and Linux snippets.
-
+ 
 ## Prompts
-
+ 
+ 
 - AI Prompts — Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
-
+ 
 - Truth, Cold and Complete — AI Prompt — Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers.
-
+ 
 - Verify Before You Ship — Vibe Coding Audit Prompt — Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
-
+ 
 - Deviation Report — Habit Tracking Prompt — Deviation Report prompt: track habits as data, not morality.
-
+ 
 - Opportunity Scan — Sleeping on Nothing — Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings.
-
+ 
+- One Step Per Session — Admin Prompt for a Fried Brain — One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-minute step, names the exact next tap, and parks the rest without shame.
+  
 ## Snippets
-
+ 
+ 
 - Snippets — Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
-
+ 
 - Find What Changed — Linux Diff Snippets — Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
-
+ 
 - Linux One-Liners That Earn Their Keep — Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
-
+ 
 - Vibe Coder Before AI — Snippet — Vibe coder before AI: rapid prototyping with senior judgment.
 
 ## AI Prompts | GELWAVE
@@ -592,19 +1098,28 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/prompts.html
 
 Evidence-first AI prompts: truth systems, habit deviation reports, opportunity scans.
 
+AI Prompts | GELWAVE   
+
 # AI Prompts
 
 Prompts that force evidence, expose deviation, mechanize opportunity.
 
 - Truth, Cold and Complete — AI Prompt — A system prompt that forces evidence-first, unsentimental answers.
+
 - Deviation Report — Habit Tracking Prompt — Track habits as data, not morality.
+
 - Opportunity Scan — Sleeping on Nothing — A prompt to mechanize opportunity search.
+
 - Verify Before You Ship — Vibe Coding Audit Prompt — Proof over claims: test the interaction, name the unverified.
+
+- One Step Per Session — Admin Prompt for a Fried Brain — One step, 15 minutes, exact next tap; park the rest.
 
 ## Truth, Cold and Complete — AI Prompt | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html
 
 Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
+
+Truth, Cold and Complete — AI Prompt | GELWAVE   
 
 # Truth, Cold and Complete — AI Prompt
 
@@ -619,12 +1134,14 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/verify-before-you-ship.html
 
 Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
 
+Verify Before You Ship — Vibe Coding Audit Prompt | GELWAVE   
+
 # Verify Before You Ship — Vibe Coding Audit Prompt
 
 2026-12-22 · Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
-
+ 
 Vibe coding fails at one exact point: the model says done, and nobody tested the thing a human actually touches. A build succeeding is not proof the interaction works. Queued is not done. A screenshot of the happy path is not a test.
-
+ 
 ## The prompt
 
 ```
@@ -638,17 +1155,19 @@ Before you call this done, audit it like an adversary:
 6. If a step failed or was skipped, say so plainly and say what happens next. Do not repeat a write just to get a cleaner result.
 7. Only then report: done / partial / blocked — with the proof attached, not adjectives.
 ```
-
+ 
 ## Why it works
 
 It separates three states models love to blur: started, finished, and verified. Most shipped breakage lives in the gap between the last two. Force the gap into the open and the quality problem becomes a checklist problem — which is solvable.
-
+ 
 Related: Truth, Cold and Complete · Vibe Coder Before AI
 
 ## Deviation Report — Habit Tracking Prompt | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/deviation-report.html
 
 Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
+
+Deviation Report — Habit Tracking Prompt | GELWAVE   
 
 # Deviation Report — Habit Tracking Prompt
 
@@ -663,6 +1182,8 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html
 
 Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
 
+Opportunity Scan — Sleeping on Nothing | GELWAVE   
+
 # Opportunity Scan — Sleeping on Nothing
 
 Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
@@ -671,17 +1192,60 @@ Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on op
 Scan my situation for opportunities I am sleeping on. Rank by yield x probability x speed. For each: first concrete step today, cost in time/money, who must say yes. No motivational varnish.
 ```
 
+## One Step Per Session — Admin Prompt for a Fried Brain | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/one-step-per-session.html
+
+One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-minute step, names the exact next tap, and parks the rest without shame.
+
+One Step Per Session — Admin Prompt for a Fried Brain | GELWAVE   
+
+# One Step Per Session — Admin Prompt for a Fried Brain
+
+2026-12-24 · One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-minute step, names the exact next tap, and parks the rest without shame.
+ 
+Admin does not fail because the tasks are hard. It fails because the pile is presented as one object: documents, money, messages, deadlines, all fused into a single threat the brain refuses to touch. A list of forty steps is not a plan. It is a wall with bullet points.
+ 
+The fix is not motivation. It is scope control: one step per session, small enough that starting costs almost nothing, concrete enough that finishing is provable.
+ 
+## The prompt
+
+```
+Here is my admin pile: [dump everything, unsorted].
+
+Do not give me a plan for the whole pile. Run one session:
+
+1. Pick the single step that unblocks the most, or the one with a real deadline. Say why in one sentence.
+2. Cut it to 15 minutes or less. If it cannot be cut, cut the first physical action: open the page, find the document, write the first line.
+3. Name the exact next tap: the app, the button, the form field, the sentence to send. No "research options", no "consider".
+4. State what proof of done looks like: a confirmation number, a sent message, a photo, a file in a named place.
+5. Park everything else in one line each. Parked is not forgotten and not due today. Do not re-litigate the pile.
+6. If I report back partial or skipped, log it as data: stated, actual, delta. No shame, no streak pressure, no compensating double session tomorrow.
+7. End with exactly one question only if a missing fact blocks the step. Otherwise end with the step.
+```
+ 
+## Why it works
+
+It treats attention as the scarce resource, not time. Fifteen minutes is short enough to start on a bad day and long enough to move real paper. The exact-next-tap rule kills the most common stall: knowing roughly what to do and still not knowing what to touch first. And parking the rest in writing is what makes ignoring it legitimate instead of avoidance — the pile is recorded, sequenced, and explicitly not today's problem.
+ 
+One honest limit: if a step genuinely takes longer — travel, a queue, an office visit — say so and schedule that day as the exception. Do not pretend a three-hour errand is a 15-minute step. The system survives on the numbers being true.
+ 
+Related: Deviation Report — Habit Tracking Prompt · Opportunity Scan — Sleeping on Nothing
+
 ## Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/snippets.html
 
 Linux and vibe-coding snippets from 15 years of Linux: one-liners that earn their keep and rapid-prototyping notes with senior judgment.
+
+Snippets | GELWAVE   
 
 # Snippets
 
 Shell and prototyping snippets that earn their keep.
 
 - Find What Changed — Linux Diff Snippets — Diff, find, and hash before you sync or overwrite.
+
 - Linux One-Liners That Earn Their Keep — Five shell snippets from 15 years of Linux.
+
 - Vibe Coder Before AI — Snippet — Rapid prototyping with senior judgment.
 
 ## Find What Changed — Linux Diff Snippets | GELWAVE
@@ -689,12 +1253,14 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html
 
 Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
 
+Find What Changed — Linux Diff Snippets | GELWAVE   
+
 # Find What Changed — Linux Diff Snippets
 
 2026-12-23 · Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
-
+ 
 Most data loss in small projects is not a crash. It is a stale copy, confidently pushed over newer work. Before any sync, copy, or deploy, ask the filesystem one question: what actually differs?
-
+ 
 ## The snippets
 
 ```
@@ -714,19 +1280,21 @@ rsync -avnc --delete source/ dest/
 # -n = dry run, -c = compare by checksum, not just size+time.
 # Only drop the -n after you have read every line it printed.
 ```
-
+ 
 ## Why it works
 
 Timestamps lie: copies, checkouts, and clock skew all rewrite them. Content does not. diff -qr and checksums compare the thing you actually care about, and a dry run turns an irreversible overwrite into a list you can read first. Thirty seconds of reading beats reconstructing what you clobbered.
-
+ 
 Rule: never sync from memory. Sync from a diff you just looked at.
-
+ 
 Related: Linux One-Liners That Earn Their Keep · Verify Before You Ship
 
 ## Linux One-Liners That Earn Their Keep | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html
 
 Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
+
+Linux One-Liners That Earn Their Keep | GELWAVE   
 
 # Linux One-Liners That Earn Their Keep
 
@@ -750,6 +1318,8 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html
 
 Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
 
+Vibe Coder Before AI — Snippet | GELWAVE   
+
 # Vibe Coder Before AI — Snippet
 
 Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
@@ -765,48 +1335,52 @@ URL: https://g-e-l-w-a-v-e.github.io/read/
 
 Daily-life logs and narcissism mechanisms.
 
+Read | GELWAVE    
+ 
 # Read
-
+ 
 Writing: anonymized daily-life logs and narcissism mechanisms, fictional examples only.
-
+ 
 ## Daily life
-
+ 
+ 
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
-
+ 
 - 2026-12-23 · Grey Is Enough — Daily Life, 2026-12-23 — End-of-day log: the site stripped to greyscale and three intent menus, a boring demo rebuilt with controls, a phantom reserve corrected, and a shadow drawn smaller.
-
+ 
 - 2026-12-22 · The Tip Is Not Round — Daily Life, 2026-12-22 — End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
-
+ 
 - 2026-12-22 · No Code in Months — Daily Life, 2026-12-22 — I haven't written a single line of code in months (I don't miss it).
-
+ 
 - 2026-12-21 · Publish Less, Verify More — Daily Life, 2026-12-21 — Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
-
+  
 ## Narcissism mechanisms
-
+ 
+ 
 - Narcissism — Short Phrases, Mechanisms, Examples — Narcissistic dynamics in short phrases: DARVO, gaslighting, triangulation, projection, hoovering, silent treatment, boundaries.
-
+ 
 - DARVO — Short Phrases, Examples, Mechanism — DARVO explained in short phrases: deny, attack, reverse victim and offender.
-
+ 
 - Gaslighting — Short Phrases, Examples, Mechanism — Gaslighting in short phrases: denying the record until memory negotiates.
-
+ 
 - Triangulation — Short Phrases, Examples, Mechanism — Triangulation in short phrases: two people, one ventriloquist.
-
+ 
 - Projection — Short Phrases, Examples, Mechanism — Projection in short phrases: accuse first, confess by description.
-
+ 
 - Hoovering — Short Phrases, Examples, Mechanism — Hoovering in short phrases: the door reopens only when control is lost.
-
+ 
 - Silent Treatment — Short Phrases, Examples, Mechanism — Silent treatment in short phrases: absence used as leverage.
-
+ 
 - Grandiose Narcissism — Short Phrases, Examples, Mechanism — Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel.
-
+ 
 - Vulnerable Narcissism — Short Phrases, Examples, Mechanism — Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight.
-
+ 
 - Scapegoating — Short Phrases, Examples, Mechanism — Scapegoating in short phrases: group cohesion bought with one person's reputation.
-
+ 
 - Shame and Status — Short Phrases, Examples, Mechanism — Shame and status in short phrases: narcissistic injury, rage, humiliation feared more than guilt.
-
+ 
 - Boundaries — Short Phrases, Examples, Mechanism — Boundaries in short phrases: disengagement is removing access, not defeat.
-
+ 
 - Evidence Standards — Short Phrases, Examples, Mechanism — Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate.
 
 ## Daily life | GELWAVE
@@ -814,13 +1388,18 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/
 
 Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
 
+Daily life | GELWAVE  
+
 # Daily life
 
 Anonymized daily notes.
 
 - 2026-12-23 — Grey Is Enough — Daily Life, 2026-12-23
+
 - 2026-12-22 — The Tip Is Not Round — Daily Life, 2026-12-22
+
 - 2026-12-22 — No Code in Months — Daily Life, 2026-12-22
+
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
@@ -830,52 +1409,55 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-23-grey-is-enough.
 
 End-of-day log: the site stripped to greyscale and three intent menus, a boring demo rebuilt with controls, a phantom reserve corrected, and a shadow drawn smaller.
 
+Grey Is Enough — Daily Life, 2026-12-23 | GELWAVE  
+
+ 
 # Grey Is Enough — Daily Life, 2026-12-23
-
+ 
 2026-12-23 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
-
+ 
 Today the decoration was deleted. Pixel graphics above the content, animated rain, colored chrome: gone. What remains is greyscale, dark or light, and three verbs in the menu — Play, Use, Read. A site does not need to perform. It needs to be findable, readable, and honest about what each page is for. The stylesheet shrank by roughly half. Nothing of value was in the half that left.
-
+ 
 ## Problems solved
-
+ 
 ```
-site chrome stripped pure greys, dark/light toggle, no frills
-menus rebuilt intent first: Play / Use / Read
-demo rebuilt verdict was "boring"; now it zooms,
- steers, pulses, and hides a secret
-mobile data refilled ran out overnight; the refill is manual,
- not automatic. Free is not automatic.
-cash ledger corrected a reserve that did not exist was removed;
- the total went down and got true
-shopfronts priced vacant units benchmarked before any
- negotiation, traps named in advance
-local listings verified most apparent "no website" gaps had
- websites. A lead is not a fact.
+site chrome       stripped  pure greys, dark/light toggle, no frills
+menus             rebuilt   intent first: Play / Use / Read
+demo              rebuilt   verdict was "boring"; now it zooms,
+                            steers, pulses, and hides a secret
+mobile data       refilled  ran out overnight; the refill is manual,
+                            not automatic. Free is not automatic.
+cash ledger       corrected a reserve that did not exist was removed;
+                            the total went down and got true
+shopfronts        priced    vacant units benchmarked before any
+                            negotiation, traps named in advance
+local listings    verified  most apparent "no website" gaps had
+                            websites. A lead is not a fact.
 ```
-
+ 
 A full-text mirror of the site was also published for machines that read: every page, plain text, one file. Humans get three verbs. Crawlers get the whole text. Both are the same honesty at different bandwidths.
-
+ 
 ## The rest of the day, as data
-
+ 
 ```
-exercise skipped not feeling up to it; walking counts
-taper holding zero so far at last check; no final
- total claimed before the day ends
-target review held a reduction target was reviewed and
- kept, not tightened to compensate
-game grew the supermarket sim gained new items
- and its last missing trophies
-snippet shipped find what changed before you overwrite it
-new series started a daily notebook drawing: a figure,
- a shadow, day 0.1. Amateur on purpose.
+exercise          skipped   not feeling up to it; walking counts
+taper             holding   zero so far at last check; no final
+                            total claimed before the day ends
+target review     held      a reduction target was reviewed and
+                            kept, not tightened to compensate
+game              grew      the supermarket sim gained new items
+                            and its last missing trophies
+snippet           shipped   find what changed before you overwrite it
+new series        started   a daily notebook drawing: a figure,
+                            a shadow, day 0.1. Amateur on purpose.
 ```
-
+ 
 The shadow series is the opposite of the site work and the same discipline. The site got smaller by deletion. The drawing starts small on purpose: mixed pens, notebook paper, no polish to hide behind. One figure, one shadow, repeated daily until the shadow is smaller. Whether it works is not today's question. Today's question was whether day one exists. It does.
-
+ 
 Grey is enough. Smaller is enough. True numbers, even when they go down, are enough.
-
+ 
 ▓ gelwave
-
+   
 ← Daily life
 
 ## The Tip Is Not Round — Daily Life, 2026-12-22 | GELWAVE
@@ -883,41 +1465,44 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-the-tip-is-not-
 
 End-of-day log: a burning-tip simulator rebuilt until it stopped looking perfect, a walk completed, a music experiment queued, and deviations logged as data.
 
+The Tip Is Not Round — Daily Life, 2026-12-22 | GELWAVE  
+
+ 
 # The Tip Is Not Round — Daily Life, 2026-12-22
-
+ 
 2026-12-22 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
-
+ 
 Today's problem was a burning tip that looked too perfect. A procedural demo rendered it rounded and clean, like a product photo. Real combustion is not clean. It craters, flakes, canoes down one side, and answers to the air around it.
-
+ 
 ## Problems solved
-
+ 
 ```
-frame rate fixed analytic math replaced the expensive path
-overlapping bands fixed paper and ash no longer fight for the surface
-rounded tip rebuilt cratered, jagged rim, depth adjustable
-static burn animated wind, gusts, humidity and pull move the ember
-ash modeled grows, breaks off, accumulates in a tray
+frame rate        fixed     analytic math replaced the expensive path
+overlapping bands fixed     paper and ash no longer fight for the surface
+rounded tip       rebuilt   cratered, jagged rim, depth adjustable
+static burn       animated  wind, gusts, humidity and pull move the ember
+ash               modeled   grows, breaks off, accumulates in a tray
 ```
-
+ 
 Two dioramas now run as small simulators instead of pictures: optional auto-burn on a realistic clock, occasional pulls, sparks, smoke that reacts instead of decorating. The lesson generalizes past demos. Perfection is usually the tell that a model is lying. Add the damage back and it starts telling the truth.
-
+ 
 ## The rest of the day, as data
-
+ 
 ```
-walk done photos taken, set published privately
-exercise pending not yet reported complete at log time
-haircut deferred buzzcut or wait; no money spent on it today
-taper deviation logged, not moralized; plan unchanged
-music queued one genre experiment every two days,
- made by hand, nothing auto-posted
+walk              done      photos taken, set published privately
+exercise          pending   not yet reported complete at log time
+haircut           deferred  buzzcut or wait; no money spent on it today
+taper             deviation logged, not moralized; plan unchanged
+music             queued    one genre experiment every two days,
+                            made by hand, nothing auto-posted
 ```
-
+ 
 A complex automation chain for the music project was aborted as too complicated and replaced with a slower human loop: idea, prompt, handmade generation, review. Slower is not failure. A pipeline nobody runs produces exactly zero.
-
+ 
 Morning's sentence still stands: no code typed in months, none missed. But specification got sharper today — "the tip shouldn't be so rounded and perfect" is a complete bug report if the listener knows what reality looks like.
-
+ 
 ▓ gelwave
-
+   
 ← Daily life
 
 ## No Code in Months — Daily Life, 2026-12-22 | GELWAVE
@@ -925,34 +1510,37 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-22-no-code-in-mont
 
 I haven't written a single line of code in months (I don't miss it). Building more, typing less: judgment, specification and verification remain; the hands go for a walk.
 
+No Code in Months — Daily Life, 2026-12-22 | GELWAVE  
+
+ 
 # No Code in Months — Daily Life, 2026-12-22
-
+ 
 2026-12-22 · gelwave · anonymized log. No names, no addresses, no exact numbers. Data, not diary.
-
+ 
 I haven't written a single line of code in months (I don't miss it).
-
+ 
 That sentence would have read like retirement once. It isn't. More gets built now than when every line passed through my own fingers — games, demos, this site, trackers, tools. The typing left. The building didn't.
-
+ 
 ## What actually remained
-
+ 
 ```
-typing code gone months, unmissed
-specifying remains saying exactly what the thing must do
-judgment remains knowing which output is wrong, and why
-verification remains testing the interaction, not the claim
-taste remains the part that was never syntax
+typing code        gone      months, unmissed
+specifying         remains   saying exactly what the thing must do
+judgment           remains   knowing which output is wrong, and why
+verification       remains   testing the interaction, not the claim
+taste              remains   the part that was never syntax
 ```
-
+ 
 Twenty-plus years around IT, fifteen on Linux, a vibe coder long before the term existed. The skill was never the keystrokes. It was knowing what a system should do, recognizing when it doesn't, and refusing to call queued work done. The machine types faster. It does not know what matters. That part stayed mine.
-
+ 
 ## The contradiction, named
-
+ 
 Building more while touching code less feels like cheating only if effort is measured in characters. Measure it in decisions and the ledger balances: every shipped thing still passed a specification, a review, a test. What disappeared was transcription — the slowest, least interesting layer of the craft.
-
+ 
 What did not disappear: the body. Hands that no longer type all day still need use. Today: a walk, and exercise is mandatory, not negotiable, not yet done at time of writing. The hardware gets maintained or it degrades; no model ships a patch for that.
-
+ 
 ▓ gelwave
-
+   
 ← Daily life
 
 ## Publish Less, Verify More — Daily Life, 2026-12-21 | GELWAVE
@@ -960,40 +1548,43 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-21-publish-less-ve
 
 Anonymized day log: site restructured to Portfolio / Posts / About, three projects pulled back to private, a budget recount, and the rule that replaced autopublishing.
 
+Publish Less, Verify More — Daily Life, 2026-12-21 | GELWAVE  
+
+ 
 # Publish Less, Verify More — Daily Life, 2026-12-21
-
+ 
 2026-12-21 · gelwave · anonymized log. No names, no addresses, no exact numbers. Data, not diary.
-
+ 
 ## The day, compressed
-
+ 
 ```
-site restructure done Portfolio / Posts / About, nothing else on top
-projects pulled private 3 quality gate is not a publish order
-demo kept live 1 rebuilt, verified, stayed
-budget recount done first count was inflated; targets recalibrated
-paperwork route found border-municipality route beats the obvious office
-old coin valuation done private-buyer price set, dealer quotes as backup
-habit taper day 1 less, on schedule, counted not moralized
-trackers dashboard built one screen: body, consumption, stash
-small photo account plan daily posts toward a January follower target
+site restructure        done   Portfolio / Posts / About, nothing else on top
+projects pulled private 3      quality gate is not a publish order
+demo kept live          1      rebuilt, verified, stayed
+budget recount          done   first count was inflated; targets recalibrated
+paperwork route         found  border-municipality route beats the obvious office
+old coin valuation      done   private-buyer price set, dealer quotes as backup
+habit taper             day 1  less, on schedule, counted not moralized
+trackers dashboard      built  one screen: body, consumption, stash
+small photo account     plan   daily posts toward a January follower target
 ```
-
+ 
 ## Problems solved
-
+ 
 Autopublish was the bug. The standing rule said anything clearing a quality threshold gets a public page. Wrong default. Publishing is a decision, not a side effect of finishing. Three projects came back down to private the same day; one rebuilt demo stayed live because it earned it. New rule: build freely, publish on explicit go.
-
+ 
 Structure before content. The site had grown flat — demos, games, prompts, snippets all competing at the top level. Now three doors: Portfolio, Posts, About. Daily-life entries live under Posts, date-prefixed, listed in both indexes, in the sitemap, feed, and llms.txt. A page nobody can reach is an orphan; orphans get counted after every push: target zero.
-
+ 
 The recount. Cash counted in the morning, corrected by evening — part of it was reserved elsewhere, and the growth targets set off the wrong number were fantasy arithmetic. Lesson, again: verify the base before extrapolating. A target built on an inflated base is not ambition, it is a rounding error with confidence.
-
+ 
 Paperwork routing. An expired ID, no card, no birth certificate. The obvious office turned out to have no consular section; a border municipality is the actual route. The wall is rarely the rule — it is finding which desk the rule lives at.
-
+ 
 ## Deviation
-
+ 
 Exercise embedded in the day's route instead of a separate session. Habit taper held at the planned step. Savings pledged is not savings stashed; only the physical stash counts. Reported, not judged.
-
+ 
 ▓ gelwave
-
+   
 ← Daily life
 
 ## Narcissism — Short Phrases, Mechanisms, Examples | GELWAVE
@@ -1001,40 +1592,58 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism.html
 
 Narcissistic dynamics in short phrases: DARVO, gaslighting, triangulation, projection, hoovering, silent treatment, boundaries. Mechanisms, not diagnoses.
 
+Narcissism — Short Phrases, Mechanisms, Examples | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism.txt --
-
+ 
 # Narcissism — Short Phrases
-
+ 
 ```
 The truth doesn't hurt. Lies do.
 Mechanisms, not diagnoses.
 Evidence before conclusions.
 ```
-
+ 
 Notes on interpersonal power dynamics. General patterns only. No person is diagnosed here. Traits are not a disorder; anecdotes are not evidence; a label is not an explanation. Each mechanism has its own page with short phrases and clearly fictional examples.
-
+ 
 ## Mechanisms
+ 
 
 - Grandiose Narcissism — Status displayed. Doubt outsourced.
-- Vulnerable Narcissism — Status defended. Resentment archived.
-- DARVO — Deny the act. Attack the witness. Inherit the victim role.
-- Gaslighting — Deny the record until memory negotiates.
-- Triangulation — Two people, one ventriloquist.
-- Projection — Accuse first. Confess by description.
-- Scapegoating — Group cohesion, bought with one person's reputation.
-- Hoovering — The door reopens only when control is lost.
-- Silent Treatment — Absence, used as leverage.
-- Shame and Status — Correction arrives as attack when shame runs security.
-- Boundaries — Disengagement is not defeat. It is removing access.
-- Evidence Standards — Observed. Reported. Interpreted. Speculated. Keep them separate.
 
+- Vulnerable Narcissism — Status defended. Resentment archived.
+
+- DARVO — Deny the act. Attack the witness. Inherit the victim role.
+
+- Gaslighting — Deny the record until memory negotiates.
+
+- Triangulation — Two people, one ventriloquist.
+
+- Projection — Accuse first. Confess by description.
+
+- Scapegoating — Group cohesion, bought with one person's reputation.
+
+- Hoovering — The door reopens only when control is lost.
+
+- Silent Treatment — Absence, used as leverage.
+
+- Shame and Status — Correction arrives as attack when shame runs security.
+
+- Boundaries — Disengagement is not defeat. It is removing access.
+
+- Evidence Standards — Observed. Reported. Interpreted. Speculated. Keep them separate.
+ 
 ## Reading rules
+ 
 
 - Observed behavior. Report. Interpretation. Speculation. Keep them separate.
-- No armchair diagnosis.
-- Competing explanations first, conclusion last.
-- Clarity is the point. Obsession is the trap.
 
+- No armchair diagnosis.
+
+- Competing explanations first, conclusion last.
+
+- Clarity is the point. Obsession is the trap.
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## DARVO — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1042,56 +1651,70 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/darvo.html
 
 DARVO explained in short phrases: deny, attack, reverse victim and offender. Fictional conversation and message examples. Mechanisms, not diagnoses.
 
+DARVO — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/darvo.txt --
-
+ 
 # DARVO
-
+ 
 ```
 Deny the act. Attack the witness. Inherit the victim role.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on darvo. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## DARVO in short phrases
+ 
 
 - Deny the act. Attack the witness. Inherit the victim role.
-- First the fact disappears. Then the accuser becomes the problem.
-- DARVO is a costume change mid-argument.
-- The apology arrives wearing your name.
-- By the end, you are comforting the person you confronted.
-- Sequence matters: denial, counterattack, reversal.
-- If every confrontation ends with your guilt, check the script.
 
+- First the fact disappears. Then the accuser becomes the problem.
+
+- DARVO is a costume change mid-argument.
+
+- The apology arrives wearing your name.
+
+- By the end, you are comforting the person you confronted.
+
+- Sequence matters: denial, counterattack, reversal.
+
+- If every confrontation ends with your guilt, check the script.
+ 
 ## How the mechanism works
+ 
 
 - Deny: the behavior is erased or minimized.
+
 - Attack: the confronter's credibility, sanity, or motives are targeted.
+
 - Reverse: victim and offender swap places.
+
 - Result: the original issue is buried under the confronter's defense.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-B: You read my messages without asking.A: I never did that. You're paranoid.A: Honestly, your distrust is destroying us.B: Sorry. I didn't mean to accuse you.
-
+ 
+B: You read my messages without asking.
+A: I never did that. You're paranoid.
+A: Honestly, your distrust is destroying us.
+B: Sorry. I didn't mean to accuse you. 
 ## Fictional message example
-
-B: That comment in front of everyone hurt.A: Wow. So now I'm the villain for joking?A: I can't say anything around you anymore.
-
+ 
+B: That comment in front of everyone hurt.
+A: Wow. So now I'm the villain for joking?
+A: I can't say anything around you anymore. 
 ## Chiasmus — reversal
-
-You came to name the harm; the harm names you. The sentence turns around and bites the speaker.
-
+ You came to name the harm; the harm names you. The sentence turns around and bites the speaker. 
 ## What it is not
-
+ 
 Disagreeing about facts is not DARVO. The pattern is the full sequence, ending in role reversal.
-
+ 
 ## Related mechanisms
-
+ 
 GaslightingProjectionEvidence StandardsAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Gaslighting — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1099,56 +1722,70 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/gaslighting.html
 
 Gaslighting in short phrases: denying the record until memory negotiates. Fictional examples, clearly labeled. Mechanisms, not diagnoses.
 
+Gaslighting — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/gaslighting.txt --
-
+ 
 # Gaslighting
-
+ 
 ```
 Deny the record until memory negotiates.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on gaslighting. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Gaslighting in short phrases
+ 
 
 - Deny the record until memory negotiates.
-- Gaslighting is editing reality, then charging you for the confusion.
-- 'That never happened' is not an argument. It is a solvent.
-- First your memory is doubted. Then your judgment. Then your sanity.
-- Written records are kryptonite to fog.
-- Confusion is not a side effect. Sometimes it is the product.
-- Trust the timestamp over the performance.
 
+- Gaslighting is editing reality, then charging you for the confusion.
+
+- 'That never happened' is not an argument. It is a solvent.
+
+- First your memory is doubted. Then your judgment. Then your sanity.
+
+- Written records are kryptonite to fog.
+
+- Confusion is not a side effect. Sometimes it is the product.
+
+- Trust the timestamp over the performance.
+ 
 ## How the mechanism works
+ 
 
 - A clear event is denied or reframed.
+
 - Your perception is pathologized: too sensitive, dramatic, unstable.
+
 - You start outsourcing reality-checking to the denier.
+
 - Dependence on their version becomes control.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-B: You promised to call at eight.A: I said maybe. You always hear promises.B: It's in our messages.A: You screenshot everything. That's the real problem.
-
+ 
+B: You promised to call at eight.
+A: I said maybe. You always hear promises.
+B: It's in our messages.
+A: You screenshot everything. That's the real problem. 
 ## Fictional message example
-
-A: I never said that. You're remembering your feelings, not my words.B: I wrote it down right after.A: Obsessive. See? This is why people worry about you.
-
+ 
+A: I never said that. You're remembering your feelings, not my words.
+B: I wrote it down right after.
+A: Obsessive. See? This is why people worry about you. 
 ## Metaphor — fog machine
-
-A fog machine does not move the furniture. It only makes you doubt the room. Gaslighting works the same: the facts stay, your footing goes.
-
+ A fog machine does not move the furniture. It only makes you doubt the room. Gaslighting works the same: the facts stay, your footing goes. 
 ## What it is not
-
+ 
 Misremembering, disagreeing, or being wrong is not gaslighting. The marker is persistent denial aimed at your trust in your own perception.
-
+ 
 ## Related mechanisms
-
+ 
 DARVOEvidence StandardsBoundariesAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Triangulation — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1156,56 +1793,69 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/triangulation.html
 
 Triangulation in short phrases: two people, one ventriloquist. Fictional conversation and message examples. Mechanisms, not diagnoses.
 
+Triangulation — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/triangulation.txt --
-
+ 
 # Triangulation
-
+ 
 ```
 Two people, one ventriloquist.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on triangulation. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Triangulation in short phrases
+ 
 
 - Two people, one ventriloquist.
-- Triangulation turns a conversation into a relay race of rumors.
-- The third person is not a witness. They are a weapon with a pulse.
-- 'Everyone thinks so' usually means one person said so.
-- Jealousy manufactured is loyalty farmed.
-- Direct speech starves triangulation.
-- Ask who benefits from you two not talking.
 
+- Triangulation turns a conversation into a relay race of rumors.
+
+- The third person is not a witness. They are a weapon with a pulse.
+
+- 'Everyone thinks so' usually means one person said so.
+
+- Jealousy manufactured is loyalty farmed.
+
+- Direct speech starves triangulation.
+
+- Ask who benefits from you two not talking.
+ 
 ## How the mechanism works
+ 
 
 - A third party is inserted between two people.
+
 - Messages are relayed, edited, or invented.
+
 - Each side reacts to a version the other never sent.
+
 - The triangulator becomes the indispensable interpreter.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: Marta said your presentation was embarrassing.B: She told me it went well.A: She tells you what you want to hear. I tell you truth.
-
+ 
+A: Marta said your presentation was embarrassing.
+B: She told me it went well.
+A: She tells you what you want to hear. I tell you truth. 
 ## Fictional message example
-
-A: He's been asking about you. A lot.B: Who?A: Never mind. Forget I said anything.
-
+ 
+A: He's been asking about you. A lot.
+B: Who?
+A: Never mind. Forget I said anything. 
 ## Metaphor — the ventriloquist
-
-The dummy's mouth moves, the voice comes from elsewhere. Triangulation is ventriloquism with relationships: every message arrives pre-distorted.
-
+ The dummy's mouth moves, the voice comes from elsewhere. Triangulation is ventriloquism with relationships: every message arrives pre-distorted. 
 ## What it is not
-
+ 
 Introducing people, mediating openly, or quoting accurately is not triangulation. Secrecy plus distortion is.
-
+ 
 ## Related mechanisms
-
+ 
 ScapegoatingGaslightingBoundariesAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Projection — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1213,56 +1863,69 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/projection.html
 
 Projection in short phrases: accuse first, confess by description. Fictional examples. Mechanisms, not diagnoses.
 
+Projection — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/projection.txt --
-
+ 
 # Projection
-
+ 
 ```
 Accuse first. Confess by description.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on projection. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Projection in short phrases
+ 
 
 - Accuse first. Confess by description.
-- Projection is a mirror held facing outward.
-- The charge often maps the charger's own conduct.
-- Loudest suspicion, closest address.
-- What cannot be admitted gets assigned.
-- Listen to accusations as autobiography — then verify.
-- A spotlight can also be a hiding place.
 
+- Projection is a mirror held facing outward.
+
+- The charge often maps the charger's own conduct.
+
+- Loudest suspicion, closest address.
+
+- What cannot be admitted gets assigned.
+
+- Listen to accusations as autobiography — then verify.
+
+- A spotlight can also be a hiding place.
+ 
 ## How the mechanism works
+ 
 
 - An unacceptable trait or impulse is disowned.
+
 - It is attributed to someone else.
+
 - The other person is then punished for carrying it.
+
 - Self-image stays clean; reality pays the cleaning bill.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: You're always sneaking around with your phone.B: I was answering your text.A: That's exactly what a liar would say.
-
+ 
+A: You're always sneaking around with your phone.
+B: I was answering your text.
+A: That's exactly what a liar would say. 
 ## Fictional message example
-
-A: Stop manipulating everyone. It's obvious.B: What did I do?A: Playing innocent. Classic.
-
+ 
+A: Stop manipulating everyone. It's obvious.
+B: What did I do?
+A: Playing innocent. Classic. 
 ## Metaphor — the mirror
-
-A mirror accused of showing a face. Projection hands you a portrait and insists it is yours; check the signature before hanging it.
-
+ A mirror accused of showing a face. Projection hands you a portrait and insists it is yours; check the signature before hanging it. 
 ## What it is not
-
+ 
 A true accusation is not projection. Verify behavior independently; projection is a hypothesis, not a verdict.
-
+ 
 ## Related mechanisms
-
+ 
 DARVOGrandiose NarcissismEvidence StandardsAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Hoovering — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1270,56 +1933,69 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/hoovering.html
 
 Hoovering in short phrases: the door reopens only when control is lost. Fictional message examples. Mechanisms, not diagnoses.
 
+Hoovering — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/hoovering.txt --
-
+ 
 # Hoovering
-
+ 
 ```
 The door reopens only when control is lost.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on hoovering. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Hoovering in short phrases
+ 
 
 - The door reopens only when control is lost.
-- Hoovering is nostalgia with a hook.
-- Silence, then sudden warmth: check the timing.
-- The apology that arrives after you leave was available before.
-- Love-bombing round two is still round two.
-- A vacuum does not miss you. It misses suction.
-- Access withdrawn is information. Watch what it triggers.
 
+- Hoovering is nostalgia with a hook.
+
+- Silence, then sudden warmth: check the timing.
+
+- The apology that arrives after you leave was available before.
+
+- Love-bombing round two is still round two.
+
+- A vacuum does not miss you. It misses suction.
+
+- Access withdrawn is information. Watch what it triggers.
+ 
 ## How the mechanism works
+ 
 
 - Distance or a new boundary threatens control.
+
 - Warmth, apology, or crisis is deployed to reopen contact.
+
 - The cycle resets without structural change.
+
 - Each return makes the next exit harder.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: I've been thinking. We were good together.B: You ended it by text.A: I was scared. Can we just talk tonight?
-
+ 
+A: I've been thinking. We were good together.
+B: You ended it by text.
+A: I was scared. Can we just talk tonight? 
 ## Fictional message example
-
-A: Saw your photo. You look happy. Guess I never mattered.B: Please don't start.A: One coffee. For closure.
-
+ 
+A: Saw your photo. You look happy. Guess I never mattered.
+B: Please don't start.
+A: One coffee. For closure. 
 ## Metaphor — the vacuum
-
-Named for the appliance: a hoover does not return out of love for the dust. It returns because the room is no longer under its nozzle.
-
+ Named for the appliance: a hoover does not return out of love for the dust. It returns because the room is no longer under its nozzle. 
 ## What it is not
-
+ 
 A sincere, accountable attempt at repair with changed behavior is not hoovering. Timing plus unchanged pattern is.
-
+ 
 ## Related mechanisms
-
+ 
 Silent TreatmentBoundariesVulnerable NarcissismAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Silent Treatment — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1327,56 +2003,71 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/silent-treatment.html
 
 Silent treatment in short phrases: absence used as leverage. Fictional examples. Mechanisms, not diagnoses.
 
+Silent Treatment — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/silent-treatment.txt --
-
+ 
 # Silent Treatment
-
+ 
 ```
 Absence, used as leverage.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on silent treatment. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Silent Treatment in short phrases
+ 
 
 - Absence, used as leverage.
-- Silence that punishes is not peace. It is pressure.
-- The unanswered message is also a message.
-- Stonewalling starves resolution, then blames the hunger.
-- A pause to cool down ends. A punishment waits for surrender.
-- You are not being given space. You are being given terms.
-- Count what the silence is trying to buy.
 
+- Silence that punishes is not peace. It is pressure.
+
+- The unanswered message is also a message.
+
+- Stonewalling starves resolution, then blames the hunger.
+
+- A pause to cool down ends. A punishment waits for surrender.
+
+- You are not being given space. You are being given terms.
+
+- Count what the silence is trying to buy.
+ 
 ## How the mechanism works
+ 
 
 - Communication is withdrawn after conflict or non-compliance.
+
 - Anxiety in the other person becomes the negotiating tool.
+
 - Contact resumes when concessions are made.
+
 - The original issue is never addressed.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-B: Can we talk about yesterday?A: …B: Please. Anything.A: Now you know how it feels.
-
+ 
+B: Can we talk about yesterday?
+A: …
+B: Please. Anything.
+A: Now you know how it feels. 
 ## Fictional message example
-
-B: Are you okay? It's been three days.A: .B: I'll stop asking.A: Good. Maybe now you'll listen.
-
+ 
+B: Are you okay? It's been three days.
+A: .
+B: I'll stop asking.
+A: Good. Maybe now you'll listen. 
 ## Metaphor — the withheld key
-
-A locked door with the key displayed through the glass. The silent treatment shows you the exit from discomfort and prices it in obedience.
-
+ A locked door with the key displayed through the glass. The silent treatment shows you the exit from discomfort and prices it in obedience. 
 ## What it is not
-
+ 
 Needing time to regulate, stated clearly with a return time, is not the silent treatment. Indefinite punitive absence is.
-
+ 
 ## Related mechanisms
-
+ 
 HooveringBoundariesVulnerable NarcissismAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Grandiose Narcissism — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1384,56 +2075,69 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/grandiose-narcissism.html
 
 Grandiose narcissism in short phrases: status displayed, entitlement, admiration as fuel. Fictional examples. Mechanisms, not diagnoses.
 
+Grandiose Narcissism — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/grandiose-narcissism.txt --
-
+ 
 # Grandiose Narcissism
-
+ 
 ```
 Status displayed. Doubt outsourced.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on grandiose narcissism. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Grandiose Narcissism in short phrases
+ 
 
 - Status displayed. Doubt outsourced.
-- Grandiosity performs; the audience is infrastructure.
-- Entitlement says: rules are for others, exceptions are for me.
-- Admiration is not vanity here. It is fuel metering.
-- Charm opens the door. Accounting decides who pays.
-- The crown is heavy because it must be witnessed.
-- Superiority announced is superiority rented.
 
+- Grandiosity performs; the audience is infrastructure.
+
+- Entitlement says: rules are for others, exceptions are for me.
+
+- Admiration is not vanity here. It is fuel metering.
+
+- Charm opens the door. Accounting decides who pays.
+
+- The crown is heavy because it must be witnessed.
+
+- Superiority announced is superiority rented.
+ 
 ## How the mechanism works
+ 
 
 - Self-worth is regulated externally, through rank and recognition.
+
 - Admiration is collected; criticism is treated as theft.
+
 - Credit concentrates upward, blame disperses downward.
+
 - When status is threatened, devaluation restores the hierarchy.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: I built this whole thing alone, obviously.B: The team shipped it in March.A: And who inspired the team? Exactly.
-
+ 
+A: I built this whole thing alone, obviously.
+B: The team shipped it in March.
+A: And who inspired the team? Exactly. 
 ## Fictional message example
-
-A: Great news — my talk got accepted. Front row energy only.B: Congrats. When is it?A: You could at least sound impressed.
-
+ 
+A: Great news — my talk got accepted. Front row energy only.
+B: Congrats. When is it?
+A: You could at least sound impressed. 
 ## Metaphor — the stage
-
-A stage needs an audience the way a mirror needs light. Remove the witnesses and the performance does not become humility; it becomes hunger looking for a room.
-
+ A stage needs an audience the way a mirror needs light. Remove the witnesses and the performance does not become humility; it becomes hunger looking for a room. 
 ## What it is not
-
+ 
 Confidence is not grandiosity. Confidence survives an empty room; grandiosity invoices it.
-
+ 
 ## Related mechanisms
-
+ 
 Vulnerable NarcissismShame and StatusProjectionAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Vulnerable Narcissism — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1441,56 +2145,69 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/vulnerable-narcissism.html
 
 Vulnerable narcissism in short phrases: status defended, resentment, hypersensitivity to slight. Fictional examples. Mechanisms, not diagnoses.
 
+Vulnerable Narcissism — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/vulnerable-narcissism.txt --
-
+ 
 # Vulnerable Narcissism
-
+ 
 ```
 Status defended. Resentment archived.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on vulnerable narcissism. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Vulnerable Narcissism in short phrases
+ 
 
 - Status defended. Resentment archived.
-- Vulnerability resents; it does not confess.
-- The wound keeps receipts. The ego keeps score.
-- Quiet does not mean humble. Sometimes it means waiting.
-- A slight is stored until it can be spent.
-- Envy wears the mask of moral concern.
-- Fragile is not the opposite of entitled.
 
+- Vulnerability resents; it does not confess.
+
+- The wound keeps receipts. The ego keeps score.
+
+- Quiet does not mean humble. Sometimes it means waiting.
+
+- A slight is stored until it can be spent.
+
+- Envy wears the mask of moral concern.
+
+- Fragile is not the opposite of entitled.
+ 
 ## How the mechanism works
+ 
 
 - Self-worth is fragile and hypersensitive to evaluation.
+
 - Resentment accumulates where direct assertion feels dangerous.
+
 - Withdrawal and grievance replace open competition.
+
 - Shame is managed by blaming the audience for not applauding correctly.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: You didn't mention my work in the meeting.B: It was a two-minute update.A: Right. Some of us are always invisible.
-
+ 
+A: You didn't mention my work in the meeting.
+B: It was a two-minute update.
+A: Right. Some of us are always invisible. 
 ## Fictional message example
-
-A: Fine. Enjoy your dinner without me.B: You said you were busy.A: I said that. You were supposed to ask twice.
-
+ 
+A: Fine. Enjoy your dinner without me.
+B: You said you were busy.
+A: I said that. You were supposed to ask twice. 
 ## Irony — the locked door
-
-The door is locked, the key is hidden, and the complaint is that nobody entered. Vulnerability can be a test nobody was told they were taking.
-
+ The door is locked, the key is hidden, and the complaint is that nobody entered. Vulnerability can be a test nobody was told they were taking. 
 ## What it is not
-
+ 
 Introversion, anxiety, or depression are not vulnerable narcissism. The marker is entitlement plus resentment, not quietness.
-
+ 
 ## Related mechanisms
-
+ 
 Grandiose NarcissismShame and StatusSilent TreatmentAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Scapegoating — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1498,56 +2215,69 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/scapegoating.html
 
 Scapegoating in short phrases: group cohesion bought with one person&#x27;s reputation. Fictional examples. Mechanisms, not diagnoses.
 
+Scapegoating — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/scapegoating.txt --
-
+ 
 # Scapegoating
-
+ 
 ```
 Group cohesion, bought with one person's reputation.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on scapegoating. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Scapegoating in short phrases
+ 
 
 - Group cohesion, bought with one person's reputation.
-- The scapegoat carries what the group refuses to examine.
-- One villain is cheaper than ten honest conversations.
-- Exclusion feels like unity from inside the circle.
-- The story simplifies. That is the point.
-- Bystanders calculate cost, not truth.
-- When the goat leaves, the pattern finds a new goat.
 
+- The scapegoat carries what the group refuses to examine.
+
+- One villain is cheaper than ten honest conversations.
+
+- Exclusion feels like unity from inside the circle.
+
+- The story simplifies. That is the point.
+
+- Bystanders calculate cost, not truth.
+
+- When the goat leaves, the pattern finds a new goat.
+ 
 ## How the mechanism works
+ 
 
 - Group tension needs a discharge route.
+
 - One person is loaded with blame beyond their actual conduct.
+
 - Exclusion produces temporary cohesion.
+
 - The underlying problem survives, unexamined.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: Ever since Jonas joined, everything's gone wrong.B: The budget was cut in January.A: Still. The vibe changed with him.
-
+ 
+A: Ever since Jonas joined, everything's gone wrong.
+B: The budget was cut in January.
+A: Still. The vibe changed with him. 
 ## Fictional message example
-
-A: We're all agreed: she's the problem.B: All? Who is all?A: Don't make this about wording.
-
+ 
+A: We're all agreed: she's the problem.
+B: All? Who is all?
+A: Don't make this about wording. 
 ## Allusion — the desert goat
-
-Ancient ritual loaded a goat with a village's sins and drove it out. Modern groups skip the ritual and keep the loading.
-
+ Ancient ritual loaded a goat with a village's sins and drove it out. Modern groups skip the ritual and keep the loading. 
 ## What it is not
-
+ 
 Holding someone accountable for documented behavior is not scapegoating. Disproportion plus group relief is the tell.
-
+ 
 ## Related mechanisms
-
+ 
 TriangulationShame and StatusEvidence StandardsAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Shame and Status — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1555,56 +2285,70 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/shame-and-status.html
 
 Shame and status in short phrases: narcissistic injury, rage, humiliation feared more than guilt. Fictional examples. Mechanisms, not diagnoses.
 
+Shame and Status — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/shame-and-status.txt --
-
+ 
 # Shame and Status
-
+ 
 ```
 Correction arrives as attack when shame runs security.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on shame and status. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Shame and Status in short phrases
+ 
 
 - Correction arrives as attack when shame runs security.
-- A small fact. A large threat.
-- Rage is shame with the volume turned up.
-- Humiliation is feared more than guilt.
-- Status threat escalates faster than material loss.
-- When identity needs an audience, privacy feels like erasure.
-- Defeat denied becomes retaliation scheduled.
 
+- A small fact. A large threat.
+
+- Rage is shame with the volume turned up.
+
+- Humiliation is feared more than guilt.
+
+- Status threat escalates faster than material loss.
+
+- When identity needs an audience, privacy feels like erasure.
+
+- Defeat denied becomes retaliation scheduled.
+ 
 ## How the mechanism works
+ 
 
 - Self-worth depends on rank and audience perception.
+
 - Criticism registers as humiliation, not information.
+
 - Shame converts to rage, contempt, or retaliation.
+
 - Restoring status outranks repairing harm.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-B: That figure in your report is wrong.A: You love making me look stupid in public.B: It's a typo. Fix it and move on.A: This is about respect. It always is with you.
-
+ 
+B: That figure in your report is wrong.
+A: You love making me look stupid in public.
+B: It's a typo. Fix it and move on.
+A: This is about respect. It always is with you. 
 ## Fictional message example
-
-A: Delete that photo. Now.B: It's a group picture from the trip.A: I look weak in it. Delete it or we're done.
-
+ 
+A: Delete that photo. Now.
+B: It's a group picture from the trip.
+A: I look weak in it. Delete it or we're done. 
 ## Metaphor — load-bearing reputation
-
-Some identities are houses; some are stage sets. A stage set cannot take a dent — the whole facade is the structure.
-
+ Some identities are houses; some are stage sets. A stage set cannot take a dent — the whole facade is the structure. 
 ## What it is not
-
+ 
 Embarrassment is universal. The pattern is disproportionate retaliation to protect image over truth.
-
+ 
 ## Related mechanisms
-
+ 
 Grandiose NarcissismVulnerable NarcissismScapegoatingAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Boundaries — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1612,56 +2356,71 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/boundaries.html
 
 Boundaries in short phrases: disengagement is removing access, not defeat. Fictional examples. Mechanisms, not diagnoses.
 
+Boundaries — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/boundaries.txt --
-
+ 
 # Boundaries
-
+ 
 ```
 Disengagement is not defeat. It is removing access.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on boundaries. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Boundaries in short phrases
+ 
 
 - Disengagement is not defeat. It is removing access.
-- Do not feed the argument you did not start.
-- Humiliating them back is still playing their game.
-- Boundaries enforced quietly outlast speeches.
-- Confrontation has consequences. So does withdrawal. Choose deliberately.
-- Understanding a mechanism is not owing another round.
-- A boundary is a door you control, not a wall you announce.
 
+- Do not feed the argument you did not start.
+
+- Humiliating them back is still playing their game.
+
+- Boundaries enforced quietly outlast speeches.
+
+- Confrontation has consequences. So does withdrawal. Choose deliberately.
+
+- Understanding a mechanism is not owing another round.
+
+- A boundary is a door you control, not a wall you announce.
+ 
 ## How the mechanism works
+ 
 
 - State the limit once, briefly, without over-explaining.
+
 - Attach a consequence you control: leave, pause, block, document.
+
 - Enforce it the same way every time; inconsistency is an invitation.
+
 - Expect escalation when access is first withdrawn.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-A: If you loved me, you'd answer instantly.B: I answer when I'm free. That won't change.A: So I'm nothing to you.B: I'm ending this call. We can talk tomorrow at six.
-
+ 
+A: If you loved me, you'd answer instantly.
+B: I answer when I'm free. That won't change.
+A: So I'm nothing to you.
+B: I'm ending this call. We can talk tomorrow at six. 
 ## Fictional message example
-
-A: You're really going to ignore me?B: I'm not discussing this by text. Email me the facts.A: Coward.B: Noted. Goodnight.
-
+ 
+A: You're really going to ignore me?
+B: I'm not discussing this by text. Email me the facts.
+A: Coward.
+B: Noted. Goodnight. 
 ## Metaphor — the thermostat
-
-A boundary is not a speech; it is a thermostat. It does not argue with the weather. It simply acts when the line is crossed.
-
+ A boundary is not a speech; it is a thermostat. It does not argue with the weather. It simply acts when the line is crossed. 
 ## What it is not
-
+ 
 Boundaries are not ultimatums to control others. They govern your access, your time, your replies.
-
+ 
 ## Related mechanisms
-
+ 
 HooveringSilent TreatmentEvidence StandardsAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 ## Evidence Standards — Short Phrases, Examples, Mechanism | GELWAVE
@@ -1669,56 +2428,71 @@ URL: https://g-e-l-w-a-v-e.github.io/posts/narcissism/evidence-standards.html
 
 Evidence standards in short phrases: observed behavior, report, interpretation, speculation — keep them separate. Mechanisms, not diagnoses.
 
+Evidence Standards — Short Phrases, Examples, Mechanism | GELWAVE   
+ 
 -- 2026-12-21 :: narcissism/evidence-standards.txt --
-
+ 
 # Evidence Standards
-
+ 
 ```
 Observed. Reported. Interpreted. Speculated. Keep them separate.
 Mechanisms, not diagnoses.
 ```
-
+ 
 General pattern notes on evidence standards. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
-
+ 
 ## Evidence Standards in short phrases
+ 
 
 - Observed. Reported. Interpreted. Speculated. Keep them separate.
-- No armchair diagnosis.
-- Correlation is not causation. Population is not person.
-- Ordinary selfishness is not pathology.
-- Competing explanations first. Conclusion last.
-- Confidence stated, or it is theater.
-- Clarity is the point. Obsession is the trap.
 
+- No armchair diagnosis.
+
+- Correlation is not causation. Population is not person.
+
+- Ordinary selfishness is not pathology.
+
+- Competing explanations first. Conclusion last.
+
+- Confidence stated, or it is theater.
+
+- Clarity is the point. Obsession is the trap.
+ 
 ## How the mechanism works
+ 
 
 - Record behavior with dates, not adjectives.
+
 - Separate your report from third-party reports.
+
 - Name interpretations as interpretations.
+
 - Test competing explanations before settling.
-
+ 
 ## Fictional conversation example
-
+ 
 Fictional. Any resemblance to real people is the pattern recognizing itself.
-
-B: He's a narcissist, obviously.A: What did he actually do?B: Cancelled twice and bragged about his car.A: That's data about Tuesdays and cars. Keep collecting.
-
+ 
+B: He's a narcissist, obviously.
+A: What did he actually do?
+B: Cancelled twice and bragged about his car.
+A: That's data about Tuesdays and cars. Keep collecting. 
 ## Fictional message example
-
-A: Everyone online says people like that never change.B: Everyone online is not a cohort study.A: So you defend him?B: I defend the method. Then we judge the man.
-
+ 
+A: Everyone online says people like that never change.
+B: Everyone online is not a cohort study.
+A: So you defend him?
+B: I defend the method. Then we judge the man. 
 ## Metaphor — four boxes
-
-Four boxes on a desk: seen, told, inferred, imagined. Most bad conclusions are just objects filed in the wrong box.
-
+ Four boxes on a desk: seen, told, inferred, imagined. Most bad conclusions are just objects filed in the wrong box. 
 ## What it is not
-
+ 
 Pattern recognition is not diagnosis. Traits, disorder, and ordinary antagonism are different claims with different evidence bars.
-
+ 
 ## Related mechanisms
-
+ 
 GaslightingProjectionBoundariesAll narcissism pages
-
+ 
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
 # About
@@ -1728,33 +2502,37 @@ URL: https://g-e-l-w-a-v-e.github.io/about.html
 
 GELWAVE started as an AI music account. Now it is everything: prompts, snippets, demos, and rebuilding a career in public.
 
+About | GELWAVE   
+ 
 -- 2026-12-21 :: about.txt --
-
+ 
 # About GELWAVE
-
+ 
 ```
 GELWAVE was supposed to be one thing.
 It refused.
 ```
-
+ 
 Declaration, plain: I initially wanted to dedicate this account to AI music generation exclusively. One account, one output, clean borders. That was the plan.
-
+ 
 I decided otherwise. GELWAVE is now used for everything — prompts, Linux snippets, browser demos, games, systems, daily logs, problems solved in public — to rebuild my "career". The quotes are deliberate. What gets rebuilt here is not a title. It is proof of work, accumulated daily, where anyone can check it.
-
+ 
 ## Why the change
-
+ 
 Music alone was too small a container. The same machine that makes AI music also writes code, runs Linux, builds engines, tracks habits, hunts opportunities, and solves the unglamorous problems in between. Splitting that across accounts would have been branding. Keeping it in one place is a record.
-
+ 
 Old-school blog rules apply: plain HTML, dated entries, no tracking, no feed-bait. Anonymous data of daily life, problems solved as GELWAVE, evidence first.
-
+ 
 ## The operator
-
+ 
 Linux-native generalist. 20+ years IT, 15 years Linux. Former web designer/developer, lifelong vibe coder. Forward Deployed Engineer profile: embed with the problem, build the smallest thing that works, iterate in production.
-
+ 
 ## Start here
 
 - Portfolio — case studies with live artifacts.
+
 - DEMO DROP — daily micro-demos.
+
 - Posts — daily life, snippets, prompts.
 
 ▓ GELWAVE — started for AI music. Rebuilt for everything.
