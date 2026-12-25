@@ -1,6 +1,6 @@
 # GELWAVE — full text
 
-> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-24 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-25 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
 
 # Home
 
@@ -18,12 +18,14 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Play — games, daily micro-demos, AI music (19 pages)
  
-- Use — AI prompts and Linux snippets (10 pages)
+- Use — AI prompts and Linux snippets (11 pages)
  
 - Read — daily-life logs, narcissism mechanisms (19 pages)
   
 ## Latest
  
+ 
+- 2026-12-25 · Know What Is Listening — Linux Socket Snippets — Know what is listening on your Linux box before you expose it: ss and lsof snippets to list open ports, name the process behind each one, and spot 0.0.0.0 binds that should be 127.0.0.1.
  
 - 2026-12-24 · Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 — End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
  
@@ -69,7 +71,7 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
 - Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
  
-- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 280 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 286 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
  
 - Lane 5 — The Prompt — The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
   
@@ -122,7 +124,7 @@ Browser games built as single HTML files. No installs. Mobile first. Projects la
  
 ## Lane 5 · Cashier Sim
 
-Isometric pixel-art supermarket diorama. Work the register: scan 280 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 78 achievements, 3 save slots.
+Isometric pixel-art supermarket diorama. Work the register: scan 286 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 80 achievements, 3 save slots.
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
 
@@ -134,12 +136,12 @@ Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conve
 ## Lane 5 Docs | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html
 
-Lane 5 Cashier Sim documentation: architecture, 280 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+Lane 5 Cashier Sim documentation: architecture, 286 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
 
 Lane 5 Docs | GELWAVE  
  
 # Lane 5 · Cashier Sim — Documentation
-Isometric pixel-art supermarket diorama. One HTML file, 87,653 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
+Isometric pixel-art supermarket diorama. One HTML file, 88,213 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
 ## 1. What it is
 
 You work lane 5 of MEGA MART. Customers unload procedurally generated baskets onto a conveyor; you scan items in the laser zone, resolve holdups (unreadable barcodes, price checks, coupons, voids, ID checks, declined cards), take cash/card, and hand back exact change denomination by denomination. A full workday runs 07:00–21:00 with a 14:00 shift change, nightly cleaning bot, optional Sunday closure, daily Kassensturz (till reconciliation) and business reports.
@@ -192,7 +194,7 @@ build static scene · spr/person sprite painters · mk customer+basket generatio
 
 Wide mode adds ambient NPC shoppers with 6 behavior kinds (Quick Dash, Window Shopper, Price Checker, Phone Zombie, Family+kid, Bargain Hunter): wander aisles, pause at shelves with thought bubbles, queue to checkout, plus a restocking staffer with boxes. Incoming real customers walk the store to lane 5.
 
-## 6. Item catalog (280 items)
+## 6. Item catalog (286 items)
 
 ### Vegetables (30)
 
@@ -287,7 +289,7 @@ Cola 6pk$5.99b10×8
 Greek Yogurt$1.49c6×7
 Ricotta$2.29c7×6
 Oat Milk$2.49t6×12
-### Bakery (18)
+### Bakery (19)
 
 ItemPriceSprite typeSize
 Apple Pie$6.99Y13×5
@@ -308,7 +310,8 @@ Fruit Tart$5.49Y12×5
 Cheese Danish$3.79d9×7
 Lemon Loaf$4.99u11×7
 Pretzel Roll$1.79d9×7
-### Meat & fish (23)
+Rye Loaf$4.29u11×7
+### Meat & fish (24)
 
 ItemPriceSprite typeSize
 Bacon$5.49y12×6
@@ -334,7 +337,8 @@ Duck Breast$9.99b11×6
 Cod Fillet$8.49l12×6
 Chicken Wings$6.99y12×6
 Ground Turkey$6.49y12×6
-### Drinks (22)
+Pork Ribs$8.99y13×6
+### Drinks (23)
 
 ItemPriceSprite typeSize
 Apple Juice$3.49t6×11
@@ -359,6 +363,7 @@ Tomato Juice$2.99t6×11
 Matcha Latte$3.49c6×9
 Ginger Beer$1.79c5×8
 Cold Brew$3.29c5×9
+Berry Smoothie$4.49t6×11
 ### Pantry / snacks (69)
 
 ItemPriceSprite typeSize
@@ -470,7 +475,7 @@ Trash Bags$6.47b8×9
 Vitamins$9.99j5×8
 Cotton Balls$2.49g8×8
 Lint Roller$3.99b6×10
-### General / gifts (18)
+### General / gifts (19)
 
 ItemPriceSprite typeSize
 Flowers$9.99F10×13
@@ -491,7 +496,8 @@ Potted Plant$9.99F10×13
 Sunglasses$14.99b9×5
 Backpack$29.99g12×13
 Yoga Mat$19.99g14×6
-### Big-ticket (10)
+Chess Set$19.99b12×8
+### Big-ticket (12)
 
 ItemPriceSprite typeSize
 Blender$39.00b14×16
@@ -504,6 +510,8 @@ Electric Kettle$34.99t10×12
 Robot Vacuum$199.00r14×7
 Toaster$29.99b12×9
 Hair Dryer$34.99b11×10
+Stand Mixer$89.99b12×12
+Desk Lamp$24.99b10×12
 ## 7. Holdups & register rules
 
 - Bad barcode: rescan. Price check: runner delay, then scan. Coupon: apply before payment or mistake. Void: customer changes mind mid-scan. ID check: beer/wine. Declined card → cash fallback. Wrong change: short = customer complains; over = handed back, reset. Any unresolved holdup at payment = register error, tip lost, flawless streak reset.
@@ -537,7 +545,7 @@ Imposter Syndrome-MENTALxp:.9-10% XP. Do they know you are faking it?
 Perfectionist~MENTALxp:1.15,kv:1.4+15% XP, but the till drifts more when you slip.
 Eager Beaver~SOCIALxp:1.2,tip:-12+20% XP, smaller tips. Overworked and proud.
 Hay Fever-PHYSICALpc:3,ebad:3Spring in the store. Sneezing, price checks, morning mishaps.
-## 9. Achievements (78 trophies)
+## 9. Achievements (80 trophies)
 
 Counters only count manual play (not diorama/auto). Secret achievements hidden until unlocked.
 
@@ -620,6 +628,8 @@ Staple DietScan 100 fresh and staple items. Milk, eggs, repeat.catf ≥ 100120 X
 Gift WrappedScan 50 general and gift items. It is the thought that beeps.catg ≥ 50100 XP
 Warranty VoiderScan 25 big-ticket items. Extended warranty? Bold of you to ask.catx ≥ 25250 XP
 Crumb TrailScan 100 bakery items. Follow the crumbs back to lane 5.caty ≥ 100180 XP
+Gift EconomyScan 100 general and gift items. The wrapping paper budget is gone.catg ≥ 100180 XP
+Cold Cut RoyaltyScan 150 meat and fish items. The deli bows.catm ≥ 150220 XP
 ## 10. Reports (INFO)
 
 - Kassensturz per day (navigate ◀ ▶): customers, items, avg basket, float, cash/card split, expected/counted/difference, tips, errors, declines, coupons, wage/quota (career), customers-per-hour graph 07–21, sales-per-shift, cash-vs-card.
@@ -702,6 +712,16 @@ Achievements 76 → 78 trophies: Warranty Voider (catx ≥ 25) and Crumb Trail (
 Also fixed: stale file-size figures in both docs and stale root URLs in the Markdown docs header (now the /portfolio/ paths).
 
 Verified headlessly (source and published copy): JS syntax (node --check), 280 unique items / 78 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 280 items appearing (incl. all 6 new), all 280 sprites render, catx/caty counters unlock Warranty Voider and Crumb Trail.
+
+### 2026-12-25 — Content wave 5 (+6 items, +2 achievements)
+
+Catalog 280 → 286 items: Rye Loaf (bakery 18→19), Berry Smoothie (drinks 22→23, non-alcoholic — not age-restricted), Pork Ribs (meat 23→24), Chess Set (general/gifts 18→19), Stand Mixer, Desk Lamp (big-ticket 10→12). Targeted the thinnest categories; all reuse existing sprite painters, append-only.
+
+Achievements 78 → 80 trophies: Gift Economy (catg ≥ 100) and Cold Cut Royalty (catm ≥ 150), second-tier category trophies via the existing per-category counters.
+
+Caught in testing: first achievement insertion nested the new trophies inside the previous entry (runtime count stayed 78); fixed brackets, re-verified 80.
+
+Verified headlessly (source and published copy): JS syntax (node --check), 286 unique items / 80 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 286 items appearing (incl. all 6 new), all 286 sprites render, catg/catm counters unlock Gift Economy and Cold Cut Royalty.
 
 ## How the AI most likely built this — thought process & internal milestones
 
@@ -1109,6 +1129,8 @@ Copyable tools: evidence-first AI prompts and Linux snippets.
  
 - Find What Changed — Linux Diff Snippets — Find what changed on Linux before you overwrite it: diff two trees, list recently modified files, and hash-compare copies — snippets for syncing without clobbering newer work.
  
+- Know What Is Listening — Linux Socket Snippets — Know what is listening on your Linux box before you expose it: ss and lsof snippets to list open ports, name the process behind each one, and spot 0.0.0.0 binds that should be 127.0.0.1.
+ 
 - Linux One-Liners That Earn Their Keep — Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
  
 - Vibe Coder Before AI — Snippet — Vibe coder before AI: rapid prototyping with senior judgment.
@@ -1268,6 +1290,8 @@ Shell and prototyping snippets that earn their keep.
 
 - Vibe Coder Before AI — Snippet — Rapid prototyping with senior judgment.
 
+- Know What Is Listening — Linux Socket Snippets — ss and lsof: open ports, owning processes, dangerous binds.
+
 ## Find What Changed — Linux Diff Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html
 
@@ -1308,6 +1332,49 @@ Timestamps lie: copies, checkouts, and clock skew all rewrite them. Content does
 Rule: never sync from memory. Sync from a diff you just looked at.
  
 Related: Linux One-Liners That Earn Their Keep · Verify Before You Ship
+
+## Know What Is Listening — Linux Socket Snippets | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/know-what-is-listening.html
+
+Know what is listening on your Linux box before you expose it: ss and lsof snippets to list open ports, name the process behind each one, and spot 0.0.0.0 binds that should be 127.0.0.1.
+
+Know What Is Listening — Linux Socket Snippets | GELWAVE   
+
+# Know What Is Listening — Linux Socket Snippets
+
+2026-12-25 · Know what is listening on your Linux box before you expose it: ss and lsof snippets to list open ports, name the process behind each one, and spot 0.0.0.0 binds that should be 127.0.0.1.
+ 
+Every dev machine accumulates listeners: a forgotten dev server from Tuesday, a database bound to the whole network because the tutorial said so, a sync tool phoning somewhere. You cannot secure what you have not listed. The audit takes ten seconds and needs no scanner.
+ 
+## The snippets
+
+```
+# Everything listening, TCP + UDP, with the process behind each socket
+ss -tulpn
+
+# TCP listeners only, numeric ports (no service-name guessing)
+ss -tlnp
+
+# Who owns one specific port?
+ss -tlnp 'sport = :8080'
+lsof -i :8080
+
+# Established connections: who is this box actually talking to?
+ss -tnp state established
+
+# Free a stuck port by name instead of hunting PIDs
+fuser -k 8080/tcp
+```
+ 
+Run with sudo to see processes owned by other users; without it, ss silently hides their names, which is exactly how a listener survives an audit.
+ 
+## Read the bind address, not just the port
+ 
+The column that matters is the local address. 127.0.0.1:5432 is reachable only from the machine itself. 0.0.0.0:5432 — or [::]:5432 for IPv6 — is reachable from every network the machine touches: café Wi-Fi, the office LAN, and the internet if a router forwards it. Most tools default to the safe bind; the dangerous ones are the configs copied from a tutorial that needed it to "just work" in a container. When you find a wide bind you did not choose, that is the finding. Either narrow it to localhost, put it behind a firewall rule you can name, or kill it.
+ 
+Make it a habit, not an incident response: run ss -tulpn before you join an untrusted network, after installing anything that runs a service, and whenever a port conflict tells you something is already there. The output should be boring and fully explainable, line by line. A line you cannot explain is a question, and questions about open ports deserve answers before the network asks them for you.
+ 
+Related: Linux One-Liners That Earn Their Keep · Find What Changed — Linux Diff Snippets
 
 ## Linux One-Liners That Earn Their Keep | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html
