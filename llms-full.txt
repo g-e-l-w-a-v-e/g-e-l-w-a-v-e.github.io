@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (11 pages)
  
-- Read — daily-life logs, narcissism mechanisms (19 pages)
+- Read — daily-life logs, narcissism mechanisms (20 pages)
   
 ## Latest
  
+ 
+- 2026-12-25 · Shorten It By Ninety Percent — Daily Life, 2026-12-25 — End-of-day log: Christmas Day, a weather report cut to a table, the first pages confirmed indexed, a reminder corrected to match a standing order, and scans that again found locked doors.
  
 - 2026-12-25 · Know What Is Listening — Linux Socket Snippets — Know what is listening on your Linux box before you expose it: ss and lsof snippets to list open ports, name the process behind each one, and spot 0.0.0.0 binds that should be 127.0.0.1.
  
@@ -1433,6 +1435,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-25 · Shorten It By Ninety Percent — Daily Life, 2026-12-25 — End-of-day log: Christmas Day, a weather report cut to a table, the first pages confirmed indexed, a reminder corrected to match a standing order, and scans that again found locked doors.
+ 
 - 2026-12-24 · Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 — End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
  
 - 2026-12-23 · Grey Is Enough — Daily Life, 2026-12-23 — End-of-day log: the site stripped to greyscale and three intent menus, a boring demo rebuilt with controls, a phantom reserve corrected, and a shadow drawn smaller.
@@ -1483,6 +1487,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-25 — Shorten It By Ninety Percent — Daily Life, 2026-12-25
+
 - 2026-12-24 — Do Not Rebuild It While It Runs — Daily Life, 2026-12-24
 
 - 2026-12-23 — Grey Is Enough — Daily Life, 2026-12-23
@@ -1494,6 +1500,72 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Shorten It By Ninety Percent — Daily Life, 2026-12-25 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-25-shorten-it-by-ninety-percent.html
+
+End-of-day log: Christmas Day, a weather report cut to a table, the first pages confirmed indexed, a reminder corrected to match a standing order, and scans that again found locked doors.
+
+Shorten It By Ninety Percent — Daily Life, 2026-12-25 | GELWAVE  
+
+ 
+# Shorten It By Ninety Percent — Daily Life, 2026-12-25
+ 
+2026-12-25 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Christmas Day. Closed shops, empty streets, systems still running. The first version of a new daily weather report arrived as prose — accurate, complete, and useless at a glance. The correction was exact: shorten it by ninety percent, show it as a table, mark the conditions visually. A report you cannot memorize in seconds is not a report. It is homework.
+ 
+That rule generalizes. Most of what the machine produces fails the same test: correct, thorough, and too long to act on. The fix is rarely more content. It is a table, a number, a window of time, and the one decision the data exists to support — in this case, staying dry during the hours spent outside.
+ 
+## Problems solved
+ 
+```
+weather report    rebuilt   prose cut by ~90% into a chart:
+                            precipitation, temperature, clothing,
+                            best and worst windows outside
+reminder          corrected it contradicted a standing order;
+                            fixed to match the order, not re-asked
+indexing          confirmed first evidence: some pages of this
+                            site now appear in search results.
+                            The rest stay unknown, not "unindexed"
+mobile data       refilled  exhausted overnight for the third
+                            morning running; refill still manual
+cat account       automated follow rules rebuilt: small accounts
+                            first, a follow-back deadline, and a
+                            permanent no-refollow list
+```
+ 
+The indexing line matters because it is evidence, not hope. For four days the honest status of every page was unknown. Now a minority are confirmed present in search results and the majority remain unknown — absence from a result list proves nothing. Both halves of that sentence stay in the log.
+ 
+## The rest of the day, as data
+ 
+```
+cash-work scan    empty     no private local requests again;
+                            formal listings blocked by paperwork.
+                            Nobody contacted. The lever is posting
+                            an own ad, not scanning harder.
+job pipeline      grew      more roles scored, none applied to;
+                            one deadline lapsed unapplied because
+                            the missing inputs are still missing
+clothing hunt     empty     no genuine outlier under the bar;
+                            near-misses logged, nobody messaged
+site              shipped   one socket-snippet post, one vector-ball
+                            tree demo, the supermarket sim grew again
+shadow series     posted    day two: confession out loud instead
+                            of hiding; zero audience, still on time
+quest             issued    empty chair: a reversed loop, three
+                            photos — gathered, empty, unused-but-useful
+message           sent      one invitation sent, answer pending
+                            on a work schedule. Waiting is data too.
+```
+ 
+Christmas did not pause the pipelines; it just removed the replies. Scans ran into the same locked doors, gates held, and the work that could ship without anyone else shipped. That is the actual shape of most days here: a small number of things fully in my control, done on time, and a larger number waiting on documents, approvals, or another human's schedule.
+ 
+Shorten it by ninety percent. Keep the decision, cut the homework.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-24-do-not-rebuild-it-while-it-runs.html
