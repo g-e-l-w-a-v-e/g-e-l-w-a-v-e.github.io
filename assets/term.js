@@ -33,4 +33,11 @@ bar.appendChild(copy);
 if(navigator.share){var nat=document.createElement("button");nat.type="button";nat.textContent="Share\u2026";
 nat.onclick=function(){navigator.share({title:title,url:url}).catch(function(){})};bar.appendChild(nat)}
 foot.appendChild(bar);
+// AI acknowledgement: one plain line in the footer, injected once
+if(!document.querySelector(".ai-ack")){
+var ack=document.createElement("p");
+ack.className="ai-ack";
+ack.textContent="Written with AI assistance. Edited and owned by gelwave.";
+foot.appendChild(ack);
+}
 })();

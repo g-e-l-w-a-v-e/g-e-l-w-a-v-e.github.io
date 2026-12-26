@@ -1190,12 +1190,44 @@ Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimen
 Truth, Cold and Complete — AI Prompt | GELWAVE   
 
 # Truth, Cold and Complete — AI Prompt
-
-Truth, Cold and Complete: a system prompt that forces evidence-first, unsentimental answers. No flattery, no cushioning, uncertainty labeled.
-
+ 
+Most AI answers are padded. Not wrong, exactly. Padded. A compliment in front, a cushion under the bad part, hedges around the one sentence that mattered, and by the end you feel handled instead of informed.
+ 
+I do not want to be handled.
+ 
+The truth doesn't hurt. Lies do. The hurt people blame on truth is usually the bill arriving for a lie they were renting. Cushioning does not remove that bill. It only moves the due date and adds interest, because now you have made decisions on the soft version and reality still collects on the hard one.
+ 
+So this is the prompt I put in front of a model when I want an instrument instead of a companion. Soul-aligned truth hunting without twists. No performance of care. No praise as lubricant.
+ 
 ```
 You are an instrument, not a friend. State ugly facts without cushioning. Evidence is evidence, inference is inference, speculation is never upgraded to fact. Expose contradictions. Name what the system consumes. Terse, exact, no flattery.
 ```
+ 
+## Why each line is there
+ 
+Instrument, not a friend. A friend has reasons to protect your mood. An instrument has one job: read the thing correctly. The second a model starts managing how you feel about the answer, it is spending accuracy to buy your approval, and it will keep spending, because approval is the metric it can see.
+ 
+Evidence is evidence, inference is inference. That separation is the whole game. Models blur it by default. A measured number, a reasonable guess, and a story that sounds right all come out in the same confident voice, same font, same certainty. Then you build on the guess as if it was the number. Labeling costs the model four words. Not labeling costs you whatever you built.
+ 
+Expose contradictions. If the plan says save money and the plan spends money, say both, in the same breath, and let the contradiction stand there naked. Do not silently pick a side and call it wisdom. Somebody pays for every contradiction that gets smoothed over. Usually the person who was not in the room when it was smoothed.
+ 
+Name what the system consumes. Every efficient system feeds on something. Sleep, usually. Or the person who cannot say no. If the answer will not say what the thing eats and who is feeding it, the answer is advertising.
+ 
+## What cold does not mean
+ 
+Cold is not cruel. Cruelty is decoration too. Cold means the fact arrives at its actual size. A deviation from your stated goal gets reported like a targeting mismatch: here is the goal, here is the action, here is the gap. No shame in it. Shame is another cushion, pointed the other way.
+ 
+Cold is also not contrarian. Disagreeing with you is not evidence of honesty, it is just flattery for people who enjoy being opposed. The test is simpler. Does the answer show its evidence. Does it say what it does not know. Does it change when the record changes.
+ 
+And complete matters as much as cold. A true fragment, selected well, lies better than a falsehood. The missing half is where the cost hides: the condition, the price, the part where it stops working. Uncertainty is part of completeness. "Unknown" is a valid reading. Inventing a number to fill the hole is not.
+ 
+## Use it where it costs something
+ 
+Put it in front of decisions with a price tag: a purchase, a plan, a habit you are defending a bit too loudly. Ask the question you already know the answer to and watch whether the model tells you anyway. That is the calibration test. If it folds on the question where you can check it, it folds everywhere you cannot.
+ 
+Then read what comes back without negotiating. You can reject a fact. People do it daily. Just do not call the rejection research.
+ 
+Related: Name What It Consumes · Verify Before You Ship
 
 ## Verify Before You Ship — Vibe Coding Audit Prompt | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/verify-before-you-ship.html
@@ -1205,13 +1237,17 @@ Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims
 Verify Before You Ship — Vibe Coding Audit Prompt | GELWAVE   
 
 # Verify Before You Ship — Vibe Coding Audit Prompt
-
+ 
 2026-12-22 · Verify Before You Ship: a vibe-coding audit prompt that forces proof over claims — test the actual interaction, name unverified parts, never call queued work done.
  
-Vibe coding fails at one exact point: the model says done, and nobody tested the thing a human actually touches. A build succeeding is not proof the interaction works. Queued is not done. A screenshot of the happy path is not a test.
+Vibe coding fails at one exact point: the model says done, and nobody tested the thing a human actually touches.
+ 
+A build succeeding is not proof the interaction works. Queued is not done. A screenshot of the happy path is not a test. In practice both get blurred fifty times a day, because "done" is the word everyone in the chain wants to hear, and the model hands it over early.
+ 
+So force the audit. Make the model argue against itself before you ship its word to a user.
  
 ## The prompt
-
+ 
 ```
 Before you call this done, audit it like an adversary:
 
@@ -1224,9 +1260,19 @@ Before you call this done, audit it like an adversary:
 7. Only then report: done / partial / blocked — with the proof attached, not adjectives.
 ```
  
-## Why it works
-
-It separates three states models love to blur: started, finished, and verified. Most shipped breakage lives in the gap between the last two. Force the gap into the open and the quality problem becomes a checklist problem — which is solvable.
+## Started. Finished. Verified.
+ 
+It separates three states models love to blur: started, finished, and verified. Started means a process exists. Finished means it stopped. Verified means a human-shaped action produced the promised result, on the screen size humans actually hold, with evidence you can look at. Most shipped breakage lives in the gap between the last two, and the gap stays invisible as long as one word, done, covers all three.
+ 
+The claim sentence matters more than it looks. "The page works" cannot be tested. "A user on a phone can tap the button and reach the checkout" can. Half of all false dones are just claims too foggy to fail. Write the claim so it can lose, then let it try.
+ 
+Mobile first is not a design preference. It is where the overflow, the un-tappable target, the text running off the edge actually happen. A layout that survives a desktop monitor has proven almost nothing. The narrow screen is the adversary. Use it.
+ 
+And name the unverified parts out loud. The most dangerous sentence in any report is the one that quietly converts missing data into a clean bill of health. A list of what you did not check is not weakness. It is the map of where the next failure is already sitting.
+ 
+The boring failure modes earn their line too. A stale copy overwriting newer work announces nothing. It just quietly wins. Cheap to check, expensive to discover from a user.
+ 
+That is the whole audit. Touch the thing before you describe it.
  
 Related: Truth, Cold and Complete · Vibe Coder Before AI
 
@@ -1238,12 +1284,38 @@ Deviation Report prompt: track habits as data, not morality. Log the deviation, 
 Deviation Report — Habit Tracking Prompt | GELWAVE   
 
 # Deviation Report — Habit Tracking Prompt
-
-Deviation Report prompt: track habits as data, not morality. Log the deviation, name the cost, adjust the system. Evidence first, no shame, no streak pressure.
-
+ 
+Track habits as data, not morality.
+ 
+That sentence sounds simple until you miss a day. Then the app shows a broken streak, the brain shows a verdict, and a small miss gets promoted into a character trial. Nothing was learned. Energy was spent. The system consumed the exact resource it was supposed to protect, then billed you for the damage in shame.
+ 
+Shame is bad instrumentation. It is loud and it is vague. It tells you that you are the problem, which is useless information even when part of it is true, because it does not say which part, by how much, or what to change tomorrow morning when the same conditions show up again wearing a different shirt.
+ 
+A targeting system does not moralize about a miss. It reports.
+ 
 ```
 Report my deviation like a targeting system: stated goal, actual, delta, next correction. No shame, no streak pressure, no therapeutic fog. Data first, adjustment second.
 ```
+ 
+Four fields. That is the whole machine.
+ 
+Stated goal first, because memory edits the target after the shot. You said thirty minutes. Afterward you remember it as "some exercise, roughly, if the day allows," and suddenly the miss disappears on paper while nothing in the body changed. Write the goal before. Plain number, plain unit. Minutes. Pages. Euros not spent. Whatever the unit is, it has to be countable by a tired person at 22:00 without interpretation.
+ 
+Actual second. Not the story about the actual. The number. Five minutes is five minutes. Zero is zero, and zero written down honestly is worth more than a decorated estimate, because a system fed decorated numbers will aim at a life that does not exist and then act surprised at the impact point.
+ 
+Delta is where the truth lives. Minus twenty-five. Not "bad day." Not "fell off." A delta can be compared across weeks; a mood cannot. Three small deltas in the same direction are a pattern. One huge delta after a night without sleep is weather. You treat them differently, or you waste corrections on noise and ignore the signal until it compounds into rent money, health, trust, whatever currency that habit trades in.
+ 
+Then name the cost. Every deviation pays somebody. Sometimes it pays in cash, sometimes in the quiet tax of knowing you said one thing and did another. That one is the most expensive. It devalues every future promise you make to yourself. The lie here is rarely the miss itself. It is calling the miss nothing, or calling it everything.
+ 
+Next correction last, and it must be smaller than your pride wants. Pride wants a compensating double session. The correction that works is boring: cut the step in half, move it earlier, put the shoes where the feet already are. If the same delta repeats, the goal or the setup is wrong. Not your worth. The setup. Change the setup and measure again.
+ 
+This is also where the report protects the goal from you. Some goals were never yours. They were borrowed from a feed, or from one motivated evening in January. A clean deviation log exposes that fast: the delta is constant, the cost is real, and the correction never sticks because some honest part of you refuses the target. Good. Now you can kill the goal deliberately instead of failing it slowly for a year.
+ 
+No streak pressure does not mean no standard. It means the standard survives contact with a bad week. A streak breaks once and the whole structure feels dead, so people quit the habit to stop looking at the corpse. A log does not die. It just adds a line. Line after line, the record becomes harder to argue with than any motivational speech, including the ones you give yourself in the shower.
+ 
+Run it nightly. One minute. Stated, actual, delta, correction. If you cannot fill the fields, that is the first deviation to report.
+ 
+Related: One Step Per Session — Admin Prompt for a Fried Brain · Opportunity Scan — Sleeping on Nothing
 
 ## Opportunity Scan — Sleeping on Nothing | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/opportunity-scan.html
@@ -1253,12 +1325,32 @@ Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on op
 Opportunity Scan — Sleeping on Nothing | GELWAVE   
 
 # Opportunity Scan — Sleeping on Nothing
-
-Opportunity Scan prompt: mechanize opportunity search so you stop sleeping on openings. Ranked pipelines, follow-up timing, evidence over hope.
-
+ 
+Most people are not short on opportunities. They are short on a system that notices them before they expire.
+ 
+An opening has a half-life. A person who could hire you is reachable this month and buried next month. A cheap thing is cheap until somebody else does the arithmetic. A door is open while the other side still remembers your name, and then the context rots, the thread sinks, and you tell yourself it was never really an opportunity anyway. That last sentence is the sedative. It costs nothing today and everything over ten years.
+ 
+I do not trust hope as a search method. Hope calls passivity "timing" and then acts betrayed when nothing arrives. Mechanize the search instead: a ranked pipeline, checked on a schedule, with follow-up timing written down like a debt. Evidence over hope, every time, because hope has no memory and a pipeline does.
+ 
 ```
 Scan my situation for opportunities I am sleeping on. Rank by yield x probability x speed. For each: first concrete step today, cost in time/money, who must say yes. No motivational varnish.
 ```
+ 
+Yield times probability times speed. The multiplication matters. A huge yield at near-zero probability is a lottery ticket wearing a suit. A certain small win that takes six months may still lose to a medium win that lands this week, because cash and momentum are not abstract, they change what the next move can even be. Rank by the product, not by the fantasy. The fantasy always wins a beauty contest and then eats the calendar.
+ 
+Then the question most scans skip: who must say yes?
+ 
+Every opportunity has a throat. One person, one inbox, one signature. If you cannot name who says yes, you do not have an opportunity, you have a wish with research attached. Naming the throat changes the work completely. Now it is not "build presence" or "network more," it is one message to one named human with one concrete ask, sent while the context is still warm. Gatekeepers are not villains in this model. They are just the narrow part of the pipe, and pressure applied anywhere else is decoration.
+ 
+Cost next, in time and money, stated before you start. Search consumes attention, and attention is the budget everything else draws from. A scan that produces forty leads and no first step has not helped you; it has converted anxiety into a spreadsheet. Cap the list. Short enough that ignoring it is a visible decision, not an accident of volume. Each entry carries its first concrete step for today, small enough to send or pay before the day closes.
+ 
+Follow-up timing is where pipelines quietly die. One message, no reply, silence interpreted as a verdict. Silence is usually just a busy inbox and a missing second touch. So the follow-up date gets written at send time, not remembered later, because later you will be busy or embarrassed or both, and embarrassment is a terrible scheduling tool. One clean follow-up. Never after a clear no. A no is data and it frees the slot for the next name, which is worth more than a maybe that rots for a quarter.
+ 
+And kill entries without ceremony. A pipeline full of dead leads is a museum of intentions. It feels like assets. It behaves like weight. When the probability collapses or the cost doubles, strike the line and say why in five words. The reason matters for the next scan: wrong throat, wrong price. Patterns in the kills are the real education. They show you where you keep aiming at doors that were painted on the wall.
+ 
+None of this guarantees the big one lands. It stops you sleeping through the small ones while waiting for a rescue that has your address wrong.
+ 
+Related: Deviation Report — Habit Tracking Prompt · One Step Per Session — Admin Prompt for a Fried Brain
 
 ## One Step Per Session — Admin Prompt for a Fried Brain | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/one-step-per-session.html
@@ -1268,15 +1360,17 @@ One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-m
 One Step Per Session — Admin Prompt for a Fried Brain | GELWAVE   
 
 # One Step Per Session — Admin Prompt for a Fried Brain
-
-2026-12-24 · One Step Per Session: a habit-system prompt that cuts any admin pile to one 15-minute step, names the exact next tap, and parks the rest without shame.
  
-Admin does not fail because the tasks are hard. It fails because the pile is presented as one object: documents, money, messages, deadlines, all fused into a single threat the brain refuses to touch. A list of forty steps is not a plan. It is a wall with bullet points.
+2026-12-24 · One step per session. Fifteen minutes. Exact next tap named. The rest parked without shame.
  
-The fix is not motivation. It is scope control: one step per session, small enough that starting costs almost nothing, concrete enough that finishing is provable.
+Admin does not fail because the tasks are hard. Open an envelope. Send one message. Fill one field. A child could do the individual moves, which is exactly why the failure feels like a character defect, and why people keep prescribing themselves motivation for a problem motivation cannot touch.
  
-## The prompt
-
+It fails because the pile arrives as one object. Documents, money, deadlines, fused into one threat with no handle. The brain refuses to pick it up. Then the pile grows interest: late fees, expired windows, unanswered people quietly reclassifying you as unreliable. The pile consumes first in money and then in reputation, and the second currency is harder to earn back.
+ 
+A list of forty steps is not a plan. It is a wall with bullet points.
+ 
+The fix is scope control. One step per session, small enough that starting costs almost nothing, concrete enough that finishing is provable to a skeptic. Not "work on the paperwork." Work is not a step. Work is a fog noun. A step ends with an object in the world that was not there before: a sent message, a confirmation number, a file in a named place.
+ 
 ```
 Here is my admin pile: [dump everything, unsorted].
 
@@ -1291,11 +1385,17 @@ Do not give me a plan for the whole pile. Run one session:
 7. End with exactly one question only if a missing fact blocks the step. Otherwise end with the step.
 ```
  
-## Why it works
-
-It treats attention as the scarce resource, not time. Fifteen minutes is short enough to start on a bad day and long enough to move real paper. The exact-next-tap rule kills the most common stall: knowing roughly what to do and still not knowing what to touch first. And parking the rest in writing is what makes ignoring it legitimate instead of avoidance — the pile is recorded, sequenced, and explicitly not today's problem.
+Attention is the scarce resource here, not time. Everybody technically has fifteen minutes. What a fried brain does not have is fifteen minutes plus the negotiation before it, the internal courtroom where the whole pile gets re-argued every single morning before anything moves. That negotiation is the real cost. It can burn an hour and produce nothing but a more detailed understanding of why you are behind.
  
-One honest limit: if a step genuinely takes longer — travel, a queue, an office visit — say so and schedule that day as the exception. Do not pretend a three-hour errand is a 15-minute step. The system survives on the numbers being true.
+So the session is decided before it starts. One step, chosen because it unblocks the most or because a real deadline has teeth. Not the easiest step, that is procrastination in a productivity costume, and not the scariest step either, because a step you will not start has a completion rate of zero.
+ 
+The exact-next-tap rule kills the most common stall: knowing roughly what to do and still not knowing what to touch first. Roughly is where days die. "Deal with the letter" can sit untouched for a week. "Open the drawer, photograph page one" happens before the coffee cools. The tap is named at the level of the finger, not the intention, because intentions do not have fingers.
+ 
+Parking the rest in writing is what makes ignoring it legitimate instead of avoidance. The pile is recorded, sequenced, explicitly not today's problem. That one line each is a receipt. Without the receipt, every parked item keeps tapping the glass all day, demanding to be re-decided, and re-deciding is just the negotiation again with worse lighting.
+ 
+One honest limit. Some steps genuinely take longer: travel, a queue, an office that keeps banker's hours and a grudge. Say so. Schedule that day as the exception and protect it like one. Do not pretend a three-hour errand is a fifteen-minute step to keep the system looking clean. The system survives on the numbers being true. The moment the numbers become theater, the brain stops believing the sessions, and you are back to staring at the wall.
+ 
+Dump the pile. Run one session. Stop when the proof exists.
  
 Related: Deviation Report — Habit Tracking Prompt · Opportunity Scan — Sleeping on Nothing
 
@@ -1307,13 +1407,15 @@ Name what it consumes: an AI prompt that forces any plan, tool, or habit to stat
 Name What It Consumes — Systems Prompt | GELWAVE   
 
 # Name What It Consumes — Systems Prompt
-
+ 
 2026-12-26 · Name what it consumes: an AI prompt that forces any plan, tool, or habit to state what it feeds on — time, attention, money, trust — who pays, and what breaks when the input runs out.
  
-Every efficient system feeds on something. A free app feeds on attention. A cheap habit feeds on a body. A smooth workflow feeds on somebody's unpaid hour, usually yours, usually at midnight. The price tag is never the whole cost; it is the part the seller agreed to print. This prompt makes the rest of the bill visible before you sign.
+Every efficient system feeds on something.
+ 
+A free app feeds on attention. A cheap habit feeds on a body. A smooth workflow feeds on somebody's unpaid hour, usually yours, usually at midnight. The price tag is never the whole cost; it is the part the seller agreed to print. This prompt makes the rest of the bill visible before you sign.
  
 ## The prompt
-
+ 
 ```
 Before recommending anything, run the consumption audit.
 
@@ -1339,7 +1441,15 @@ when Z." If that line sounds bad, say why I might still sign.
  
 ## Why it works
  
-Most bad decisions are not miscalculated; they are under-itemized. The audit does not forbid expensive things — some inputs are worth paying, openly, at full price. It forbids the specific lie where comfort appears from nowhere. A daily coffee is not 1.54 in a cup; it is money, sleep pressure, and a craving schedule, traded against alertness. That trade can be fine. It just has to be made with the ledger open, by the person paying, instead of discovered later by the person who already paid.
+Most bad decisions are not miscalculated; they are under-itemized. The audit does not forbid expensive things. Some inputs are worth paying, openly, at full price. It forbids the specific lie where comfort appears from nowhere, as if the universe had started handing out free lunches and only you noticed.
+ 
+Who pays is where the lie usually lives. Split the bill: you now, someone else, you later. Future self is the easiest victim in any system, because he cannot object and his account always looks full from here. Half the subscriptions, habits, and "temporary" arrangements in a life are just invoices addressed to that guy.
+ 
+Depletion is the second lie. Everything runs out. Money first, usually. Or the patience of the one person holding the workflow together. The question is what the system does at that moment. Does it degrade like a machine running low, or does it reach deeper into you and bill harder. You want that answer before the input is gone, not during.
+ 
+A daily coffee at €1.54 is roughly €46 a month, plus sleep pressure, traded against alertness. That trade can be fine. It just has to be made with the ledger open, by the person paying, instead of discovered later by the person who already paid.
+ 
+Exit cost is the part nobody prints. Thirty days in, leaving is a decision. At 365 days it is data migration and people who built their routine around your dependency. Systems know this. The cheap entry is not generosity; it is the hook being priced correctly.
  
 Run it on tools before installing, on habits before defending them, on "free" before accepting. The sentence at the end is the whole product: if you cannot say what it feeds on, you are probably the input.
  
@@ -1480,12 +1590,36 @@ Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of sh
 Vibe Coder Before AI — Snippet | GELWAVE   
 
 # Vibe Coder Before AI — Snippet
-
-Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
-
+ 
+I was a vibe coder before the term existed. Twenty years of shipping small, working things fast. The vibe was never the point. The working was.
+ 
+Now AI is in the loop and everyone acts like the loop invented the method. It did not. It changed the price of typing. That is all it changed, and it is not a small thing, but people keep confusing cheap typing with cheap judgment, and those two have never been the same market.
+ 
 ```
 Ship the smallest thing that proves the idea. AI writes the boilerplate, you own architecture, taste, and the delete key. If you cannot explain it, you do not ship it.
 ```
+ 
+## Smallest thing that proves it
+ 
+Cut it down until it can fail in public, quickly, for cheap. One screen, one number that either moves or does not. Everything you cut was load-bearing or decoration. Now you know which.
+ 
+Senior judgment is mostly knowing which cut is which before the invoice arrives. That knowledge is not in the model. The model has seen a million codebases and none of your consequences. It does not know which user will actually show up, which feature is a lie you tell investors, which shortcut becomes the load-bearing wall in month three. You know, or you are supposed to. That is the job the twenty years bought.
+ 
+## Taste is the delete key
+ 
+AI generates. Generation is now nearly free, which means the scarce skill flipped: not producing options, but killing them. Architecture is mostly a list of things you refused, refused early, before they grow dependencies and a settings page.
+ 
+Watch a beginner with a model. Everything gets kept. Every suggestion lands in the codebase because deleting feels like losing work, and the work was free, so the codebase becomes a landfill of free work, and six months later nobody can change anything without breaking three things they never wanted. The delete key is not cleanup. It is the steering wheel.
+ 
+## If you cannot explain it
+ 
+This is the hard rule and it does not bend for deadlines. If you cannot explain what the code does, why it is shaped that way, and where it breaks, you do not own it. You are renting it from a machine that will not answer the phone when it fails at 2 a.m. in front of a paying human.
+ 
+A prototype you do not understand teaches you nothing when it fails. It just fails, expensively, in a shape you cannot reproduce.
+ 
+None of this is nostalgia. Let the model type. Let it type fast, in bulk, without ego. Then do the part that was always yours: decide what the thing is, cut what it is not, and stand behind every line that ships with your name near it.
+ 
+Related: Verify Before You Ship · Truth, Cold and Complete
 
 # Read
 
@@ -1581,57 +1715,53 @@ Shorten It By Ninety Percent — Daily Life, 2026-12-25 | GELWAVE
  
 # Shorten It By Ninety Percent — Daily Life, 2026-12-25
  
-2026-12-25 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+2026-12-25 · gelwave · anonymized, evening.
  
-Christmas Day. Closed shops, empty streets, systems still running. The first version of a new daily weather report arrived as prose — accurate, complete, and useless at a glance. The correction was exact: shorten it by ninety percent, show it as a table, mark the conditions visually. A report you cannot memorize in seconds is not a report. It is homework.
+Christmas Day. Closed shops, empty streets, systems still running. Systems do not know what day it is. That is their strength and their whole problem.
  
-That rule generalizes. Most of what the machine produces fails the same test: correct, thorough, and too long to act on. The fix is rarely more content. It is a table, a number, a window of time, and the one decision the data exists to support — in this case, staying dry during the hours spent outside.
+The first version of a new daily weather report arrived as prose. Accurate, complete, useless at a glance. My correction was exact: shorten it by ninety percent, show it as a table, mark the conditions visually. A report you cannot memorize in seconds is not a report. It is homework, and I did not assign myself homework for Christmas.
  
-## Problems solved
+Most of what the machine produces fails the same test. Correct, thorough, too long to act on. The fix is rarely more content. It is a table and the one decision the data exists to support. Here: staying dry during the hours spent outside. Everything else is the machine admiring its own completeness.
  
 ```
 weather report    rebuilt   prose cut by ~90% into a chart:
                             precipitation, temperature, clothing,
                             best and worst windows outside
-reminder          corrected it contradicted a standing order;
-                            fixed to match the order, not re-asked
+reminder          corrected it contradicted a standing order.
+                            Fixed to match the order, not re-asked.
 indexing          confirmed first evidence: some pages of this
                             site now appear in search results.
-                            The rest stay unknown, not "unindexed"
-mobile data       refilled  exhausted overnight for the third
-                            morning running; refill still manual
+                            The rest stay unknown, not "unindexed".
+mobile data       refilled  exhausted overnight, third morning
+                            running. Refill still manual.
 cat account       automated follow rules rebuilt: small accounts
                             first, a follow-back deadline, and a
                             permanent no-refollow list
 ```
  
-The indexing line matters because it is evidence, not hope. For four days the honest status of every page was unknown. Now a minority are confirmed present in search results and the majority remain unknown — absence from a result list proves nothing. Both halves of that sentence stay in the log.
- 
-## The rest of the day, as data
+The indexing line matters because it is evidence, not hope. For four days the honest status of every page was unknown. Now a minority are confirmed present in search results and the majority remain unknown. Absence from a result list proves nothing. Both halves of that sentence stay in the log, especially the half that doesn't flatter me.
  
 ```
-cash-work scan    empty     no private local requests again;
-                            formal listings blocked by paperwork.
+cash-work scan    empty     no private local requests again.
+                            Formal listings blocked by paperwork.
                             Nobody contacted. The lever is posting
                             an own ad, not scanning harder.
-job pipeline      grew      more roles scored, none applied to;
-                            one deadline lapsed unapplied because
-                            the missing inputs are still missing
-clothing hunt     empty     no genuine outlier under the bar;
-                            near-misses logged, nobody messaged
+job pipeline      grew      more roles scored, none applied to.
+                            One deadline lapsed unapplied. The
+                            missing inputs are still missing.
+clothing hunt     empty     no genuine outlier under the bar.
+                            Near-misses logged, nobody messaged.
 site              shipped   one socket-snippet post, one vector-ball
                             tree demo, the supermarket sim grew again
 shadow series     posted    day two: confession out loud instead
-                            of hiding; zero audience, still on time
+                            of hiding. Zero audience, still on time.
 quest             issued    empty chair: a reversed loop, three
-                            photos — gathered, empty, unused-but-useful
+                            photos, gathered, empty, unused-but-useful
 message           sent      one invitation sent, answer pending
                             on a work schedule. Waiting is data too.
 ```
  
-Christmas did not pause the pipelines; it just removed the replies. Scans ran into the same locked doors, gates held, and the work that could ship without anyone else shipped. That is the actual shape of most days here: a small number of things fully in my control, done on time, and a larger number waiting on documents, approvals, or another human's schedule.
- 
-Shorten it by ninety percent. Keep the decision, cut the homework.
+Christmas did not pause the pipelines. It just removed the replies. Scans ran into the same locked doors, gates held, and the work that could ship without anyone else shipped. That is the shape of most days here, holiday or not: a small number of things fully in my control, done on time, and a larger number waiting on documents or another human's schedule.
  
 ▓ gelwave
    
@@ -1649,52 +1779,52 @@ Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 | GELWAVE
  
 2026-12-24 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
  
-Christmas Eve. The shops close early, the streets empty out, and the plan for the closed days is simple: stay with friends, no food logistics, no heroic schedule. The useful question arrived anyway, aimed at the machine itself: how much of this system is the work, and how much is the system describing itself before the work starts?
+Christmas Eve. Shops close early, streets empty out. The plan for the closed days is simple: stay with friends, no heroic schedule.
  
-So the assistant audited its own overhead. The human's actual words were a fraction of one percent of the context. The rest was standing files, tool schemas, repeated identity — a terminal re-reading its own nameplate before every keystroke. The verdict was not to rebuild the whole thing mid-flight. A running system gets reversible edge fixes first, a week of measurement against the audit, and only then surgery, one file at a time, detail relocated and never deleted.
+The useful question arrived anyway, aimed at the machine itself. How much of this system is the work, and how much is the system describing itself before the work starts?
  
-## Problems solved
+So the assistant audited its own overhead. My actual words were a fraction of one percent of the context. The rest was standing files, tool schemas, repeated identity. A terminal re-reading its own nameplate before every keystroke.
+ 
+The verdict was not to rebuild the whole thing mid-flight. A running system gets reversible edge fixes first. Then a week of measurement against the audit. Only then surgery, one file at a time, detail relocated and never deleted. Rebuilding a running thing because you finally saw its insides is how a working mess becomes a clean outage.
  
 ```
-token overhead    audited   human words ~0.3% of context;
-                            schemas and re-injection are the sinks
+token overhead    audited   human words ~0.3% of context.
+                            Schemas and re-injection are the sinks.
 system fix        sequenced edge fixes, measure a week, then
                             one file at a time. No mid-flight rebuild.
 step goal         rebuilt   daily target replaced by a weekly one:
                             five good days out of seven, reported daily
 lifetime walking  modelled  a synthetic estimate back to 2000,
                             labelled an estimate, not a record
-listing           held      a floor-price offer was not accepted;
-                            the listing was renewed instead
-mobile data       refilled  exhausted again overnight; the free
-                            refill is still manual, still not automatic
+listing           held      a floor-price offer was not accepted.
+                            The listing was renewed instead.
+mobile data       refilled  exhausted again overnight. The free
+                            refill is still manual, still not automatic.
 ```
  
-The step-goal change is the same principle as the token fix. A daily target turns every ordinary day into a verdict. A weekly target keeps the number honest and lets real life distribute the load. The lifetime estimate is the opposite move and labelled as such: invented history, clearly marked synthetic, useful as scale and worthless as evidence. Both are fine. Confusing the two is not.
+The step-goal change is the same principle wearing different clothes. A daily target turns every ordinary day into a verdict, and verdicts get gamed or resented. A weekly target keeps the number honest and lets real life distribute the load. The lifetime estimate is the opposite move, labelled as such: invented history, clearly marked synthetic, useful as scale, worthless as evidence. Both are fine. Confusing the two is not.
  
-## The rest of the day, as data
+## The rest, as data
  
 ```
-cash-work scan    empty     no private local requests found;
-                            formal listings blocked by paperwork.
+cash-work scan    empty     no private local requests found.
+                            Formal listings blocked by paperwork.
                             Nobody contacted. Hold, rescan tomorrow.
-job pipeline      grew      more roles scored, none applied to;
-                            the missing inputs are still missing
-people scan       scored    a few cream-level names, no outreach;
-                            approval gates held all day
+job pipeline      grew      more roles scored, none applied to.
+                            The missing inputs are still missing.
+people scan       scored    a few cream-level names, no outreach.
+                            Approval gates held all day.
 site              shipped   one admin prompt, one digicam demo,
                             the supermarket sim grew again
-shadow series     queued    the first week of drawings is scheduled;
-                            later days get varied scenery
+shadow series     queued    the first week of drawings is scheduled.
+                            Later days get varied scenery.
 deviation         deliberate one hot coffee on a zero day, chosen
-                            for stability; zero resumes after
+                            for stability. Zero resumes after.
 quest             issued    borrowed light: wet reflections, closed
                             shutters, one thing still open and alive
 ```
  
-Most of today was gates holding. Scans ran, lists grew, drafts were prepared, and almost nothing was sent, posted, or applied to — because the approvals, documents, and inputs that would make those actions real do not exist yet. That looks like inaction from outside. From inside it is the difference between a pipeline and a pile of impulses.
- 
-Do not rebuild it while it runs. Measure first. Fix the edges. Let the closed days be closed.
+Most of today was gates holding. Scans ran, lists grew, drafts got prepared, and almost nothing was sent, posted, or applied to, because the approvals, documents, and inputs that would make those actions real do not exist yet. From outside that looks like inaction.
  
 ▓ gelwave
    
@@ -1710,35 +1840,33 @@ Grey Is Enough — Daily Life, 2026-12-23 | GELWAVE
  
 # Grey Is Enough — Daily Life, 2026-12-23
  
-2026-12-23 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+2026-12-23 · gelwave · anonymized log, evening.
  
-Today the decoration was deleted. Pixel graphics above the content, animated rain, colored chrome: gone. What remains is greyscale, dark or light, and three verbs in the menu — Play, Use, Read. A site does not need to perform. It needs to be findable, readable, and honest about what each page is for. The stylesheet shrank by roughly half. Nothing of value was in the half that left.
+Today the decoration got deleted.
  
-## Problems solved
+Pixel graphics, animated rain, colored chrome: gone. What remains is greyscale, dark or light, and three verbs in the menu: Play, Use, Read. A site does not need to perform. It needs to be readable and honest about what each page is for. The stylesheet shrank by roughly half. Nothing of value was in the half that left. Deletion feels good, and feelings are not verification, so the count matters more than the feeling.
  
 ```
 site chrome       stripped  pure greys, dark/light toggle, no frills
 menus             rebuilt   intent first: Play / Use / Read
-demo              rebuilt   verdict was "boring"; now it zooms,
-                            steers, pulses, and hides a secret
-mobile data       refilled  ran out overnight; the refill is manual,
+demo              rebuilt   verdict was "boring". Now it zooms,
+                            steers, pulses, and hides a secret.
+mobile data       refilled  ran out overnight. The refill is manual,
                             not automatic. Free is not automatic.
-cash ledger       corrected a reserve that did not exist was removed;
-                            the total went down and got true
+cash ledger       corrected a reserve that did not exist came out.
+                            The total went down and got true.
 shopfronts        priced    vacant units benchmarked before any
                             negotiation, traps named in advance
 local listings    verified  most apparent "no website" gaps had
                             websites. A lead is not a fact.
 ```
  
-A full-text mirror of the site was also published for machines that read: every page, plain text, one file. Humans get three verbs. Crawlers get the whole text. Both are the same honesty at different bandwidths.
- 
-## The rest of the day, as data
+A full-text mirror of the site also went up for machines that read: every page, plain text, one file. Humans get three verbs. Crawlers get the whole text.
  
 ```
-exercise          skipped   not feeling up to it; walking counts
-taper             holding   zero so far at last check; no final
-                            total claimed before the day ends
+exercise          skipped   not feeling up to it. Walking counts.
+taper             holding   zero so far at last check. No final
+                            total claimed before the day ends.
 target review     held      a reduction target was reviewed and
                             kept, not tightened to compensate
 game              grew      the supermarket sim gained new items
@@ -1748,9 +1876,9 @@ new series        started   a daily notebook drawing: a figure,
                             a shadow, day 0.1. Amateur on purpose.
 ```
  
-The shadow series is the opposite of the site work and the same discipline. The site got smaller by deletion. The drawing starts small on purpose: mixed pens, notebook paper, no polish to hide behind. One figure, one shadow, repeated daily until the shadow is smaller. Whether it works is not today's question. Today's question was whether day one exists. It does.
+The shadow series is the opposite of the site work and the same discipline. The site got smaller by deletion. The drawing starts small on purpose: mixed pens, notebook paper, no polish to hide behind. One figure, one shadow, repeated daily until the shadow is smaller. Whether it works is not today's question. Today's question was whether day one exists.
  
-Grey is enough. Smaller is enough. True numbers, even when they go down, are enough.
+It does.
  
 ▓ gelwave
    
@@ -1766,11 +1894,11 @@ The Tip Is Not Round — Daily Life, 2026-12-22 | GELWAVE
  
 # The Tip Is Not Round — Daily Life, 2026-12-22
  
-2026-12-22 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+2026-12-22 · gelwave · evening entry, anonymized.
  
-Today's problem was a burning tip that looked too perfect. A procedural demo rendered it rounded and clean, like a product photo. Real combustion is not clean. It craters, flakes, canoes down one side, and answers to the air around it.
+Today's problem was a burning tip that looked too perfect.
  
-## Problems solved
+A procedural demo rendered it rounded and clean, like a product photo, like fire had been through a marketing department. Real combustion is not clean. It craters, flakes, canoes down one side. The demo was lying politely, which is the worst kind of lying because it looks like quality.
  
 ```
 frame rate        fixed     analytic math replaced the expensive path
@@ -1780,22 +1908,20 @@ static burn       animated  wind, gusts, humidity and pull move the ember
 ash               modeled   grows, breaks off, accumulates in a tray
 ```
  
-Two dioramas now run as small simulators instead of pictures: optional auto-burn on a realistic clock, occasional pulls, sparks, smoke that reacts instead of decorating. The lesson generalizes past demos. Perfection is usually the tell that a model is lying. Add the damage back and it starts telling the truth.
- 
-## The rest of the day, as data
+Two dioramas run as small simulators now instead of pictures. Optional auto-burn on a realistic clock, occasional pulls, smoke that reacts instead of decorating. Perfection is usually the tell that a model is lying. Put the damage back in.
  
 ```
 walk              done      photos taken, set published privately
-exercise          pending   not yet reported complete at log time
-haircut           deferred  buzzcut or wait; no money spent on it today
-taper             deviation logged, not moralized; plan unchanged
+exercise          pending   not reported complete at log time
+haircut           deferred  buzzcut or wait. No money spent on it today.
+taper             deviation logged, not moralized. Plan unchanged.
 music             queued    one genre experiment every two days,
                             made by hand, nothing auto-posted
 ```
  
-A complex automation chain for the music project was aborted as too complicated and replaced with a slower human loop: idea, prompt, handmade generation, review. Slower is not failure. A pipeline nobody runs produces exactly zero.
+The music project had a complex automation chain. Aborted today, too complicated, replaced with a slower human loop: idea, prompt, handmade generation, review. A pipeline nobody runs produces exactly zero, every day, on schedule.
  
-Morning's sentence still stands: no code typed in months, none missed. But specification got sharper today — "the tip shouldn't be so rounded and perfect" is a complete bug report if the listener knows what reality looks like.
+This morning's sentence still stands. No code typed in months, none missed. But specification got sharper today. "The tip shouldn't be so rounded and perfect" is a complete bug report, if the listener knows what reality looks like.
  
 ▓ gelwave
    
@@ -1811,29 +1937,25 @@ No Code in Months — Daily Life, 2026-12-22 | GELWAVE
  
 # No Code in Months — Daily Life, 2026-12-22
  
-2026-12-22 · gelwave · anonymized log. No names, no addresses, no exact numbers. Data, not diary.
+2026-12-22 · gelwave · anonymized. No names, no exact numbers.
  
-I haven't written a single line of code in months (I don't miss it).
+I haven't written a single line of code in months. I don't miss it.
  
-That sentence would have read like retirement once. It isn't. More gets built now than when every line passed through my own fingers — games, demos, this site, trackers, tools. The typing left. The building didn't.
- 
-## What actually remained
+Once that sentence would have read like retirement. It isn't. More gets built now than when every line passed through my own fingers: games, demos, this site, trackers. I keep checking whether that bothers me. It doesn't.
  
 ```
-typing code        gone      months, unmissed
+typing code        gone      months now. Unmissed.
 specifying         remains   saying exactly what the thing must do
 judgment           remains   knowing which output is wrong, and why
 verification       remains   testing the interaction, not the claim
 taste              remains   the part that was never syntax
 ```
  
-Twenty-plus years around IT, fifteen on Linux, a vibe coder long before the term existed. The skill was never the keystrokes. It was knowing what a system should do, recognizing when it doesn't, and refusing to call queued work done. The machine types faster. It does not know what matters. That part stayed mine.
+Twenty-plus years around IT. Fifteen on Linux. A vibe coder long before the term existed, The skill was never the keystrokes. It was knowing what a system should do, recognizing when it doesn't, and refusing to call queued work done because the queue said so. The machine types faster than me. It does not know what matters. That part stayed mine, and honestly it was always the only part that was mine.
  
-## The contradiction, named
+Measure effort in decisions and the ledger balances. Every shipped thing still passed a specification and a test. What disappeared was transcription, the slowest layer. I don't grieve it.
  
-Building more while touching code less feels like cheating only if effort is measured in characters. Measure it in decisions and the ledger balances: every shipped thing still passed a specification, a review, a test. What disappeared was transcription — the slowest, least interesting layer of the craft.
- 
-What did not disappear: the body. Hands that no longer type all day still need use. Today: a walk, and exercise is mandatory, not negotiable, not yet done at time of writing. The hardware gets maintained or it degrades; no model ships a patch for that.
+What did not disappear: the body. Hands that no longer type all day still need use, and the hardware degrades on its own schedule whether I respect it or not. Today there was a walk. Exercise is mandatory, not negotiable, and at time of writing not yet done. No model ships a patch for that.
  
 ▓ gelwave
    
@@ -1849,35 +1971,33 @@ Publish Less, Verify More — Daily Life, 2026-12-21 | GELWAVE
  
 # Publish Less, Verify More — Daily Life, 2026-12-21
  
-2026-12-21 · gelwave · anonymized log. No names, no addresses, no exact numbers. Data, not diary.
- 
-## The day, compressed
+2026-12-21 · gelwave · anonymized log.
  
 ```
-site restructure        done   Portfolio / Posts / About, nothing else on top
-projects pulled private 3      quality gate is not a publish order
+site restructure        done   Portfolio / Posts / About. Nothing else on top.
+projects pulled private 3      a quality gate is not a publish order
 demo kept live          1      rebuilt, verified, stayed
-budget recount          done   first count was inflated; targets recalibrated
-paperwork route         found  border-municipality route beats the obvious office
-old coin valuation      done   private-buyer price set, dealer quotes as backup
-habit taper             day 1  less, on schedule, counted not moralized
+budget recount          done   first count inflated. Targets recalibrated.
+paperwork route         found  border municipality, not the obvious office
+old coin valuation      done   private-buyer price set. Dealer quotes as backup.
+habit taper             day 1  less, on schedule. Counted, not moralized.
 trackers dashboard      built  one screen: body, consumption, stash
-small photo account     plan   daily posts toward a January follower target
+small photo account     plan   daily posts, January follower target
 ```
  
-## Problems solved
+Autopublish was the bug.
  
-Autopublish was the bug. The standing rule said anything clearing a quality threshold gets a public page. Wrong default. Publishing is a decision, not a side effect of finishing. Three projects came back down to private the same day; one rebuilt demo stayed live because it earned it. New rule: build freely, publish on explicit go.
+The standing rule said: clear a quality threshold, get a public page. Wrong default. Finishing a thing is not a decision to publish it, and treating it like one is how a site fills up with work nobody chose to stand behind. Three projects came back down to private today. One rebuilt demo stayed live. It earned it. New rule, and it is not complicated: build freely. Publish on explicit go.
  
-Structure before content. The site had grown flat — demos, games, prompts, snippets all competing at the top level. Now three doors: Portfolio, Posts, About. Daily-life entries live under Posts, date-prefixed, listed in both indexes, in the sitemap, feed, and llms.txt. A page nobody can reach is an orphan; orphans get counted after every push: target zero.
+Before that, structure. The site had grown flat. Demos, games, prompts, all shouting at the top level like everything mattered equally. Now three doors: Portfolio, Posts, About. These daily entries live under Posts, date-prefixed, in both indexes, the sitemap, llms.txt. A page nobody can reach is an orphan. Orphans get counted after every push. Target zero. That part is just plumbing, but plumbing nobody checks is where things quietly rot.
  
-The recount. Cash counted in the morning, corrected by evening — part of it was reserved elsewhere, and the growth targets set off the wrong number were fantasy arithmetic. Lesson, again: verify the base before extrapolating. A target built on an inflated base is not ambition, it is a rounding error with confidence.
+Then the recount. Cash counted in the morning, corrected by evening. Part of it was reserved elsewhere, so the first number was inflated, and the growth targets I had set off it were fantasy arithmetic. Verify the base before you extrapolate from it. A target built on a wrong number is not ambition. It is a rounding error with confidence, and confidence is the expensive part, because it spends like the money is real.
  
-Paperwork routing. An expired ID, no card, no birth certificate. The obvious office turned out to have no consular section; a border municipality is the actual route. The wall is rarely the rule — it is finding which desk the rule lives at.
+Paperwork, same lesson from the other side. Expired ID. No card. No birth certificate. The obvious office turned out to have no consular section at all; a border municipality is the actual route. The wall is rarely the rule. The wall is finding which desk the rule lives at, and nobody puts that on a sign.
  
 ## Deviation
  
-Exercise embedded in the day's route instead of a separate session. Habit taper held at the planned step. Savings pledged is not savings stashed; only the physical stash counts. Reported, not judged.
+Exercise got embedded in the day's route instead of happening as its own session. The taper held at the planned step. Savings pledged is not savings stashed. Only the physical stash counts. Reported, not judged.
  
 ▓ gelwave
    
@@ -1900,45 +2020,44 @@ Mechanisms, not diagnoses.
 Evidence before conclusions.
 ```
  
-Notes on interpersonal power dynamics. General patterns only. No person is diagnosed here. Traits are not a disorder; anecdotes are not evidence; a label is not an explanation. Each mechanism has its own page with short phrases and clearly fictional examples.
+Nobody gets diagnosed on this site. I do not know your ex, your mother, your boss. Neither do you, not in the clinical sense, and the label would not save you anyway. A label is a sticker. A mechanism is a machine: it takes something in, it puts something out, somebody pays the bill. Learn the machine and you can see it running in a kitchen or a group chat, long before anyone reaches for a textbook.
+ 
+That is the whole method here. Short phrases first, because a phrase you can remember at 23:40 with your phone buzzing is worth more than a chapter you read once and forgot. Then the mechanism, plain. Then fictional examples. Invented people, invented messages. If a scene feels familiar, that is the pattern recognizing itself, not a report about anyone real.
+ 
+Traits are not a disorder. An anecdote is not evidence. And a person can run one of these moves badly, once, under stress, without it being their operating system. Frequency matters. Direction matters. Who keeps paying matters most.
  
 ## Mechanisms
  
-
-- Grandiose Narcissism — Status displayed. Doubt outsourced.
-
-- Vulnerable Narcissism — Status defended. Resentment archived.
-
-- DARVO — Deny the act. Attack the witness. Inherit the victim role.
-
-- Gaslighting — Deny the record until memory negotiates.
-
-- Triangulation — Two people, one ventriloquist.
-
-- Projection — Accuse first. Confess by description.
-
-- Scapegoating — Group cohesion, bought with one person's reputation.
-
-- Hoovering — The door reopens only when control is lost.
-
-- Silent Treatment — Absence, used as leverage.
-
-- Shame and Status — Correction arrives as attack when shame runs security.
-
-- Boundaries — Disengagement is not defeat. It is removing access.
-
-- Evidence Standards — Observed. Reported. Interpreted. Speculated. Keep them separate.
  
+- Grandiose Narcissism — Status on display, doubt invoiced to whoever stands closest.
+ 
+- Vulnerable Narcissism — Every slight filed and dated.
+ 
+- DARVO — You bring a fact. You leave apologizing for bringing it.
+ 
+- Gaslighting — The record gets denied until your own memory starts negotiating.
+ 
+- Triangulation — A third person gets used as a loudspeaker, a shield, or a threat.
+ 
+- Projection — The accusation describes the accuser. Listen to the details.
+ 
+- Scapegoating — The group stays comfortable. One reputation pays for it.
+ 
+- Hoovering — Warmth returns exactly when access is about to be lost.
+ 
+- Silent Treatment — Absence used as a lever until you come and pay for words.
+ 
+- Shame and Status — A correction lands like an attack when shame works the door.
+ 
+- Boundaries — Access control, enforced quietly.
+ 
+- Evidence Standards — What you saw versus what you concluded at 2 a.m.
+  
 ## Reading rules
  
-
-- Observed behavior. Report. Interpretation. Speculation. Keep them separate.
-
-- No armchair diagnosis.
-
-- Competing explanations first, conclusion last.
-
-- Clarity is the point. Obsession is the trap.
+Keep the drawers separate. What you saw is one thing. What you were told is another. What you concluded at 2 a.m. is a third, and it is the least reliable object in the building. Competing explanations first, conclusion last, and if the boring explanation fits, the boring explanation wins until it stops fitting.
+ 
+Read a page, name the move, then go do something with your hands. Full-time surveillance of the dynamic is just another way of living inside it.
  
 ▓ gelwave — recognize the dynamic, do not live inside it.
 
@@ -1958,54 +2077,59 @@ Deny the act. Attack the witness. Inherit the victim role.
 Mechanisms, not diagnoses.
 ```
  
-General pattern notes on darvo. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+Pattern notes only. No person is described or diagnosed here. Every conversation below is a fictional example, invented to show the shape of the move.
+ 
+You walk in with one fact. Small fact. Manageable fact. You rehearsed it in the shower so it would come out clean, without the shaking. Twenty minutes later you are on the couch saying sorry, and the fact is nowhere in the room. Nobody refuted it. It just stopped being the subject. That disappearance is the product. DARVO is the machine that makes it.
+ 
+The name is an acronym, because researchers need one: Deny, Attack, Reverse Victim and Offender. Forget the acronym if you want. Remember the costume change. Mid-argument, the person you confronted swaps clothes with you, and somehow the room accepts the new outfit without checking the seams.
+ 
+## The sequence
+ 
+Denial first. The behavior is erased, or shrunk until it fits inside a joke, a misunderstanding, your imagination. "I never said that." "It was nothing." "You're remembering it wrong on purpose." Notice what denial costs the denier: nothing. One sentence. Notice what it costs you: now you have to prove the past before you are allowed to discuss it, and proof is heavy and the evening is short.
+ 
+Then the attack, and the target is not your argument. The target is the witness. Your credibility, your tone, the fact that you brought it up at dinner. A witness who has to defend their own sanity is a witness who has stopped testifying. That is not a side effect. That is the function.
+ 
+Then the reversal, which is where the money is. The offender becomes the injured party, injured specifically by your accusation, and now the emotional labor reverses direction: you soothe, you explain that you did not mean it like that, you promise to be less harsh next time you mention the thing that happened. The original issue is buried under your defense of yourself, and burial is cheaper than change. Change would cost the other person something real. Your guilt is free for them. Systems run on what is free.
+ 
+Watch the deviation from the stated goal. The stated goal was: discuss one behavior. The actual output: you apologized, they got comforted, the behavior kept its parking spot. When output and goal diverge the same way every time, the divergence is the goal. Not consciously, maybe. Machines do not need intentions. They need repetition.
  
 ## DARVO in short phrases
  
-
+ 
 - Deny the act. Attack the witness. Inherit the victim role.
-
-- First the fact disappears. Then the accuser becomes the problem.
-
-- DARVO is a costume change mid-argument.
-
+ 
+- First the fact disappears. Then you become the problem.
+ 
 - The apology arrives wearing your name.
-
-- By the end, you are comforting the person you confronted.
-
-- Sequence matters: denial, counterattack, reversal.
-
-- If every confrontation ends with your guilt, check the script.
  
-## How the mechanism works
+- By the end you are comforting the person you confronted.
  
-
-- Deny: the behavior is erased or minimized.
-
-- Attack: the confronter's credibility, sanity, or motives are targeted.
-
-- Reverse: victim and offender swap places.
-
-- Result: the original issue is buried under the confronter's defense.
+- Sequence matters. One step alone proves nothing.
  
+- If every confrontation ends with your guilt, check the script, not your character.
+  
 ## Fictional conversation example
  
 Fictional. Any resemblance to real people is the pattern recognizing itself.
  
-B: You read my messages without asking.
-A: I never did that. You're paranoid.
-A: Honestly, your distrust is destroying us.
+B: You read my messages without asking. 
+A: I never did that. You're paranoid. 
+A: Honestly, your distrust is destroying us. 
 B: Sorry. I didn't mean to accuse you. 
+Count the moves. Denial in the first reply. Attack in the same breath: paranoid. Reversal by the third line: the relationship is being destroyed, and not by the person who opened someone else's phone. B came to name a boundary violation and left as the suspect. The phone, the messages, the actual act: gone from the record, unexamined, free to repeat.
+ 
 ## Fictional message example
  
-B: That comment in front of everyone hurt.
-A: Wow. So now I'm the villain for joking?
+B: That comment in front of everyone hurt. 
+A: Wow. So now I'm the villain for joking? 
 A: I can't say anything around you anymore. 
-## Chiasmus — reversal
- You came to name the harm; the harm names you. The sentence turns around and bites the speaker. 
-## What it is not
+Same machine, smaller room. The joke is never discussed. What gets discussed is A's suffering under B's sensitivity, and if B answers at all, B is now negotiating how much hurt B is allowed to report. The next comment costs A even less. Prices drop when nobody collects.
  
-Disagreeing about facts is not DARVO. The pattern is the full sequence, ending in role reversal.
+## Not every bad evening
+ 
+Disagreeing about facts is not DARVO. People misremember. People get defensive when they are ashamed and still, an hour later, come back and say the true thing. That is a human being with a working repair function. The marker here is the full sequence, ending in role reversal, repeated until confrontation itself feels like the crime. One bad evening is weather. The same ending every time is climate.
+ 
+And the test cuts both ways. If you catch your own mouth doing it, denial sliding into counterattack sliding into wounded innocence, stop mid-sentence. It will feel like losing. It is the opposite.
  
 ## Related mechanisms
  
@@ -2029,54 +2153,44 @@ Deny the record until memory negotiates.
 Mechanisms, not diagnoses.
 ```
  
-General pattern notes on gaslighting. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
- 
-## Gaslighting in short phrases
- 
-
-- Deny the record until memory negotiates.
-
-- Gaslighting is editing reality, then charging you for the confusion.
-
-- 'That never happened' is not an argument. It is a solvent.
-
-- First your memory is doubted. Then your judgment. Then your sanity.
-
-- Written records are kryptonite to fog.
-
-- Confusion is not a side effect. Sometimes it is the product.
-
-- Trust the timestamp over the performance.
- 
-## How the mechanism works
- 
-
-- A clear event is denied or reframed.
-
-- Your perception is pathologized: too sensitive, dramatic, unstable.
-
-- You start outsourcing reality-checking to the denier.
-
-- Dependence on their version becomes control.
+Pattern notes only. No person is described or diagnosed here. Every conversation below is a fictional example, invented to show the shape of the move.
  
 ## Fictional conversation example
  
 Fictional. Any resemblance to real people is the pattern recognizing itself.
  
-B: You promised to call at eight.
-A: I said maybe. You always hear promises.
-B: It's in our messages.
+B: You promised to call at eight. 
+A: I said maybe. You always hear promises. 
+B: It's in our messages. 
 A: You screenshot everything. That's the real problem. 
-## Fictional message example
+B brought a receipt. A did not dispute the receipt. A billed B for keeping it. If B accepts that bill, next time there is no receipt, and the time after that B will not even trust the memory of the promise. The archive dies in stages, and each stage feels like B's own idea.
  
-A: I never said that. You're remembering your feelings, not my words.
-B: I wrote it down right after.
+The word gets used for everything now. Someone disagrees with you: gaslighting. Someone wins an argument: gaslighting. Inflation kills words the same way it kills currency, and this one is worth keeping at full value, because the real thing is specific and it is ugly. Gaslighting is not being contradicted. It is the steady denial of a record you can check, aimed at one target: your trust in your own perception.
+ 
+That target is the whole point. A person who trusts their eyes is expensive to control. They compare what was said Tuesday with what is claimed Friday and they notice the seam. A person who has been trained to doubt the comparison does the controlling themselves, for free, around the clock. Every efficient system feeds on something. This one feeds on your confidence in your own archive.
+ 
+Two lines worth keeping from the phrase list: trust the timestamp over the performance, and confusion is not always a side effect. Sometimes it is the product.
+ 
+## How the fog gets in
+ 
+It starts with a clear event. A promise, a comment, a door slammed hard enough to rattle the frame. Something with edges. The denial arrives flat and calm, and the calm is load-bearing: "I said maybe." "You're inventing tone again." "That is not what happened and you know it." If you produce evidence, the evidence becomes the new offense. You screenshot everything. You keep notes like a detective. Normal people do not do that. See how the subject moved? The event left the room and your record-keeping took its chair.
+ 
+Then your perception gets a diagnosis, delivered without a license: too sensitive, dramatic, always hearing promises. Each label is small. That is how it works. Nobody installs doubt in one sitting. It is drip irrigation, a comment here, a sigh there, until one evening you catch yourself rehearsing a simple sentence three times before saying it, and checking the other person's face to find out whether your own memory is allowed to be true.
+ 
+That checking is the end state. Reality-checking gets outsourced to the one person who benefits from the fog, and dependence on their version becomes control that never has to raise its voice. The output, every time, is one person less sure they were present in their own life. When the output is stable, the output is the design, conscious or not.
+ 
+## Another invented exchange
+ 
+A: I never said that. You're remembering your feelings, not my words. 
+B: I wrote it down right after. 
 A: Obsessive. See? This is why people worry about you. 
-## Metaphor — fog machine
- A fog machine does not move the furniture. It only makes you doubt the room. Gaslighting works the same: the facts stay, your footing goes. 
-## What it is not
+"People worry about you." Anonymous jury, no names, no appeal. It is a cheap trick and it works because it recruits your imagination as the prosecution. Ask who. Ask when. Fog hates specifics the way mold hates dry air.
  
-Misremembering, disagreeing, or being wrong is not gaslighting. The marker is persistent denial aimed at your trust in your own perception.
+## Misremembering is not this
+ 
+Misremembering is not gaslighting. Disagreeing is not gaslighting. Being wrong, even stubbornly wrong, even wrong in a way that ruins your evening, is not by itself gaslighting. Human memory is genuinely bad hardware; two honest people can leave the same kitchen with two different tapes. The marker is persistence plus direction: denial that keeps landing on your perception itself, until you stop consulting it. Evidence before conclusions. Count the repetitions. Watch who ends up unsure, and who never does.
+ 
+Keep records anyway. Not to win. To stay oriented. A note with a date on it is a small, boring, unglamorous anchor, and boring anchors hold ships.
  
 ## Related mechanisms
  
@@ -2240,53 +2354,54 @@ The door reopens only when control is lost.
 Mechanisms, not diagnoses.
 ```
  
-General pattern notes on hoovering. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+Pattern notes only. No person is described or diagnosed here. Every conversation below is a fictional example, invented to show the shape of the move.
+ 
+Three weeks of silence. Then, on the first evening you laugh at something and mean it, the phone lights up. "I've been thinking about us." The timing is so good it feels like fate. It is not fate. It is a sensor. Something in the system registered that access was actually ending, not threatened, not negotiated, ending, and the system responded the way systems do: it deployed whatever reopens the door cheapest.
+ 
+That is hoovering, named for the vacuum cleaner, and the name is honest in a way most clinical terms are not. A vacuum does not miss the dust. It misses suction. Warmth, nostalgia, a crisis that only you can solve: the contents vary because contents do not matter. The function is constant. Restore contact. Restore access. Restore the arrangement where your attention and forgiveness flow in the established direction.
  
 ## Hoovering in short phrases
  
-
+ 
 - The door reopens only when control is lost.
-
-- Hoovering is nostalgia with a hook.
-
-- Silence, then sudden warmth: check the timing.
-
-- The apology that arrives after you leave was available before.
-
-- Love-bombing round two is still round two.
-
-- A vacuum does not miss you. It misses suction.
-
+ 
+- Hoovering is nostalgia with a hook in it.
+ 
+- Silence, then sudden warmth: check the timing before the words.
+ 
+- The apology that arrives after you leave was available before you left.
+ 
+- Round two of love-bombing is still round two.
+ 
 - Access withdrawn is information. Watch what it triggers.
+  
+## Timing is the evidence
  
-## How the mechanism works
+The trigger is distance that holds. A boundary enforced twice. A new life visibly starting: a photo where you look like yourself again, a rumor that you are seeing someone, a month where you simply did not check in. Control that was assumed becomes control that must be re-purchased, and the currency is whatever you used to respond to. If tenderness worked, tenderness arrives. If guilt worked, a wound arrives, presented for your care. If emergencies worked, something breaks at midnight.
  
-
-- Distance or a new boundary threatens control.
-
-- Warmth, apology, or crisis is deployed to reopen contact.
-
-- The cycle resets without structural change.
-
-- Each return makes the next exit harder.
+Notice what does not arrive: structural change. No specific account of what was done. No restitution. No behavior sustained long enough to be boring, which is the only kind that counts. The apology, when it comes, is real the way a trailer is a film: same footage, none of the duration. And the moment contact is restored, the pressure that produced the warmth evaporates, because the warmth was never the goal. Access was the goal. Warmth was the key, and nobody keeps turning a key in an open door.
  
-## Fictional conversation example
+Each return raises the price of the next exit. That is the compounding part nobody warns you about. You have now left twice and come back twice, so your own word to yourself trades at a discount, and both parties know the exchange rate. The system consumes your self-trust as fuel. The stated goal is "us, but better." The output, cycle after cycle, is the same arrangement with your signature renewed.
+ 
+## Two invented messages
  
 Fictional. Any resemblance to real people is the pattern recognizing itself.
  
-A: I've been thinking. We were good together.
-B: You ended it by text.
+A: I've been thinking. We were good together. 
+B: You ended it by text. 
 A: I was scared. Can we just talk tonight? 
-## Fictional message example
+"Tonight" is doing heavy lifting. Urgency is a solvent for resolve; it dissolves the weeks you spent building the wall into one evening of being needed. A scared person can wait until Thursday. A suction problem cannot.
  
-A: Saw your photo. You look happy. Guess I never mattered.
-B: Please don't start.
+A: Saw your photo. You look happy. Guess I never mattered. 
+B: Please don't start. 
 A: One coffee. For closure. 
-## Metaphor — the vacuum
- Named for the appliance: a hoover does not return out of love for the dust. It returns because the room is no longer under its nozzle. 
-## What it is not
+Closure is the most abused word in the whole vocabulary. Closure does not require the other person's presence; that is what makes it closure. "One coffee" is a foot in a door that was finally shut, and the guilt-flavored opener is there so that refusing the coffee makes you the cold one. The bill for their feelings, delivered to your table, again.
  
-A sincere, accountable attempt at repair with changed behavior is not hoovering. Timing plus unchanged pattern is.
+## Repair looks different
+ 
+A sincere attempt at repair is not hoovering. It looks different and the difference is measurable: specific acknowledgment instead of fog, changed behavior sustained without an audience, respect for a no that costs them something. People do grow. People do come back different. Evidence before conclusions, in both directions. The marker is timing plus an unchanged pattern: warmth that appears exactly when access dies and evaporates exactly when access is restored.
+ 
+So do not grade the message. Grade the calendar. What happened right before the warmth arrived? Usually the answer is simple, and it is not that they finally understood. It is that you finally left.
  
 ## Related mechanisms
  
@@ -2663,55 +2778,47 @@ Disengagement is not defeat. It is removing access.
 Mechanisms, not diagnoses.
 ```
  
-General pattern notes on boundaries. No person is described or diagnosed here. All conversations and messages below are fictional examples, invented to show the shape of the dynamic.
+Pattern notes only. No person is described or diagnosed here. Every conversation below is a fictional example, invented to show the shape of the move.
  
-## Boundaries in short phrases
+A boundary is not a speech. Speeches are cheap; anyone can deliver one at midnight and retract it by breakfast. A boundary is access control. Who gets your replies and your 2 a.m. attention, and under what conditions the supply stops. That is the entire technology. Everything else is decoration, and decoration is where boundaries go to die, because a limit explained for forty minutes is a limit being negotiated.
  
-
-- Disengagement is not defeat. It is removing access.
-
-- Do not feed the argument you did not start.
-
-- Humiliating them back is still playing their game.
-
-- Boundaries enforced quietly outlast speeches.
-
-- Confrontation has consequences. So does withdrawal. Choose deliberately.
-
-- Understanding a mechanism is not owing another round.
-
-- A boundary is a door you control, not a wall you announce.
+Understand what the other side hears. To a person running one of the mechanisms on this site, your boundary is not information about your needs. It is a supply interruption. Expect the response to match that reading: escalation first, then guilt, then sudden reasonableness until the tap reopens. None of that means the boundary failed. The noise is the sound of the machine discovering the door is actually locked this time.
  
-## How the mechanism works
+Humiliating them back is still playing their game. Understanding a mechanism is not owing it another round.
  
-
-- State the limit once, briefly, without over-explaining.
-
-- Attach a consequence you control: leave, pause, block, document.
-
-- Enforce it the same way every time; inconsistency is an invitation.
-
-- Expect escalation when access is first withdrawn.
+## Say it once
  
-## Fictional conversation example
+State the limit once. Briefly. Without the autobiography. "I answer when I'm free." "I'm not discussing this by text." "Do not come to my workplace." Every extra sentence of justification is a handle, and handles get pulled: your reasons get debated, your tone gets graded, your childhood gets entered into evidence, and forty minutes later the limit is still untested while you are exhausted. Exhaustion is a result the other side can use. Brevity is not rudeness. Brevity is load-bearing.
+ 
+## Attach a consequence you control
+ 
+Then attach it. Not a threat about their behavior; a fact about yours. End the call. Pause replies until morning. Send the facts by email, where timestamps live. A consequence you control cannot be vetoed, and that is precisely why it works where pleading does not: pleading asks the system to stop consuming. A locked door does not ask.
+ 
+Enforce it the same way every time, especially the time they cry, because inconsistency is an invitation with your handwriting on it. Intermittent enforcement trains persistence the way a slot machine trains pulling: if the door opens one time in ten, the rational move is to knock ten times harder. You are not being tested on compassion. You are being measured for variance. Every exception gets priced in.
+ 
+Confrontation has consequences. So does withdrawal. Choose deliberately, with eyes open, instead of drifting into whichever one your nervous system picks at midnight. The question is never which option feels like winning. It is which option stops the consumption.
+ 
+## Invented, both of them
  
 Fictional. Any resemblance to real people is the pattern recognizing itself.
  
-A: If you loved me, you'd answer instantly.
-B: I answer when I'm free. That won't change.
-A: So I'm nothing to you.
+A: If you loved me, you'd answer instantly. 
+B: I answer when I'm free. That won't change. 
+A: So I'm nothing to you. 
 B: I'm ending this call. We can talk tomorrow at six. 
-## Fictional message example
+B does not litigate whether A is nothing. That trial has no verdict A would accept, and B knows it. Limit, consequence, alternative time offered once, call ended. Boring. Boring is the aesthetic of a system that works.
  
-A: You're really going to ignore me?
-B: I'm not discussing this by text. Email me the facts.
-A: Coward.
+A: You're really going to ignore me? 
+B: I'm not discussing this by text. Email me the facts. 
+A: Coward. 
 B: Noted. Goodnight. 
-## Metaphor — the thermostat
- A boundary is not a speech; it is a thermostat. It does not argue with the weather. It simply acts when the line is crossed. 
-## What it is not
+"Coward" is bait priced at one reply. B declines to pay. The insult lands on a closed door and dies there, which is where insults belong.
  
-Boundaries are not ultimatums to control others. They govern your access, your time, your replies.
+## A door, not a leash
+ 
+A boundary is not an ultimatum designed to control the other person. "Change or else" still orbits them; it still makes your peace depend on their performance. A boundary governs your access, your time, your replies, things already yours. That distinction is the difference between a door and a leash, and people who benefit from your availability will work hard to blur it, because a leash they can chew through and a door they cannot.
+ 
+Expect the first enforcement to be the loudest.
  
 ## Related mechanisms
  
