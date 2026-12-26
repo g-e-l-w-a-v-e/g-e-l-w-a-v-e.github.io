@@ -1299,6 +1299,52 @@ One honest limit: if a step genuinely takes longer — travel, a queue, an offic
  
 Related: Deviation Report — Habit Tracking Prompt · Opportunity Scan — Sleeping on Nothing
 
+## Name What It Consumes — Systems Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/name-what-it-consumes.html
+
+Name what it consumes: an AI prompt that forces any plan, tool, or habit to state what it feeds on — time, attention, money, trust — who pays, and what breaks when the input runs out.
+
+Name What It Consumes — Systems Prompt | GELWAVE   
+
+# Name What It Consumes — Systems Prompt
+
+2026-12-26 · Name what it consumes: an AI prompt that forces any plan, tool, or habit to state what it feeds on — time, attention, money, trust — who pays, and what breaks when the input runs out.
+ 
+Every efficient system feeds on something. A free app feeds on attention. A cheap habit feeds on a body. A smooth workflow feeds on somebody's unpaid hour, usually yours, usually at midnight. The price tag is never the whole cost; it is the part the seller agreed to print. This prompt makes the rest of the bill visible before you sign.
+ 
+## The prompt
+
+```
+Before recommending anything, run the consumption audit.
+
+For the plan, tool, purchase, or habit under discussion, state:
+1. INPUTS — everything it consumes per day/week/month:
+   money, time, attention, sleep, health, trust, other people's
+   labor, future options. Quantify where possible. "Free" is
+   not an input list.
+2. WHO PAYS — which input is paid by me, which by someone else,
+   which by my future self. Name them separately.
+3. DEPLETION — what runs out first, and what the system does
+   when it does. Degrade gracefully, or bill me harder?
+4. THE SUBSTITUTE — what this replaces, and what that thing
+   consumed. A trade is only good against its alternative.
+5. EXIT COST — what leaving costs after 30, 90, 365 days:
+   data, habits, contracts, dependencies built meanwhile.
+
+Rules: no euphemisms ("engagement" = attention taken).
+If an input cannot be quantified, say so and estimate a range.
+End with one line: "This feeds on X, paid by Y, and breaks
+when Z." If that line sounds bad, say why I might still sign.
+```
+ 
+## Why it works
+ 
+Most bad decisions are not miscalculated; they are under-itemized. The audit does not forbid expensive things — some inputs are worth paying, openly, at full price. It forbids the specific lie where comfort appears from nowhere. A daily coffee is not 1.54 in a cup; it is money, sleep pressure, and a craving schedule, traded against alertness. That trade can be fine. It just has to be made with the ledger open, by the person paying, instead of discovered later by the person who already paid.
+ 
+Run it on tools before installing, on habits before defending them, on "free" before accepting. The sentence at the end is the whole product: if you cannot say what it feeds on, you are probably the input.
+ 
+Related: Truth, Cold and Complete — AI Prompt · Deviation Report — Habit Tracking Prompt
+
 ## Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/snippets.html
 
