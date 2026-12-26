@@ -75,7 +75,7 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
 - Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
  
-- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 286 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 292 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
  
 - Lane 5 — The Prompt — The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
   
@@ -128,7 +128,7 @@ Browser games built as single HTML files. No installs. Mobile first. Projects la
  
 ## Lane 5 · Cashier Sim
 
-Isometric pixel-art supermarket diorama. Work the register: scan 286 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 80 achievements, 3 save slots.
+Isometric pixel-art supermarket diorama. Work the register: scan 292 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 82 achievements, 3 save slots.
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
 
@@ -140,12 +140,12 @@ Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conve
 ## Lane 5 Docs | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html
 
-Lane 5 Cashier Sim documentation: architecture, 286 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+Lane 5 Cashier Sim documentation: architecture, 292 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
 
 Lane 5 Docs | GELWAVE  
  
 # Lane 5 · Cashier Sim — Documentation
-Isometric pixel-art supermarket diorama. One HTML file, 88,213 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
+Isometric pixel-art supermarket diorama. One HTML file, 88,874 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
 ## 1. What it is
 
 You work lane 5 of MEGA MART. Customers unload procedurally generated baskets onto a conveyor; you scan items in the laser zone, resolve holdups (unreadable barcodes, price checks, coupons, voids, ID checks, declined cards), take cash/card, and hand back exact change denomination by denomination. A full workday runs 07:00–21:00 with a 14:00 shift change, nightly cleaning bot, optional Sunday closure, daily Kassensturz (till reconciliation) and business reports.
@@ -198,7 +198,7 @@ build static scene · spr/person sprite painters · mk customer+basket generatio
 
 Wide mode adds ambient NPC shoppers with 6 behavior kinds (Quick Dash, Window Shopper, Price Checker, Phone Zombie, Family+kid, Bargain Hunter): wander aisles, pause at shelves with thought bubbles, queue to checkout, plus a restocking staffer with boxes. Incoming real customers walk the store to lane 5.
 
-## 6. Item catalog (286 items)
+## 6. Item catalog (292 items)
 
 ### Vegetables (30)
 
@@ -293,7 +293,7 @@ Cola 6pk$5.99b10×8
 Greek Yogurt$1.49c6×7
 Ricotta$2.29c7×6
 Oat Milk$2.49t6×12
-### Bakery (19)
+### Bakery (20)
 
 ItemPriceSprite typeSize
 Apple Pie$6.99Y13×5
@@ -315,7 +315,8 @@ Cheese Danish$3.79d9×7
 Lemon Loaf$4.99u11×7
 Pretzel Roll$1.79d9×7
 Rye Loaf$4.29u11×7
-### Meat & fish (24)
+Marble Cake$5.99u11×7
+### Meat & fish (25)
 
 ItemPriceSprite typeSize
 Bacon$5.49y12×6
@@ -342,7 +343,8 @@ Cod Fillet$8.49l12×6
 Chicken Wings$6.99y12×6
 Ground Turkey$6.49y12×6
 Pork Ribs$8.99y13×6
-### Drinks (23)
+Veal Cutlet$12.99y12×6
+### Drinks (24)
 
 ItemPriceSprite typeSize
 Apple Juice$3.49t6×11
@@ -368,6 +370,7 @@ Matcha Latte$3.49c6×9
 Ginger Beer$1.79c5×8
 Cold Brew$3.29c5×9
 Berry Smoothie$4.49t6×11
+Tonic Water$1.99t5×11
 ### Pantry / snacks (69)
 
 ItemPriceSprite typeSize
@@ -479,7 +482,7 @@ Trash Bags$6.47b8×9
 Vitamins$9.99j5×8
 Cotton Balls$2.49g8×8
 Lint Roller$3.99b6×10
-### General / gifts (19)
+### General / gifts (20)
 
 ItemPriceSprite typeSize
 Flowers$9.99F10×13
@@ -501,7 +504,8 @@ Sunglasses$14.99b9×5
 Backpack$29.99g12×13
 Yoga Mat$19.99g14×6
 Chess Set$19.99b12×8
-### Big-ticket (12)
+Picnic Blanket$24.99g13×8
+### Big-ticket (14)
 
 ItemPriceSprite typeSize
 Blender$39.00b14×16
@@ -516,6 +520,8 @@ Toaster$29.99b12×9
 Hair Dryer$34.99b11×10
 Stand Mixer$89.99b12×12
 Desk Lamp$24.99b10×12
+Waffle Maker$39.99b12×9
+Air Purifier$129.99b12×14
 ## 7. Holdups & register rules
 
 - Bad barcode: rescan. Price check: runner delay, then scan. Coupon: apply before payment or mistake. Void: customer changes mind mid-scan. ID check: beer/wine. Declined card → cash fallback. Wrong change: short = customer complains; over = handed back, reset. Any unresolved holdup at payment = register error, tip lost, flawless streak reset.
@@ -549,7 +555,7 @@ Imposter Syndrome-MENTALxp:.9-10% XP. Do they know you are faking it?
 Perfectionist~MENTALxp:1.15,kv:1.4+15% XP, but the till drifts more when you slip.
 Eager Beaver~SOCIALxp:1.2,tip:-12+20% XP, smaller tips. Overworked and proud.
 Hay Fever-PHYSICALpc:3,ebad:3Spring in the store. Sneezing, price checks, morning mishaps.
-## 9. Achievements (80 trophies)
+## 9. Achievements (82 trophies)
 
 Counters only count manual play (not diorama/auto). Secret achievements hidden until unlocked.
 
@@ -634,6 +640,8 @@ Warranty VoiderScan 25 big-ticket items. Extended warranty? Bold of you to ask.c
 Crumb TrailScan 100 bakery items. Follow the crumbs back to lane 5.caty ≥ 100180 XP
 Gift EconomyScan 100 general and gift items. The wrapping paper budget is gone.catg ≥ 100180 XP
 Cold Cut RoyaltyScan 150 meat and fish items. The deli bows.catm ≥ 150220 XP
+Hydration StationScan 150 drinks. The fridge door knows your name.catd ≥ 150220 XP
+Staple GeniusScan 150 fresh and staple items. Milk, eggs, genius.catf ≥ 150220 XP
 ## 10. Reports (INFO)
 
 - Kassensturz per day (navigate ◀ ▶): customers, items, avg basket, float, cash/card split, expected/counted/difference, tips, errors, declines, coupons, wage/quota (career), customers-per-hour graph 07–21, sales-per-shift, cash-vs-card.
@@ -726,6 +734,16 @@ Achievements 78 → 80 trophies: Gift Economy (catg ≥ 100) and Cold Cut Royalt
 Caught in testing: first achievement insertion nested the new trophies inside the previous entry (runtime count stayed 78); fixed brackets, re-verified 80.
 
 Verified headlessly (source and published copy): JS syntax (node --check), 286 unique items / 80 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 286 items appearing (incl. all 6 new), all 286 sprites render, catg/catm counters unlock Gift Economy and Cold Cut Royalty.
+
+### 2026-12-26 — Content wave 6 (+6 items, +2 achievements)
+
+Catalog 286 → 292 items: Marble Cake (bakery 19→20), Tonic Water (drinks 23→24, non-alcoholic — not age-restricted), Veal Cutlet (meat 24→25), Picnic Blanket (general/gifts 19→20), Waffle Maker, Air Purifier (big-ticket 12→14). Targeted the thinnest categories; all reuse existing sprite painters, append-only.
+
+Achievements 80 → 82 trophies: Hydration Station (catd ≥ 150) and Staple Genius (catf ≥ 150), second-tier category trophies via the existing per-category counters.
+
+No mistakes caught this wave: first headless run passed clean on both copies.
+
+Verified headlessly (source and published copy): JS syntax (node --check), 292 unique items / 82 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 292 items appearing (incl. all 6 new), all 292 sprites render, catd/catf counters unlock Hydration Station and Staple Genius.
 
 ## How the AI most likely built this — thought process & internal milestones
 
@@ -1280,52 +1298,6 @@ It treats attention as the scarce resource, not time. Fifteen minutes is short e
 One honest limit: if a step genuinely takes longer — travel, a queue, an office visit — say so and schedule that day as the exception. Do not pretend a three-hour errand is a 15-minute step. The system survives on the numbers being true.
  
 Related: Deviation Report — Habit Tracking Prompt · Opportunity Scan — Sleeping on Nothing
-
-## Name What It Consumes — Systems Prompt | GELWAVE
-URL: https://g-e-l-w-a-v-e.github.io/posts/name-what-it-consumes.html
-
-Name what it consumes: an AI prompt that forces any plan, tool, or habit to state what it feeds on — time, attention, money, trust — who pays, and what breaks when the input runs out.
-
-Name What It Consumes — Systems Prompt | GELWAVE   
-
-# Name What It Consumes — Systems Prompt
-
-2026-12-26 · Name what it consumes: an AI prompt that forces any plan, tool, or habit to state what it feeds on — time, attention, money, trust — who pays, and what breaks when the input runs out.
- 
-Every efficient system feeds on something. A free app feeds on attention. A cheap habit feeds on a body. A smooth workflow feeds on somebody's unpaid hour, usually yours, usually at midnight. The price tag is never the whole cost; it is the part the seller agreed to print. This prompt makes the rest of the bill visible before you sign.
- 
-## The prompt
-
-```
-Before recommending anything, run the consumption audit.
-
-For the plan, tool, purchase, or habit under discussion, state:
-1. INPUTS — everything it consumes per day/week/month:
-   money, time, attention, sleep, health, trust, other people's
-   labor, future options. Quantify where possible. "Free" is
-   not an input list.
-2. WHO PAYS — which input is paid by me, which by someone else,
-   which by my future self. Name them separately.
-3. DEPLETION — what runs out first, and what the system does
-   when it does. Degrade gracefully, or bill me harder?
-4. THE SUBSTITUTE — what this replaces, and what that thing
-   consumed. A trade is only good against its alternative.
-5. EXIT COST — what leaving costs after 30, 90, 365 days:
-   data, habits, contracts, dependencies built meanwhile.
-
-Rules: no euphemisms ("engagement" = attention taken).
-If an input cannot be quantified, say so and estimate a range.
-End with one line: "This feeds on X, paid by Y, and breaks
-when Z." If that line sounds bad, say why I might still sign.
-```
- 
-## Why it works
- 
-Most bad decisions are not miscalculated; they are under-itemized. The audit does not forbid expensive things — some inputs are worth paying, openly, at full price. It forbids the specific lie where comfort appears from nowhere. A daily coffee is not 1.54 in a cup; it is money, sleep pressure, and a craving schedule, traded against alertness. That trade can be fine. It just has to be made with the ledger open, by the person paying, instead of discovered later by the person who already paid.
- 
-Run it on tools before installing, on habits before defending them, on "free" before accepting. The sentence at the end is the whole product: if you cannot say what it feeds on, you are probably the input.
- 
-Related: Truth, Cold and Complete — AI Prompt · Deviation Report — Habit Tracking Prompt
 
 ## Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/snippets.html
