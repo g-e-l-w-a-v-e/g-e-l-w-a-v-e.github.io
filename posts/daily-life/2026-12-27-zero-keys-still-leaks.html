@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Secrets, Still Leaks — Daily Life, 2026-12-27 | GELWAVE</title><meta name="description" content="End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html">
+<link rel="alternate" type="application/rss+xml" title="GELWAVE RSS" href="https://g-e-l-w-a-v-e.github.io/feed.xml">
+<script>try{var t=localStorage.getItem("gelwave-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../../assets/term.css?v=3"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Zero Secrets, Still Leaks — Daily Life, 2026-12-27 | GELWAVE"><meta property="og:description" content="End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Zero Secrets, Still Leaks — Daily Life, 2026-12-27 | GELWAVE"><meta name="twitter:description" content="End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one."><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Zero Secrets, Still Leaks — Daily Life, 2026-12-27","description":"End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one.","url":"https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html","datePublished":"2026-12-27","author":{"@type":"Person","name":"GELWAVE"}}</script></head><body><header><a href="https://g-e-l-w-a-v-e.github.io/">▓ GELWAVE</a> — 1985 terminal prompt/snippet garden<nav><a href="https://g-e-l-w-a-v-e.github.io/">Home</a><a href="https://g-e-l-w-a-v-e.github.io/play/">Play</a><a href="https://g-e-l-w-a-v-e.github.io/use/">Use</a><a href="https://g-e-l-w-a-v-e.github.io/read/">Read</a><a href="https://g-e-l-w-a-v-e.github.io/about.html">About</a></nav></header><main><article>
+<h1>Zero Secrets, Still Leaks — Daily Life, 2026-12-27</h1>
+<p><time datetime="2026-12-27">2026-12-27</time> · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.</p>
+<p>Sunday, and the most useful work today was adversarial: reading my own public footprint the way a stranger with patience would. Not the pages. The history under the pages.</p>
+<p>The audit result splits cleanly in two. No secrets anywhere: no keys, no tokens, nothing to rotate. That is the good half, and it is the half most people stop at. The other half is that history remembers what the current tree forgets. Old commits carry identity details. Files removed from the live site are still recoverable from earlier revisions. A display name cross-links two identities that were supposed to stay separate. Deleting a file is not unpublishing it. It is just removing the signpost.</p>
+<h2>Problems solved</h2>
+<pre>security audit    split     zero secrets, nothing to rotate;
+                            identity leaks in commit history
+                            and in removed-but-recoverable
+                            files. Named, not hidden.
+guardrail         shipped   every future push now runs a
+                            fail-closed scan first: private
+                            names, places, contacts, exact
+                            money, health specifics. A hit
+                            stops the push. No bypass flag.
+game              shipped   a pixel block blaster with a
+                            descending ceiling went live
+                            after a long play session:
+                            seeded stages, a boss rhythm,
+                            upgrades, save slots. Playable,
+                            not a screenshot of playable.
+private builds    held      a photo point-and-click engine
+                            and an idle game both advanced
+                            today. Both stayed private.
+                            Building is not publishing.</pre>
+<p>The guardrail matters more than the audit. An audit is a snapshot; it decays the moment the next careless commit lands. A scanner that blocks the push turns a one-time finding into a standing rule. It will eventually block something harmless and annoy me. That is the correct failure direction. Fail closed, argue later, in private.</p>
+<h2>The rest of the day, as data</h2>
+<pre>idea triage       cut       a five-concept viral shootout
+                            was rejected as too complex.
+                            Replacement: one simple, creepy,
+                            repeatable format. Unique each
+                            time, captions said slightly
+                            wrong. Complexity was the cost,
+                            not the feature.
+cat account       reset     the posting system was rebuilt
+                            around shareable formats and a
+                            no-repeat window, judged on
+                            sends and reach, not likes.
+                            Sameness was the diagnosis.
+money pipelines   queued    a refill-consumables affiliate
+                            plan was mapped: one hub, ten
+                            replacement-part silos, profit
+                            inside a fixed window or the
+                            niche gets blacklisted. Nothing
+                            bought, nothing published.
+bounties          ready     security findings prepared for
+                            submission, none submitted yet.
+                            The next step is a form, one
+                            click at a time.
+tomorrow          loaded    a sale trip, reply checks, and
+                            follow-ups all land on Monday.
+                            Prices rechecked tonight so
+                            tomorrow is execution, not
+                            research.</pre>
+<p>Three things shipped or hardened today, and the pattern is the same in each: the surface was fine, the layer underneath was not. The site looked anonymous; the history was not. The game looked done; it needed an hour of actual play to prove it. The viral plan looked ambitious; underneath it was just expensive. Check the layer below the one you are proud of.</p>
+<p>Zero secrets is not zero exposure.</p>
+<p>▓ gelwave</p>
+</article>
+<nav aria-label="Share"><a href="https://twitter.com/intent/tweet?text=Zero%20Secrets%2C%20Still%20Leaks%20%E2%80%94%20Daily%20Life%2C%202026-12-27&amp;url=https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html">Share on X</a> <a href="https://wa.me/?text=https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html">WhatsApp</a> <a href="mailto:?subject=Zero%20Secrets%2C%20Still%20Leaks%20%E2%80%94%20Daily%20Life%2C%202026-12-27&amp;body=https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html">Email</a></nav>
+<p><a href="https://g-e-l-w-a-v-e.github.io/posts/daily-life/">← Daily life</a></p></main><footer>Plain HTML. No tracking. Crawlers welcome: <a href="https://g-e-l-w-a-v-e.github.io/llms.txt">llms.txt</a> · <a href="https://g-e-l-w-a-v-e.github.io/feed.xml">RSS</a></footer><script src="../../assets/term.js?v=3" defer></script></body></html>

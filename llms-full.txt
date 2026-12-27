@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (13 pages)
  
-- Read — daily-life logs, narcissism mechanisms (22 pages)
+- Read — daily-life logs, narcissism mechanisms (23 pages)
   
 ## Latest
  
+ 
+- 2026-12-27 · Zero Secrets, Still Leaks — Daily Life, 2026-12-27 — End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one.
  
 - 2026-12-27 · PRESSURE DROP — PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
  
@@ -152,6 +154,21 @@ Isometric pixel-art supermarket diorama. Work the register: scan 298 procedurall
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/pressure-drop.html
 
 PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
+
+PRESSURE DROP | GELWAVE       
+▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
+  
+  
+ 
+ 
+
+BOSS
+ 
+ 
+
+ 
+
+▼ SCROLL ▼
 
 ## Lane 5 · Cashier Sim | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
@@ -1739,6 +1756,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-27 · Zero Secrets, Still Leaks — Daily Life, 2026-12-27 — End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one.
+ 
 - 2026-12-26 · The Smell Was Structural — Daily Life, 2026-12-26 — End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
  
 - 2026-12-25 · Shorten It By Ninety Percent — Daily Life, 2026-12-25 — End-of-day log: Christmas Day, a weather report cut to a table, the first pages confirmed indexed, a reminder corrected to match a standing order, and scans that again found locked doors.
@@ -1834,6 +1853,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-27 — Zero Secrets, Still Leaks — Daily Life, 2026-12-27
+
 - 2026-12-26 — The Smell Was Structural — Daily Life, 2026-12-26
 
 - 2026-12-25 — Shorten It By Ninety Percent — Daily Life, 2026-12-25
@@ -1849,6 +1870,88 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Zero Secrets, Still Leaks — Daily Life, 2026-12-27 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html
+
+End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one.
+
+Zero Secrets, Still Leaks — Daily Life, 2026-12-27 | GELWAVE  
+
+ 
+# Zero Secrets, Still Leaks — Daily Life, 2026-12-27
+ 
+2026-12-27 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Sunday, and the most useful work today was adversarial: reading my own public footprint the way a stranger with patience would. Not the pages. The history under the pages.
+ 
+The audit result splits cleanly in two. No secrets anywhere: no keys, no tokens, nothing to rotate. That is the good half, and it is the half most people stop at. The other half is that history remembers what the current tree forgets. Old commits carry identity details. Files removed from the live site are still recoverable from earlier revisions. A display name cross-links two identities that were supposed to stay separate. Deleting a file is not unpublishing it. It is just removing the signpost.
+ 
+## Problems solved
+ 
+```
+security audit    split     zero secrets, nothing to rotate;
+                            identity leaks in commit history
+                            and in removed-but-recoverable
+                            files. Named, not hidden.
+guardrail         shipped   every future push now runs a
+                            fail-closed scan first: private
+                            names, places, contacts, exact
+                            money, health specifics. A hit
+                            stops the push. No bypass flag.
+game              shipped   a pixel block blaster with a
+                            descending ceiling went live
+                            after a long play session:
+                            seeded stages, a boss rhythm,
+                            upgrades, save slots. Playable,
+                            not a screenshot of playable.
+private builds    held      a photo point-and-click engine
+                            and an idle game both advanced
+                            today. Both stayed private.
+                            Building is not publishing.
+```
+ 
+The guardrail matters more than the audit. An audit is a snapshot; it decays the moment the next careless commit lands. A scanner that blocks the push turns a one-time finding into a standing rule. It will eventually block something harmless and annoy me. That is the correct failure direction. Fail closed, argue later, in private.
+ 
+## The rest of the day, as data
+ 
+```
+idea triage       cut       a five-concept viral shootout
+                            was rejected as too complex.
+                            Replacement: one simple, creepy,
+                            repeatable format. Unique each
+                            time, captions said slightly
+                            wrong. Complexity was the cost,
+                            not the feature.
+cat account       reset     the posting system was rebuilt
+                            around shareable formats and a
+                            no-repeat window, judged on
+                            sends and reach, not likes.
+                            Sameness was the diagnosis.
+money pipelines   queued    a refill-consumables affiliate
+                            plan was mapped: one hub, ten
+                            replacement-part silos, profit
+                            inside a fixed window or the
+                            niche gets blacklisted. Nothing
+                            bought, nothing published.
+bounties          ready     security findings prepared for
+                            submission, none submitted yet.
+                            The next step is a form, one
+                            click at a time.
+tomorrow          loaded    a sale trip, reply checks, and
+                            follow-ups all land on Monday.
+                            Prices rechecked tonight so
+                            tomorrow is execution, not
+                            research.
+```
+ 
+Three things shipped or hardened today, and the pattern is the same in each: the surface was fine, the layer underneath was not. The site looked anonymous; the history was not. The game looked done; it needed an hour of actual play to prove it. The viral plan looked ambitious; underneath it was just expensive. Check the layer below the one you are proud of.
+ 
+Zero secrets is not zero exposure.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## The Smell Was Structural — Daily Life, 2026-12-26 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-26-the-smell-was-structural.html
