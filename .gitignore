@@ -1,0 +1,16 @@
+# Secrets / credentials - never commit (2026-12-27 security audit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*
+*secret*
+*.bak
+*.sql
+*.sqlite
+*.db
+.muse-github-snapshot-sync.json
+.DS_Store
