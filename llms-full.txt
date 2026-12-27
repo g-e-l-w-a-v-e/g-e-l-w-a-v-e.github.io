@@ -1,6 +1,6 @@
 # GELWAVE — full text
 
-> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-26 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-27 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
 
 # Home
 
@@ -18,12 +18,14 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Play — games, daily micro-demos, AI music (19 pages)
  
-- Use — AI prompts and Linux snippets (12 pages)
+- Use — AI prompts and Linux snippets (13 pages)
  
 - Read — daily-life logs, narcissism mechanisms (22 pages)
   
 ## Latest
  
+ 
+- 2026-12-27 · Read The Journal First — Linux Log Snippets — Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
  
 - 2026-12-26 · The Smell Was Structural — Daily Life, 2026-12-26 — End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
  
@@ -1162,6 +1164,8 @@ Copyable tools: evidence-first AI prompts and Linux snippets.
 - Linux One-Liners That Earn Their Keep — Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
  
 - Vibe Coder Before AI — Snippet — Vibe coder before AI: rapid prototyping with senior judgment.
+ 
+- Read The Journal First — Linux Log Snippets — Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
 
 ## AI Prompts | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/prompts.html
@@ -1478,6 +1482,8 @@ Shell and prototyping snippets that earn their keep.
 
 - Know What Is Listening — Linux Socket Snippets — ss and lsof: open ports, owning processes, dangerous binds.
 
+- Read The Journal First — Linux Log Snippets — journalctl: last boot, errors only, one service, a time window.
+
 ## Find What Changed — Linux Diff Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html
 
@@ -1624,6 +1630,58 @@ A prototype you do not understand teaches you nothing when it fails. It just fai
 None of this is nostalgia. Let the model type. Let it type fast, in bulk, without ego. Then do the part that was always yours: decide what the thing is, cut what it is not, and stand behind every line that ships with your name near it.
  
 Related: Verify Before You Ship · Truth, Cold and Complete
+
+## Read The Journal First — Linux Log Snippets | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html
+
+Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
+
+Read The Journal First — Linux Log Snippets | GELWAVE   
+
+# Read The Journal First — Linux Log Snippets
+ 
+2026-12-27 · Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
+ 
+Something broke. The fan is loud, the service is dead, the machine rebooted at 3 a.m. and nobody admits to touching it. The first move is not a search engine. The machine was there. It wrote things down.
+ 
+## The snippets
+ 
+```
+# Errors from the current boot, nothing else
+journalctl -b -p err --no-pager
+
+# The previous boot — the one that died
+journalctl -b -1 -p err --no-pager
+journalctl --list-boots
+
+# One service, followed live while you restart it
+journalctl -u nginx -f
+# in another terminal: systemctl restart nginx
+
+# A time window, when you know roughly when it happened
+journalctl --since "2026-12-27 03:00" --until "2026-12-27 04:00" --no-pager
+journalctl --since "1 hour ago" -p warning --no-pager
+
+# Kernel messages only: disks, USB, hardware complaints
+journalctl -k -b --no-pager | tail -n 50
+
+# How much disk the journal itself is eating
+journalctl --disk-usage
+```
+ 
+## How to read what comes back
+ 
+-b -1 is the one people forget. By the time you are looking, the broken boot is over and the current one is clean and useless. The previous boot kept its own log. --list-boots shows what is still on disk; if the list has one entry, persistent journaling is off and every reboot burns the evidence. On most distros that is one directory: mkdir -p /var/log/journal and systemd starts keeping history across boots.
+ 
+-p err cuts the noise, but it also cuts context. The error is rarely the first line of the story. Something warned first, then something else gave up. When the error list looks too clean, widen it to -p warning and read upward from the failure, not downward from the boot.
+ 
+Following a unit live while restarting it beats restarting and then grepping. You see the order things happen in, including the message that scrolls past and never repeats. Order is usually the diagnosis: the database complaining before the app starts is a different bug than the app complaining about the database.
+ 
+One caution: journalctl --vacuum-size=200M frees space fast, and it deletes exactly the history you might need next week. Check --disk-usage first, decide what the logs are worth, then cut. Deleting evidence to make room is sometimes correct. Doing it by reflex is how a recurring 3 a.m. reboot stays a mystery for a month.
+ 
+Guessing is expensive. The journal is already paid for.
+ 
+Related: Know What Is Listening — Linux Socket Snippets · Find What Changed — Linux Diff Snippets
 
 # Read
 

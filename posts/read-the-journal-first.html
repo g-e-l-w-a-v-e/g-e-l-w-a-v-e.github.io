@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read The Journal First — Linux Log Snippets | GELWAVE</title><meta name="description" content="Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html">
+<link rel="alternate" type="application/rss+xml" title="GELWAVE RSS" href="https://g-e-l-w-a-v-e.github.io/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Read The Journal First — Linux Log Snippets", "description": "Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.", "url": "https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html", "author": {"@type": "Person", "name": "GELWAVE"}, "datePublished": "2026-12-27"}</script><script>try{var t=localStorage.getItem("gelwave-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../assets/term.css?v=3"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Read The Journal First — Linux Log Snippets | GELWAVE"><meta property="og:description" content="Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Read The Journal First — Linux Log Snippets | GELWAVE"><meta name="twitter:description" content="Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing."></head><body><nav><a href="https://g-e-l-w-a-v-e.github.io/">Home</a><a href="https://g-e-l-w-a-v-e.github.io/play/">Play</a><a href="https://g-e-l-w-a-v-e.github.io/use/">Use</a><a href="https://g-e-l-w-a-v-e.github.io/read/">Read</a><a href="https://g-e-l-w-a-v-e.github.io/about.html">About</a></nav>
+<header><a href="https://g-e-l-w-a-v-e.github.io/">▓ GELWAVE</a> — 1985 terminal prompt/snippet garden</header><main><article><h1>Read The Journal First — Linux Log Snippets</h1>
+<p><time datetime="2026-12-27">2026-12-27</time> · Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.</p>
+<p>Something broke. The fan is loud, the service is dead, the machine rebooted at 3 a.m. and nobody admits to touching it. The first move is not a search engine. The machine was there. It wrote things down.</p>
+<h2>The snippets</h2>
+<pre># Errors from the current boot, nothing else
+journalctl -b -p err --no-pager
+
+# The previous boot — the one that died
+journalctl -b -1 -p err --no-pager
+journalctl --list-boots
+
+# One service, followed live while you restart it
+journalctl -u nginx -f
+# in another terminal: systemctl restart nginx
+
+# A time window, when you know roughly when it happened
+journalctl --since "2026-12-27 03:00" --until "2026-12-27 04:00" --no-pager
+journalctl --since "1 hour ago" -p warning --no-pager
+
+# Kernel messages only: disks, USB, hardware complaints
+journalctl -k -b --no-pager | tail -n 50
+
+# How much disk the journal itself is eating
+journalctl --disk-usage</pre>
+<h2>How to read what comes back</h2>
+<p><code>-b -1</code> is the one people forget. By the time you are looking, the broken boot is over and the current one is clean and useless. The previous boot kept its own log. <code>--list-boots</code> shows what is still on disk; if the list has one entry, persistent journaling is off and every reboot burns the evidence. On most distros that is one directory: <code>mkdir -p /var/log/journal</code> and systemd starts keeping history across boots.</p>
+<p><code>-p err</code> cuts the noise, but it also cuts context. The error is rarely the first line of the story. Something warned first, then something else gave up. When the error list looks too clean, widen it to <code>-p warning</code> and read upward from the failure, not downward from the boot.</p>
+<p>Following a unit live while restarting it beats restarting and then grepping. You see the order things happen in, including the message that scrolls past and never repeats. Order is usually the diagnosis: the database complaining before the app starts is a different bug than the app complaining about the database.</p>
+<p>One caution: <code>journalctl --vacuum-size=200M</code> frees space fast, and it deletes exactly the history you might need next week. Check <code>--disk-usage</code> first, decide what the logs are worth, then cut. Deleting evidence to make room is sometimes correct. Doing it by reflex is how a recurring 3 a.m. reboot stays a mystery for a month.</p>
+<p>Guessing is expensive. The journal is already paid for.</p>
+<p>Related: <a href="know-what-is-listening.html">Know What Is Listening — Linux Socket Snippets</a> · <a href="linux-find-what-changed.html">Find What Changed — Linux Diff Snippets</a></p>
+<nav aria-label="Share"><a href="https://twitter.com/intent/tweet?text=Read%20The%20Journal%20First%20%E2%80%94%20Linux%20Log%20Snippets&amp;url=https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html">Share on X</a> <a href="https://wa.me/?text=https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html">WhatsApp</a> <a href="mailto:?subject=Read%20The%20Journal%20First%20%E2%80%94%20Linux%20Log%20Snippets&amp;body=https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html">Email</a></nav></article></main>
+<footer>Plain HTML. No tracking. · Crawlers welcome: <a href="https://g-e-l-w-a-v-e.github.io/llms.txt">llms.txt</a> · <a href="https://g-e-l-w-a-v-e.github.io/feed.xml">RSS</a></footer><script src="../assets/term.js?v=3" defer></script></body></html>

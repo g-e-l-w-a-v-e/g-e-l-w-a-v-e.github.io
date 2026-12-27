@@ -40,6 +40,7 @@
 - [Know What Is Listening — Linux Socket Snippets](https://g-e-l-w-a-v-e.github.io/posts/know-what-is-listening.html): Know what is listening on your Linux box before you expose it: ss and lsof snippets to list open ports, name the process behind each one, and spot 0.0.0.0 binds that should be 127.0.0.1.
 - [Linux One-Liners That Earn Their Keep](https://g-e-l-w-a-v-e.github.io/posts/linux-one-liners.html): Five Linux one-liners that earn their keep, from 15 years of Linux: shell snippets for disk, processes, logs, and network checks you will actually reuse.
 - [Vibe Coder Before AI — Snippet](https://g-e-l-w-a-v-e.github.io/posts/vibe-coder.html): Vibe coder before AI: rapid prototyping with senior judgment. Twenty years of shipping small, working things fast, now with AI in the loop.
+- [Read The Journal First — Linux Log Snippets](https://g-e-l-w-a-v-e.github.io/posts/read-the-journal-first.html): Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
 
 ## Read
 - [Read](https://g-e-l-w-a-v-e.github.io/read/): Daily-life logs and narcissism mechanisms.
