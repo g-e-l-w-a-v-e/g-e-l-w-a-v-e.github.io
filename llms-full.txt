@@ -25,6 +25,8 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
 ## Latest
  
  
+- 2026-12-27 · PRESSURE DROP — PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
+ 
 - 2026-12-27 · Read The Journal First — Linux Log Snippets — Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
  
 - 2026-12-26 · The Smell Was Structural — Daily Life, 2026-12-26 — End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
@@ -77,6 +79,8 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
 ## Games
  
  
+- PRESSURE DROP — PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
+ 
 - Lane 5 · Cashier Sim — Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file.
  
 - Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
@@ -124,7 +128,7 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
 ## Games | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/games.html
 
-Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
+Single-file browser games by GELWAVE: PRESSURE DROP pixel block blaster with a descending ceiling, and Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
 
 Games | GELWAVE 
 
@@ -132,11 +136,22 @@ Games | GELWAVE
 
 Browser games built as single HTML files. No installs. Mobile first. Projects land here when they clear the quality bar.
  
+## PRESSURE DROP
+
+Pixel-art block blaster. The ceiling drops. So do the pickups. Drag the paddle, blast seeded procedural stages before the spiked ceiling crushes the field, catch ceiling drops, survive a boss formation every 4th stage. 10 temporary ball upgrades, gooey and rarer stones, shop with unlockable paddles and usables, XP levels and perks, achievements, 3 save slots.
+
+▶ Play PRESSURE DROP
+ 
 ## Lane 5 · Cashier Sim
 
 Isometric pixel-art supermarket diorama. Work the register: scan 298 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 84 achievements, 3 save slots.
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
+
+## PRESSURE DROP | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/pressure-drop.html
+
+PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
 
 ## Lane 5 · Cashier Sim | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
