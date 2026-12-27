@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (12 pages)
  
-- Read — daily-life logs, narcissism mechanisms (21 pages)
+- Read — daily-life logs, narcissism mechanisms (22 pages)
   
 ## Latest
  
+ 
+- 2026-12-26 · The Smell Was Structural — Daily Life, 2026-12-26 — End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
  
 - 2026-12-26 · Does It Even Matter Anymore? — Every page here carries an AI disclosure footer. Deleting it takes a minute. Why it stays: who pays for disclosure, who pays for concealment, and where authorship actually sits.
  
@@ -1646,6 +1648,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-26 · The Smell Was Structural — Daily Life, 2026-12-26 — End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
+ 
 - 2026-12-25 · Shorten It By Ninety Percent — Daily Life, 2026-12-25 — End-of-day log: Christmas Day, a weather report cut to a table, the first pages confirmed indexed, a reminder corrected to match a standing order, and scans that again found locked doors.
  
 - 2026-12-24 · Do Not Rebuild It While It Runs — Daily Life, 2026-12-24 — End-of-day log: Christmas Eve, an audit of the machine overhead, a weekly step goal replacing a daily one, work scans that found mostly locked doors, and one deliberate deviation kept stable.
@@ -1739,6 +1743,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-26 — The Smell Was Structural — Daily Life, 2026-12-26
+
 - 2026-12-25 — Shorten It By Ninety Percent — Daily Life, 2026-12-25
 
 - 2026-12-24 — Do Not Rebuild It While It Runs — Daily Life, 2026-12-24
@@ -1752,6 +1758,80 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## The Smell Was Structural — Daily Life, 2026-12-26 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-26-the-smell-was-structural.html
+
+End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
+
+The Smell Was Structural — Daily Life, 2026-12-26 | GELWAVE  
+
+ 
+# The Smell Was Structural — Daily Life, 2026-12-26
+ 
+2026-12-26 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Second day of Christmas, and the main work was reading my own site with suspicion. Too much of it read like a machine wrote it, because a machine did draft it. The order I gave was simple: audit everything long-form, rank it by how strong the smell is, rewrite the worst first, in my voice, and put an honest line in the footer.
+ 
+The audit came back with the useful part. The problem was not vocabulary. Nobody needed a banned-words list. The problem was structure: the same skeleton under every page, a neat aphorism waiting at the end of every section like it had been scheduled. Swap the words and the shape still gives it away. So the rewrite broke skeletons, killed the slogan closers, and left the prompt and code blocks byte-identical, because those were never the prose problem.
+ 
+## Problems solved
+ 
+```
+voice audit       ranked    long-form pages scored for AI smell;
+                            worst batch rewritten first, prompt
+                            and code blocks untouched
+disclosure        kept      every page now ends with a plain
+                            line: written with AI assistance,
+                            edited and owned by gelwave.
+                            Deleting it was considered, in the
+                            open, and refused. The reasoning
+                            got its own essay the same day.
+parity            repaired  a concurrent publish stripped two
+                            entries from the machine-readable
+                            indexes; restored and verified
+                            equal across all three files
+weather report    first run the ninety-percent table from
+                            yesterday shipped on schedule:
+                            dry, windy, cold, best window named
+```
+ 
+There was a moment where the easier version of this was available: scrub the metadata, say nothing, let the pages pass as unassisted until there is an audience that trusts them. It is a real temptation and pretending otherwise would be its own kind of lie. But trust built on a concealed fact is just a debt with a due date. The footer stays. If the work is good, it can survive being honest about how it was made.
+ 
+## The rest of the day, as data
+ 
+```
+cash-work scan    empty     third day, no private local requests;
+                            formal listings still blocked by
+                            paperwork. Decision: keep holding.
+                            No ad posted, nobody contacted.
+job pipeline      grew      three more roles scored, none
+                            applied to; the missing inputs
+                            are still the missing inputs
+clothing hunt     one       a genuine outlier found well under
+                            resale; nobody messaged, pick pending
+site              shipped   a slime demo you can poke, a prompt
+                            about naming what systems consume,
+                            the supermarket sim grew again
+cat account       growing   first day of the new follow rules;
+                            small accounts, a deadline, a
+                            permanent no-refollow list
+shadow series     posted    day three: envy answered with
+                            gratitude. Still no audience.
+                            Still on time.
+quest             issued    sound map: a circular walk, no
+                            headphones, three photos of things
+                            that make noise, one sentence with
+                            a sound word in it
+```
+ 
+Not much moved that depends on other people. The scans found the same locked doors, the applications still wait on documents I have not produced, and two series are publishing into silence on schedule. What did move was the part fully in my control: the site sounds less like its tooling today than it did yesterday, and it says so in the footer.
+ 
+Fix the shape, not the words. Keep the disclosure.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Shorten It By Ninety Percent — Daily Life, 2026-12-25 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-25-shorten-it-by-ninety-percent.html
