@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smallest Mechanism First — Complexity Audit Prompt | GELWAVE</title><meta name="description" content="Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/posts/smallest-mechanism-first.html">
+<link rel="alternate" type="application/rss+xml" title="GELWAVE RSS" href="https://g-e-l-w-a-v-e.github.io/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Smallest Mechanism First — Complexity Audit Prompt", "description": "Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one.", "url": "https://g-e-l-w-a-v-e.github.io/posts/smallest-mechanism-first.html", "author": {"@type": "Person", "name": "GELWAVE"}, "datePublished": "2026-12-28"}</script><script>try{var t=localStorage.getItem("gelwave-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../assets/term.css?v=3"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Smallest Mechanism First — Complexity Audit Prompt | GELWAVE"><meta property="og:description" content="Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/posts/smallest-mechanism-first.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Smallest Mechanism First — Complexity Audit Prompt | GELWAVE"><meta name="twitter:description" content="Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one."></head><body><nav><a href="https://g-e-l-w-a-v-e.github.io/">Home</a><a href="https://g-e-l-w-a-v-e.github.io/play/">Play</a><a href="https://g-e-l-w-a-v-e.github.io/use/">Use</a><a href="https://g-e-l-w-a-v-e.github.io/read/">Read</a><a href="https://g-e-l-w-a-v-e.github.io/about.html">About</a></nav>
+<header><a href="https://g-e-l-w-a-v-e.github.io/">▓ GELWAVE</a> — 1985 terminal prompt/snippet garden</header><main><article><h1>Smallest Mechanism First — Complexity Audit Prompt</h1>
+<p><time datetime="2026-12-28">2026-12-28</time> · Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one.</p>
+<p>Complexity is the easiest thing to generate and the hardest thing to maintain. Ask for a plan and you get layers: a dashboard on a pipeline on a scoring system on a review cadence, each layer plausible, none of them tested, all of them yours to feed. The plan looks serious precisely because nobody can hold it in their head long enough to notice which part does the work.</p>
+<p>Usually one mechanism carries the result. The rest is decoration that bills you. This prompt finds that mechanism, builds only it, and demotes everything else to a hypothesis with a review date.</p>
+<h2>The prompt</h2>
+<pre>Before building anything, run the complexity audit.
+
+1. THE RESULT — state the outcome in one sentence, with a
+   number and a date. If it needs a paragraph, it is several
+   goals wearing one coat. Split them.
+2. THE MECHANISM — name the single smallest mechanism that
+   could plausibly produce that result on its own. One loop,
+   one page, one message, one habit. Not a system.
+3. THE LAYERS — list every additional layer in the current
+   plan. For each: what breaks if it is deleted today?
+   "It might help later" is not a breakage. Park it.
+4. THE TEST — design the cheapest test of the mechanism
+   alone: what runs, for how long, what number decides.
+   Days, not months. Evidence, not vibes.
+5. THE REVIEW — set the date the parked layers get judged.
+   A layer returns only if the test data names the problem
+   it solves. No data, no layer.
+
+Rules: never retain a layer that was just stripped.
+A tactic is a hypothesis until the review date, not a rule
+because it sounded right once. If the simple version fails,
+report which assumption died — do not quietly add layers
+until the failure is buried under activity.
+End with one line: "Mechanism: X. Test: Y until DATE.
+Parked: Z."</pre>
+<h2>Why it works</h2>
+<p>Layers hide failure. When five things run at once and the number moves, nobody knows which one moved it, so all five become permanent. When five things run and nothing moves, nobody knows which one to kill, so a sixth gets added. Either way the system grows and the understanding does not.</p>
+<p>One mechanism fails cleanly. That is its real value. A single loop that produces nothing in two weeks has told you something exact: the assumption underneath it is wrong. That information is worth more than a complex system that produces a little of everything and explains none of it.</p>
+<p>Parking is not deleting. Some layers are genuinely needed — later, when a real bottleneck names them. The audit just reverses the order of proof. Instead of a layer earning its removal by failing, it earns its place by being missed. Most are never missed. The ones that are announce themselves precisely, which means they get built to fit the actual gap instead of an imagined one.</p>
+<p>The review date is what stops this from becoming minimalism as a religion. Simple is not the goal; the result is the goal. If the data says the mechanism needs a second part, add it, with the evidence attached. What the prompt forbids is building the second part first, on credit, because a plan with one step felt too small to respect.</p>
+<p>Run it on projects, habits, content systems, business ideas — anything where the plan has started to feel impressive. Impressive is a warning sign. The mechanism that carries the result is usually embarrassingly plain, and it was available on day one.</p>
+<p>Related: <a href="name-what-it-consumes.html">Name What It Consumes — Systems Prompt</a> · <a href="verify-before-you-ship.html">Verify Before You Ship — Vibe Coding Audit Prompt</a></p>
+<nav aria-label="Share"><a href="https://twitter.com/intent/tweet?text=Smallest%20Mechanism%20First%20%E2%80%94%20Complexity%20Audit%20Prompt&amp;url=https://g-e-l-w-a-v-e.github.io/posts/smallest-mechanism-first.html">Share on X</a> <a href="https://wa.me/?text=https://g-e-l-w-a-v-e.github.io/posts/smallest-mechanism-first.html">WhatsApp</a> <a href="mailto:?subject=Smallest%20Mechanism%20First%20%E2%80%94%20Complexity%20Audit%20Prompt&amp;body=https://g-e-l-w-a-v-e.github.io/posts/smallest-mechanism-first.html">Email</a></nav></article></main>
+<footer>Plain HTML. No tracking. · Crawlers welcome: <a href="https://g-e-l-w-a-v-e.github.io/llms.txt">llms.txt</a> · <a href="https://g-e-l-w-a-v-e.github.io/feed.xml">RSS</a></footer><script src="../assets/term.js?v=3" defer></script></body></html>
