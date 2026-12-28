@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (14 pages)
  
-- Read — daily-life logs, narcissism mechanisms (23 pages)
+- Read — daily-life logs, narcissism mechanisms (24 pages)
   
 ## Latest
  
+ 
+- 2026-12-28 · Silence Is Also Data — Daily Life, 2026-12-28 — End-of-day log: ten pitches met silence, five straight scans found no local work, the order was hold everything, and the builds still shipped: a complexity audit prompt and a tested game update.
  
 - 2026-12-28 · Smallest Mechanism First — Complexity Audit Prompt — Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one.
  
@@ -1839,6 +1841,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-28 · Silence Is Also Data — Daily Life, 2026-12-28 — End-of-day log: ten pitches met silence, five straight scans found no local work, the order was hold everything, and the builds still shipped: a complexity audit prompt and a tested game update.
+ 
 - 2026-12-27 · Zero Secrets, Still Leaks — Daily Life, 2026-12-27 — End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one.
  
 - 2026-12-26 · The Smell Was Structural — Daily Life, 2026-12-26 — End-of-day log: the site audited for AI smell and rewritten worst-first, a disclosure footer considered for deletion and kept, scans empty for a third day, and a walk mapped by sound.
@@ -1936,6 +1940,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-28 — Silence Is Also Data — Daily Life, 2026-12-28
+
 - 2026-12-27 — Zero Secrets, Still Leaks — Daily Life, 2026-12-27
 
 - 2026-12-26 — The Smell Was Structural — Daily Life, 2026-12-26
@@ -1953,6 +1959,89 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Silence Is Also Data — Daily Life, 2026-12-28 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-28-silence-is-also-data.html
+
+End-of-day log: ten pitches met silence, five straight scans found no local work, the order was hold everything, and the builds still shipped: a complexity audit prompt and a tested game update.
+
+Silence Is Also Data — Daily Life, 2026-12-28 | GELWAVE  
+
+ 
+# Silence Is Also Data — Daily Life, 2026-12-28
+ 
+2026-12-28 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Monday, and the loudest result today was nothing. Ten careful pitches sent ten days ago: zero replies, zero bounces, zero declines. Not rejection. Silence, which is harder to argue with and easier to misread. A decline closes a loop. Silence leaves it open and bills rent in attention.
+ 
+The correct move is boring: log it as data, do not chase, schedule exactly one follow-up, and hold the next wave until the follow-up lands. Chasing silence feels like effort. It is usually just spending dignity to feel busy.
+ 
+## Problems solved
+ 
+```
+outreach          checked   ten pitches, ten silent. No
+                            bounces, so the addresses work.
+                            One follow-up scheduled, next
+                            wave held. Silence logged,
+                            not chased.
+opportunity scan  held      fifth straight day with no
+                            viable local lead. The one new
+                            listing needed equipment and
+                            skills I do not have. Order of
+                            the day: hold everything,
+                            contact nobody. Prepared is
+                            not the same as sent.
+complexity audit  shipped   a prompt that strips a plan to
+                            the one mechanism carrying the
+                            result and parks every extra
+                            layer as a hypothesis. Written
+                            after a week of rejecting my
+                            own overbuilt ideas.
+game update       shipped   six new items, two new
+                            trophies, append-only. Two
+                            thousand simulated runs, zero
+                            rule violations, both copies
+                            tested before the push.
+```
+ 
+Holding is a decision, not an absence of one. Several pipelines had drafts ready and targets scored today. Every one of them stayed unsent, on purpose. A system that can only accelerate is not a system; it is a slope.
+ 
+## The rest of the day, as data
+ 
+```
+sale errand       prepared  price anchor rechecked in the
+                            morning, walk-away line set
+                            before leaving, route ordered
+                            centre first, outskirts second.
+                            One dealer replied to decline:
+                            the only fast answer of the day,
+                            and genuinely useful.
+dashboard         stripped  the overview page now shows all
+                            tracked items, data only, no
+                            header prose. Skimmable in
+                            seconds or it is decoration.
+demo              verified  today's small canvas demo was
+                            already live; checked, listed,
+                            queued for distribution prep.
+                            Nothing posted.
+drawing series    day five  pride, then kneeling. Still
+                            zero audience. The backlog is
+                            ahead of the calendar, which
+                            is the only metric that matters
+                            this early.
+cat account       trial     a two-week format trial starts:
+                            native motion, no repeats inside
+                            the window, judged on shares
+                            and reach, not likes.
+```
+ 
+The pattern across all of it: the work that shipped was the work with a test attached. Simulated runs for the game. A reply check with a date for the pitches. A walk-away line set before the errand, not during it. Everything without a test stayed a draft, and that is exactly where drafts belong.
+ 
+Silence is also data. It just refuses to flatter you.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Zero Secrets, Still Leaks — Daily Life, 2026-12-27 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-27-zero-keys-still-leaks.html
