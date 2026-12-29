@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Ate The Disk — Linux Storage Snippets | GELWAVE</title><meta name="description" content="What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html">
+<link rel="alternate" type="application/rss+xml" title="GELWAVE RSS" href="https://g-e-l-w-a-v-e.github.io/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What Ate The Disk — Linux Storage Snippets", "description": "What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.", "url": "https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html", "author": {"@type": "Person", "name": "GELWAVE"}, "datePublished": "2026-12-29"}</script><script>try{var t=localStorage.getItem("gelwave-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../assets/term.css?v=3"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="What Ate The Disk — Linux Storage Snippets | GELWAVE"><meta property="og:description" content="What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="What Ate The Disk — Linux Storage Snippets | GELWAVE"><meta name="twitter:description" content="What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers."></head><body><nav><a href="https://g-e-l-w-a-v-e.github.io/">Home</a><a href="https://g-e-l-w-a-v-e.github.io/play/">Play</a><a href="https://g-e-l-w-a-v-e.github.io/use/">Use</a><a href="https://g-e-l-w-a-v-e.github.io/read/">Read</a><a href="https://g-e-l-w-a-v-e.github.io/about.html">About</a></nav>
+<header><a href="https://g-e-l-w-a-v-e.github.io/">▓ GELWAVE</a> — 1985 terminal prompt/snippet garden</header><main><article><h1>What Ate The Disk — Linux Storage Snippets</h1>
+<p><time datetime="2026-12-29">2026-12-29</time> · What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.</p>
+<p>The disk is full. It was not full yesterday, or it was and nobody looked. Either way the first question is not "what can I delete" — it is "what is actually in here". Deleting by guesswork frees a gigabyte and teaches nothing. The growth comes back wearing a different name.</p>
+<h2>The snippets</h2>
+<pre># Which filesystem, and how full — bytes first
+df -h
+# Then inodes: a disk can be "full" with space to spare
+df -i
+
+# The big directories, one level at a time
+du -xh -d1 / 2&gt;/dev/null | sort -h
+du -xh -d1 /var 2&gt;/dev/null | sort -h
+# -x stays on one filesystem. Without it you audit
+# every mounted drive and learn nothing about this one.
+
+# The biggest single files, anywhere
+find / -xdev -type f -size +500M -exec ls -lh {} + 2&gt;/dev/null
+
+# Deleted but still open: the space df sees and du cannot
+lsof +L1
+# A process holding a deleted log keeps the blocks.
+# Restart the process, or truncate via /proc/PID/fd/N.
+
+# Inode flood: millions of tiny files, one directory
+find /var -xdev -type d -exec sh -c 'echo "$(ls -A "$1" | wc -l) $1"' _ {} \; 2&gt;/dev/null | sort -rn | head</pre>
+<h2>Reading the answer</h2>
+<p><code>df</code> and <code>du</code> disagreeing is not a bug, it is the diagnosis. <code>df</code> counts blocks the filesystem has allocated; <code>du</code> walks names that still exist. When <code>df</code> says 40 GB used and <code>du</code> can only find 25, the missing 15 belong to files that were deleted while a process still holds them open — usually a log that got rotated or removed under a running service. <code>lsof +L1</code> names the process. Restarting it releases the blocks instantly. Deleting more files does not.</p>
+<p>One level at a time is the discipline. <code>du -d1 /</code> tells you which top directory grew; then you descend into that one only. Running a full recursive <code>du</code> on a sick disk takes forever, hammers the thing you are trying to save, and produces a wall of numbers nobody reads. Each level narrows the suspect list by an order of magnitude. Three levels usually end the investigation.</p>
+<p>The inode check is the one people skip because the symptom lies. "No space left on device" with <code>df -h</code> showing 60% free means the filesystem ran out of inodes — too many small files, not too many bytes. Session files, cache shards, mail spools, a cron job writing one file per run since 2019. <code>df -i</code> confirms it in one line, and then the hunt is for count, not size.</p>
+<p>And before deleting anything big: check what it is. The 30 GB file is sometimes a database, sometimes a core dump, sometimes the only copy of something. Size is not evidence of uselessness. It is evidence of growth, and growth has an author — a process, a job, a habit. Delete the file and the author writes it again. Name the author first; the deletion is the easy part.</p>
+<p>The disk keeps receipts. Read them before you shred them.</p>
+<p>Related: <a href="read-the-journal-first.html">Read The Journal First — Linux Log Snippets</a> · <a href="linux-find-what-changed.html">Find What Changed — Linux Diff Snippets</a></p>
+<nav aria-label="Share"><a href="https://twitter.com/intent/tweet?text=What%20Ate%20The%20Disk%20%E2%80%94%20Linux%20Storage%20Snippets&amp;url=https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html">Share on X</a> <a href="https://wa.me/?text=https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html">WhatsApp</a> <a href="mailto:?subject=What%20Ate%20The%20Disk%20%E2%80%94%20Linux%20Storage%20Snippets&amp;body=https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html">Email</a></nav></article></main>
+<footer>Plain HTML. No tracking. · Crawlers welcome: <a href="https://g-e-l-w-a-v-e.github.io/llms.txt">llms.txt</a> · <a href="https://g-e-l-w-a-v-e.github.io/feed.xml">RSS</a></footer><script src="../assets/term.js?v=3" defer></script></body></html>

@@ -1,6 +1,6 @@
 # GELWAVE — full text
 
-> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-28 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-29 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
 
 # Home
 
@@ -18,12 +18,14 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Play — games, daily micro-demos, AI music (19 pages)
  
-- Use — AI prompts and Linux snippets (14 pages)
+- Use — AI prompts and Linux snippets (15 pages)
  
 - Read — daily-life logs, narcissism mechanisms (24 pages)
   
 ## Latest
  
+ 
+- 2026-12-29 · What Ate The Disk — Linux Storage Snippets — What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.
  
 - 2026-12-28 · Silence Is Also Data — Daily Life, 2026-12-28 — End-of-day log: ten pitches met silence, five straight scans found no local work, the order was hold everything, and the builds still shipped: a complexity audit prompt and a tested game update.
  
@@ -158,21 +160,6 @@ Isometric pixel-art supermarket diorama. Work the register: scan 304 procedurall
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/pressure-drop.html
 
 PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
-
-PRESSURE DROP | GELWAVE       
-▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
-  
-  
- 
- 
-
-BOSS
- 
- 
-
- 
-
-▼ SCROLL ▼
 
 ## Lane 5 · Cashier Sim | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
@@ -1240,6 +1227,8 @@ Copyable tools: evidence-first AI prompts and Linux snippets.
 - Vibe Coder Before AI — Snippet — Vibe coder before AI: rapid prototyping with senior judgment.
  
 - Read The Journal First — Linux Log Snippets — Read the journal first: journalctl snippets for the last boot, errors only, one service, and a time window — so Linux tells you what broke before you start guessing.
+ 
+- What Ate The Disk — Linux Storage Snippets — What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.
 
 ## AI Prompts | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/prompts.html
@@ -1619,6 +1608,8 @@ Shell and prototyping snippets that earn their keep.
 
 - Read The Journal First — Linux Log Snippets — journalctl: last boot, errors only, one service, a time window.
 
+- What Ate The Disk — Linux Storage Snippets — df, du, lsof: big directories, deleted-but-open files, inode floods.
+
 ## Find What Changed — Linux Diff Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/linux-find-what-changed.html
 
@@ -1817,6 +1808,59 @@ One caution: journalctl --vacuum-size=200M frees space fast, and it deletes exac
 Guessing is expensive. The journal is already paid for.
  
 Related: Know What Is Listening — Linux Socket Snippets · Find What Changed — Linux Diff Snippets
+
+## What Ate The Disk — Linux Storage Snippets | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/what-ate-the-disk.html
+
+What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.
+
+What Ate The Disk — Linux Storage Snippets | GELWAVE   
+
+# What Ate The Disk — Linux Storage Snippets
+ 
+2026-12-29 · What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.
+ 
+The disk is full. It was not full yesterday, or it was and nobody looked. Either way the first question is not "what can I delete" — it is "what is actually in here". Deleting by guesswork frees a gigabyte and teaches nothing. The growth comes back wearing a different name.
+ 
+## The snippets
+ 
+```
+# Which filesystem, and how full — bytes first
+df -h
+# Then inodes: a disk can be "full" with space to spare
+df -i
+
+# The big directories, one level at a time
+du -xh -d1 / 2>/dev/null | sort -h
+du -xh -d1 /var 2>/dev/null | sort -h
+# -x stays on one filesystem. Without it you audit
+# every mounted drive and learn nothing about this one.
+
+# The biggest single files, anywhere
+find / -xdev -type f -size +500M -exec ls -lh {} + 2>/dev/null
+
+# Deleted but still open: the space df sees and du cannot
+lsof +L1
+# A process holding a deleted log keeps the blocks.
+# Restart the process, or truncate via /proc/PID/fd/N.
+
+# Inode flood: millions of tiny files, one directory
+find /var -xdev -type d -exec sh -c 'echo "$(ls -A "$1" | wc -l) $1"' _ {} \; 2>/dev/null | sort -rn | head
+```
+ 
+## Reading the answer
+ 
+df and du disagreeing is not a bug, it is the diagnosis. df counts blocks the filesystem has allocated; du walks names that still exist. When df says 40 GB used and du can only find 25, the missing 15 belong to files that were deleted while a process still holds them open — usually a log that got rotated or removed under a running service. lsof +L1 names the process. Restarting it releases the blocks instantly. Deleting more files does not.
+ 
+One level at a time is the discipline. du -d1 / tells you which top directory grew; then you descend into that one only. Running a full recursive du on a sick disk takes forever, hammers the thing you are trying to save, and produces a wall of numbers nobody reads. Each level narrows the suspect list by an order of magnitude. Three levels usually end the investigation.
+ 
+The inode check is the one people skip because the symptom lies. "No space left on device" with df -h showing 60% free means the filesystem ran out of inodes — too many small files, not too many bytes. Session files, cache shards, mail spools, a cron job writing one file per run since 2019. df -i confirms it in one line, and then the hunt is for count, not size.
+ 
+And before deleting anything big: check what it is. The 30 GB file is sometimes a database, sometimes a core dump, sometimes the only copy of something. Size is not evidence of uselessness. It is evidence of growth, and growth has an author — a process, a job, a habit. Delete the file and the author writes it again. Name the author first; the deletion is the easy part.
+ 
+The disk keeps receipts. Read them before you shred them.
+ 
+Related: Read The Journal First — Linux Log Snippets · Find What Changed — Linux Diff Snippets
 
 # Read
 
