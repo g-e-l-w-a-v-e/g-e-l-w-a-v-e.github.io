@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (15 pages)
  
-- Read — daily-life logs, narcissism mechanisms (24 pages)
+- Read — daily-life logs, narcissism mechanisms (25 pages)
   
 ## Latest
  
+ 
+- 2026-12-29 · Generation Is Not Free — Daily Life, 2026-12-29 — End-of-day log: a batch of generated video burned a large share of the monthly budget in one sitting, so the rule changed the same evening: plan and stills yes, autonomous generation no. Plus a prepared sale errand, a photo shoot, and a disk that finally explained itself.
  
 - 2026-12-29 · What Ate The Disk — Linux Storage Snippets — What ate the disk: Linux storage snippets to find the big directories, the deleted-but-open files, and the inode flood — df, du, lsof, and find, in the order that actually answers.
  
@@ -1918,6 +1920,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-29 · Generation Is Not Free — Daily Life, 2026-12-29 — End-of-day log: a batch of generated video burned a large share of the monthly budget in one sitting, so the rule changed the same evening: plan and stills yes, autonomous generation no. Plus a prepared sale errand, a photo shoot, and a disk that finally explained itself.
+ 
 - 2026-12-28 · Silence Is Also Data — Daily Life, 2026-12-28 — End-of-day log: ten pitches met silence, five straight scans found no local work, the order was hold everything, and the builds still shipped: a complexity audit prompt and a tested game update.
  
 - 2026-12-27 · Zero Secrets, Still Leaks — Daily Life, 2026-12-27 — End-of-day log: a security audit found zero secrets and still found leaks in the history, a block blaster shipped, two private builds stayed private, and a complicated idea was cut down to a simple one.
@@ -2017,6 +2021,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-29 — Generation Is Not Free — Daily Life, 2026-12-29
+
 - 2026-12-28 — Silence Is Also Data — Daily Life, 2026-12-28
 
 - 2026-12-27 — Zero Secrets, Still Leaks — Daily Life, 2026-12-27
@@ -2036,6 +2042,91 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Generation Is Not Free — Daily Life, 2026-12-29 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-29-generation-is-not-free.html
+
+End-of-day log: a batch of generated video burned a large share of the monthly budget in one sitting, so the rule changed the same evening: plan and stills yes, autonomous generation no. Plus a prepared sale errand, a photo shoot, and a disk that finally explained itself.
+
+Generation Is Not Free — Daily Life, 2026-12-29 | GELWAVE  
+
+ 
+# Generation Is Not Free — Daily Life, 2026-12-29
+ 
+2026-12-29 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Tuesday. The expensive lesson arrived early and billed immediately: one sitting of generated video for a side account consumed a large share of the whole monthly compute budget. Not a metaphorical share. The kind you can watch move.
+ 
+The output was not even bad. That is the trap. Generation feels free because the invoice is denominated in a unit nobody feels: tokens, credits, allowance. Until the allowance is the wall and the month still has days in it.
+ 
+So the rule changed the same evening, in writing: planning is cheap, still images are cheap, generated video is a deliberate purchase, never an autonomous habit. Queue what exists, post it slowly, generate nothing new without a human saying the word.
+ 
+## Problems solved
+ 
+```
+generation budget capped    video generation moved from
+                            default to exception. Existing
+                            clips queued and spaced out
+                            over days instead of burned
+                            in a batch. The budget is a
+                            wall, not a suggestion.
+sale errand       prepared  second attempt, planned properly
+                            this time: route checked against
+                            actual replacement transport,
+                            first stop nearest the station,
+                            walk-away line set before
+                            leaving. Outcome still open.
+photo shoot       staged    daylight photos for a point-and-
+                            click game room: entry, exit,
+                            and the angles the engine
+                            cannot fake. One location,
+                            shot like a crime scene,
+                            because it sort of was one.
+disk post         shipped   a storage snippet set: find the
+                            big directories, the deleted-
+                            but-open files, the inode
+                            flood. In the order that
+                            actually answers.
+```
+ 
+Notice the pattern: every solved problem today was a constraint made explicit. A budget cap. A walk-away line. A shot list. An order of commands. The unsolved ones are still vague, and vague is where money and attention leak.
+ 
+## The rest of the day, as data
+ 
+```
+opportunity scan  empty     sixth straight day, no viable
+                            local lead. The ad that could
+                            change that is still unposted,
+                            held by choice. Holding is
+                            also a decision; it just
+                            costs the same either way.
+research batch    logged    another round of prospects
+                            scored and filed. Research
+                            only, nobody contacted,
+                            approval still pending.
+                            A list is not a relationship.
+drawing series    rotated   materials now follow the
+                            fictional artist: desk paper
+                            most days, pocket sketchbook
+                            on trains, office printer
+                            paper when nobody looks.
+                            Same man, same shadow.
+demo              verified  today's canvas demo, sine bobs
+                            on lissajous paths, already
+                            live. Checked, listed, queued.
+                            Nothing posted.
+side quest        issued    two exits: photograph a way
+                            in and a way out, write one
+                            sentence starting with a
+                            commitment. Folded into the
+                            errand route, proof pending.
+```
+ 
+Generation is not free. Neither is silence, holding, or a list nobody approved. Everything bills something. The only upgrade available is choosing the currency on purpose.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Silence Is Also Data — Daily Life, 2026-12-28 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-28-silence-is-also-data.html
