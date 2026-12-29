@@ -16,7 +16,7 @@ GELWAVE | GELWAVE
 One person rebuilding in public: playable artifacts, copyable tools, honest writing. Evidence first. No bullshit.
  
  
-- Play — games, daily micro-demos, AI music (19 pages)
+- Play — games, daily micro-demos, AI music (20 pages)
  
 - Use — AI prompts and Linux snippets (15 pages)
  
@@ -24,6 +24,8 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
   
 ## Latest
  
+ 
+- 2026-12-29 · lowpolycatz — lowpolycatz: cozy PSX-era low-poly cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — or roll chaos, then let it idle in procedural pixel worlds. Presets, 3 save slots, mobile-first, zero assets.
  
 - 2026-12-29 · Generation Is Not Free — Daily Life, 2026-12-29 — End-of-day log: a batch of generated video burned a large share of the monthly budget in one sitting, so the rule changed the same evening: plan and stills yes, autonomous generation no. Plus a prepared sale errand, a photo shoot, and a disk that finally explained itself.
  
@@ -89,6 +91,8 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
 ## Games
  
  
+- lowpolycatz — lowpolycatz: cozy PSX-era low-poly cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — or roll chaos, then let it idle in procedural pixel worlds. Presets, 3 save slots, mobile-first, zero assets.
+ 
 - PRESSURE DROP — PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
  
 - Lane 5 · Cashier Sim — Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file.
@@ -138,13 +142,19 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
 ## Games | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/games.html
 
-Single-file browser games by GELWAVE: PRESSURE DROP pixel block blaster with a descending ceiling, and Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
+Single-file browser games by GELWAVE: lowpolycatz cozy PSX low-poly cat creator + idle game, PRESSURE DROP pixel block blaster with a descending ceiling, and Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
 
 Games | GELWAVE 
 
 # Games
 
 Browser games built as single HTML files. No installs. Mobile first. Projects land here when they clear the quality bar.
+ 
+## lowpolycatz
+
+Cozy PSX-era (1996–2002) low-poly cat creator + idle game. Dozens of creation options — breed, fur pattern, eyes, paws, scars and operation marks, fantasy parts optional — plus presets and a chaos randomizer, live preview with idle animations, hundreds of procedural pixel environments, 3 save slots.
+
+▶ Play lowpolycatz
  
 ## PRESSURE DROP
 
@@ -158,25 +168,15 @@ Isometric pixel-art supermarket diorama. Work the register: scan 310 procedurall
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
 
+## lowpolycatz | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/lowpolycatz.html
+
+lowpolycatz: cozy PSX-era low-poly cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — or roll chaos, then let it idle in procedural pixel worlds. Presets, 3 save slots, mobile-first, zero assets.
+
 ## PRESSURE DROP | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/pressure-drop.html
 
 PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
-
-PRESSURE DROP | GELWAVE       
-▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
-  
-  
- 
- 
-
-BOSS
- 
- 
-
- 
-
-▼ SCROLL ▼
 
 ## Lane 5 · Cashier Sim | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
