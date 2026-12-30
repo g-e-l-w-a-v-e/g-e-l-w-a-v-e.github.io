@@ -224,7 +224,7 @@ input[type=text]{width:100%;background:#17102e;border:3px solid #574b8a;color:#f
   <button class="btn alt" data-panel="worldPanel">🌍 world</button>
   <button class="btn pink" data-panel="statsPanel">★ stats</button>
   <button class="btn ghost" id="editBtn">✎ edit</button>
-  <button class="btn ghost" id="exportBtn">⬇ card</button>
+  <button class="btn ghost" id="exportBtn">↗ share card</button>
   <button class="btn ghost" id="menuBtn">☰ menu</button>
  </div>
 </section>
@@ -3138,8 +3138,8 @@ function loadSlot(i){
  else setTimeout(()=>toast('welcome back, '+cat.name+' missed you (probably)'),400);
  saveSlot();
 }
-/* export PNG card */
-function exportCard(){
+/* export / share PNG card */
+async function exportCard(){
  const W=900,H=900,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d');
  x.imageSmoothingEnabled=false;
@@ -3151,9 +3151,20 @@ function exportCard(){
  x.fillText(cat.title+' · '+BIOMES[env.biome].name,W/2,H-38);
  x.fillStyle='#9d90c4';x.font='22px monospace';x.textAlign='right';
  x.fillText('lowpolycatz 3.2',W-18,34);
+ const name=cat.name.replace(/\W+/g,'-')+'-lowpolycatz-3-2.png';
+ try{
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(blob&&navigator.canShare){
+   const file=new File([blob],name,{type:'image/png'});
+   if(navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:'lowpolycatz',
+     text:cat.name+' · low poly blob cat 🍞 '+location.href});
+    toast('↗ cat card shared');return;
+   }
+  }
+ }catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');
- a.download=cat.name.replace(/\W+/g,'-')+'-lowpolycatz-3-2.png';
- a.href=c.toDataURL('image/png');a.click();
+ a.download=name;a.href=c.toDataURL('image/png');a.click();
  toast('⬇ cat card saved');
 }
 /* ================= wire up ================= */
