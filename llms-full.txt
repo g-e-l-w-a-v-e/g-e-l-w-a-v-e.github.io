@@ -20,10 +20,16 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (16 pages)
  
-- Read — daily-life logs, narcissism mechanisms (25 pages)
+- Read — daily-life logs, narcissism mechanisms (26 pages)
   
 ## Latest
  
+ 
+- 2026-12-30 · Looks Good, Hate It — Daily Life, 2026-12-30 — End-of-day log: the anatomically correct cat looked good and felt wrong, so it was frozen and a blob cat took the crown. Plus an idle game rebalanced for days instead of minutes, a headless route around a missing editor, and rain all day.
+ 
+- 2026-12-30 · Are You Actually a Baddie? — The Quiz — Are You Actually a Baddie? Pseudo-psychological 2000s MySpace quiz: 22 questions, five fake-clinical scales (Main Character Energy, Unbothered Index, Aesthetic Curation, Delusion-to-Confidence Ratio, Soft-Launch Secrecy), glitter, aura pick, tap-the-stars and reaction tests, canvas-generated 1080x1350 shareable result card. Entertainment only, no data collected, peer-reviewed by nobody.
+ 
+- 2026-12-30 · Gram Tycoon: High Idle — Gram Tycoon: High Idle — chill weed idle clicker in one HTML file. Tap the bud, build a THC-product empire (joints, bongs, carts, hash, rosin, cookies and edibles, tinctures, dispensary, orbital greenhouse), run seshes, collect and breed 48 strains, harvest Trichomes, ascend into an RPG skill tree. Mobile-first, offline, save in your browser.
  
 - 2026-12-30 · Unreported Is Not Zero — Habit Data Prompt — Unreported is not zero: a habit-tracking prompt that keeps missing data missing — unknown stays unknown, silence is never logged as failure, and every average names its denominator.
  
@@ -93,6 +99,8 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
 ## Games
  
  
+- Gram Tycoon: High Idle — Gram Tycoon: High Idle — chill weed idle clicker in one HTML file. Tap the bud, build a THC-product empire (joints, bongs, carts, hash, rosin, cookies and edibles, tinctures, dispensary, orbital greenhouse), run seshes, collect and breed 48 strains, harvest Trichomes, ascend into an RPG skill tree. Mobile-first, offline, save in your browser.
+ 
 - lowpolycatz — lowpolycatz: cozy PSX-era blocky cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — scrub the live POLY slider from 1996 chunk to 2002 smooth, then let it roam a tiny room, island, garden or stage. 1999 effects panel, presets, 3 save slots, mobile-first, zero assets.
  
 - PRESSURE DROP — PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
@@ -140,17 +148,32 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
  
 - AI Music — GELWAVE began as an AI music account: generated tracks, experiments, prompts and the machine-made sound that started the rebuild.
+  
+## Experiments
+ 
+ 
+- 2026-12-30 · Are You Actually a Baddie? — The Quiz — pseudo-psychological MySpace quiz, glitter result card. All experiments.
 
 ## Games | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/games.html
 
-Single-file browser games by GELWAVE: lowpolycatz cozy PSX low-poly cat creator + idle game, PRESSURE DROP pixel block blaster with a descending ceiling, and Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
+Single-file browser games by GELWAVE: Gram Tycoon: High Idle weed idle clicker, lowpolycatz cozy PSX low-poly cat creator + idle game, PRESSURE DROP pixel block blaster, and Lane 5 cashier sim.
 
 Games | GELWAVE 
 
 # Games
 
 Browser games built as single HTML files. No installs. Mobile first. Projects land here when they clear the quality bar.
+ 
+## Gram Tycoon: High Idle
+
+Tap the bud. Build the empire. Eat the cookie. Chill weed idle clicker: 27 THC-product buildings, sesh minigames, golden buds, 48 collectible/breedable strains, orders, gram market, research, rooms, prestige (Trichomes) and an Ascension RPG skill tree. Cookie-Clicker pacing over days, notification center instead of toast spam, single file, offline, local save.
+
+Documentation: in-game ❓ How to play — goal, core loop, every system in one line, controls, save/export. No account, no tracking; progress lives in your browser (Export = backup).
+
+V5: hash, dab/concentrate and edibles branch lines (16 more buildings, 43 total), 17-card Productdex, 18-recipe Recipe Book, fictional uncharted THC territory.
+
+▶ Play Gram Tycoon
  
 ## lowpolycatz
 
@@ -175,6 +198,14 @@ Pixel-art block blaster. The ceiling drops. So do the pickups. Drag the paddle, 
 Isometric pixel-art supermarket diorama. Work the register: scan 316 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 90 achievements, 3 save slots.
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
+
+## Gram Tycoon: High Idle | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/gram-tycoon.html
+
+Gram Tycoon: High Idle — chill weed idle clicker in one HTML file. Tap the bud, build a THC-product empire (joints, bongs, carts, hash, rosin, cookies and edibles, tinctures, dispensary, orbital greenhouse), run seshes, collect and breed 48 strains, harvest Trichomes, ascend into an RPG skill tree. Mobile-first, offline, save in your browser.
+
+Gram Tycoon: High Idle | GELWAVE        
+▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave.
 
 ## lowpolycatz | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lowpolycatz.html
@@ -1320,10 +1351,38 @@ URL: https://g-e-l-w-a-v-e.github.io/experiments/
 
 GELWAVE experiments: standalone oddities that do not fit Play, Use, or Read. First exhibit: Are You Actually a Baddie?, a pseudo-psychological MySpace quiz.
 
+Experiments | GELWAVE               
+ 
+# Experiments
+ 
+Standalone oddities that do not fit Play, Use, or Read. Built in one file, zero external assets, judged by whether they are fun.
+ 
+ 
+- 2026-12-30 · Are You Actually a Baddie? — The Quiz — pseudo-psychological 2000s MySpace quiz: 24 questions, five fake-clinical scales, glitter, canvas-generated shareable result card. Peer-reviewed by nobody.
+
 ## Are You Actually a Baddie? — The Quiz | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/experiments/are-you-actually-a-baddie.html
 
 Are You Actually a Baddie? Pseudo-psychological 2000s MySpace quiz: 22 questions, five fake-clinical scales (Main Character Energy, Unbothered Index, Aesthetic Curation, Delusion-to-Confidence Ratio, Soft-Launch Secrecy), glitter, aura pick, tap-the-stars and reaction tests, canvas-generated 1080x1350 shareable result card. Entertainment only, no data collected, peer-reviewed by nobody.
+
+Are You Actually a Baddie? — The Quiz | GELWAVE               
+ 
+★ GELWAVE experiments ★← back to Playvisitors: 01337 ✦ ARE YOU ACTUALLY A BADDIE? ✦ peer-reviewed by nobody ✦ 24 questions ✦ five clinical* scales (*not clinical) ✦ your result card is generated by glitter and math ✦ no data collected, your aura stays yours ✦ 
+# Are You Actually
+a Baddie?
+ 
+the pseudo-psychological quiz · est. 2006 in spirit · results in ~5 minutes
+  
+100% BADDIE?NO JUDGEMENTGLITTER CERTIFIEDTOP 8 ENERGY 
+## ~*~ about me ~*~
+ 
+The established baddie archetype: confidence that doesn't ask permission, a curated aesthetic, self-possession, unbothered boundaries, main-character framing. This instrument measures all five. It was calibrated against vibes, group chats, and one (1) mirror.
+ 
+♪ now playing: your own theme song — autoplay blocked by your aura ♪ 
+## my top 8
+ 
+ ✦ START THE QUIZ ✦ 
+answer honestly. the glitter can tell.
 
 # Use
 
@@ -2093,6 +2152,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-30 · Looks Good, Hate It — Daily Life, 2026-12-30 — End-of-day log: the anatomically correct cat looked good and felt wrong, so it was frozen and a blob cat took the crown. Plus an idle game rebalanced for days instead of minutes, a headless route around a missing editor, and rain all day.
+ 
 - 2026-12-29 · Generation Is Not Free — Daily Life, 2026-12-29 — End-of-day log: a batch of generated video burned a large share of the monthly budget in one sitting, so the rule changed the same evening: plan and stills yes, autonomous generation no. Plus a prepared sale errand, a photo shoot, and a disk that finally explained itself.
  
 - 2026-12-28 · Silence Is Also Data — Daily Life, 2026-12-28 — End-of-day log: ten pitches met silence, five straight scans found no local work, the order was hold everything, and the builds still shipped: a complexity audit prompt and a tested game update.
@@ -2194,6 +2255,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-30 — Looks Good, Hate It — Daily Life, 2026-12-30
+
 - 2026-12-29 — Generation Is Not Free — Daily Life, 2026-12-29
 
 - 2026-12-28 — Silence Is Also Data — Daily Life, 2026-12-28
@@ -2215,6 +2278,95 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Looks Good, Hate It — Daily Life, 2026-12-30 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-30-looks-good-hate-it.html
+
+End-of-day log: the anatomically correct cat looked good and felt wrong, so it was frozen and a blob cat took the crown. Plus an idle game rebalanced for days instead of minutes, a headless route around a missing editor, and rain all day.
+
+Looks Good, Hate It — Daily Life, 2026-12-30 | GELWAVE  
+
+ 
+# Looks Good, Hate It — Daily Life, 2026-12-30
+ 
+2026-12-30 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Wednesday, rain from morning to night. The verdict on yesterday's cat arrived in five words: looks good, hate it.
+ 
+That is a real measurement. The anatomically correct version had the horizontal spine, the real leg joints, the gait that does not skate. Correct, and dead. The fix was not more correctness. It was less: a rectangular blob, big head merged into a loaf body, huge eyes, stub legs, tail curl, squash and stretch. Fewer triangles, more cat.
+ 
+The correct version was not deleted. It was frozen, separate file, separate saves. Branch, do not overwrite. The blob got crowned the same day and launched in public with a share card by evening. Taste is data; the branch is how you keep both readings.
+ 
+## Problems solved
+ 
+```
+cat anatomy       branched  correct-but-hated build frozen
+                            untouched, blob build split
+                            into its own file with its
+                            own saves. Verdict by evening:
+                            blob wins, launched, first
+                            posts live, real cat owners
+                            first in the outreach mix.
+idle game         rebalanced late game was multipliers on
+                            multipliers, numbers going
+                            insane, toasts covering the
+                            screen. Rebuilt fixed-zone:
+                            notification bell with a count,
+                            soft caps, pacing for days
+                            not minutes. Then expanded
+                            with whole new product lines
+                            and published under games.
+missing editor    routed    a game platform wants a
+                            desktop editor this setup
+                            does not have. Route found:
+                            build the place file headless
+                            on Linux, publish through the
+                            cloud API, playtest on the
+                            phone. No editor required
+                            when the game is code.
+senior safety     rebuilt   a free learning site for older
+                            people online: plain language,
+                            big targets, printable
+                            checklist, honest trust page
+                            with placeholders instead of
+                            invented credentials. Local
+                            build done, publish later.
+```
+ 
+Pattern of the day: every wall had a side door, and the side door was usually simpler than the wall. Blob instead of anatomy. Bell instead of toasts. API instead of editor.
+ 
+## The rest of the day, as data
+ 
+```
+opportunity scan  empty     seventh straight day, no viable
+                            local lead. Holding, by
+                            choice. The scan continues;
+                            empty is a result, not a bug.
+job pipeline      growing   new matches scored and filed,
+                            selection still pending,
+                            nothing applied. A pipeline
+                            without a decision is a
+                            museum with good lighting.
+sale hold         extended  three interested buyers, all
+                            unmessaged, on purpose.
+                            Silence chosen is different
+                            from silence suffered.
+drawing series    tested    one pillar becomes three for
+                            two weeks: drawing, void,
+                            field notes. Briefs queued,
+                            verdict after the test, not
+                            before it.
+weather           rain      warning all day, heavier by
+                            evening, sunset mid-afternoon.
+                            Best window was noon.
+                            Waterproof everything.
+```
+ 
+Looks good, hate it. Trust the second clause. The first one is just engineering reporting for duty.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Generation Is Not Free — Daily Life, 2026-12-29 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-29-generation-is-not-free.html
@@ -3774,10 +3926,3 @@ Linux-native generalist. 20+ years IT, 15 years Linux. Former web designer/devel
 - Posts — daily life, snippets, prompts.
 
 ▓ GELWAVE — started for AI music. Rebuilt for everything.
-
-
-# Gram Tycoon: High Idle
-https://g-e-l-w-a-v-e.github.io/portfolio/gram-tycoon.html
-Gram Tycoon: High Idle — chill weed idle clicker in one HTML file. Tap the bud, build a THC-product empire (joints, bongs, carts, hash, rosin, cookies and edibles, tinctures, dispensary, orbital greenhouse), run seshes, collect and breed 48 strains, harvest Trichomes, ascend into an RPG skill tree. Mobile-first, offline, save in your browser.
-Tap the bud. Build the empire. Eat the cookie. Chill weed idle clicker: 27 THC-product buildings, sesh minigames, golden buds, 48 collectible/breedable strains, orders, gram market, research, rooms, prestige (Trichomes) and an Ascension RPG skill tree. Cookie-Clicker pacing over days, notification center instead of toast spam, single file, offline, local save.
-Documentation: in-game How to play (❓ button). Single HTML file, zero external requests, localStorage save with export/import.
