@@ -1315,6 +1315,16 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/blunt-viewer.html
 
 Raymarched blunt bent like a tree twig in raw WebGL, one standalone HTML file, zero assets. Eight fictional leaf brands, seeded bend/burn pattern (?seed=), leaf veins, spiral seam, ember, volumetric smoke, wind/gusts, PNG export. Mobile-first, performance-tuned.
 
+## Experiments | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/experiments/
+
+GELWAVE experiments: standalone oddities that do not fit Play, Use, or Read. First exhibit: Are You Actually a Baddie?, a pseudo-psychological MySpace quiz.
+
+## Are You Actually a Baddie? — The Quiz | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/experiments/are-you-actually-a-baddie.html
+
+Are You Actually a Baddie? Pseudo-psychological 2000s MySpace quiz: 22 questions, five fake-clinical scales (Main Character Energy, Unbothered Index, Aesthetic Curation, Delusion-to-Confidence Ratio, Soft-Launch Secrecy), glitter, aura pick, tap-the-stars and reaction tests, canvas-generated 1080x1350 shareable result card. Entertainment only, no data collected, peer-reviewed by nobody.
+
 # Use
 
 ## Use | GELWAVE

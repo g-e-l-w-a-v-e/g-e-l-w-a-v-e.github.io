@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are You Actually a Baddie? — The Quiz | GELWAVE</title>
+<meta name="description" content="Are You Actually a Baddie? A pseudo-psychological 2000s MySpace quiz: 24 questions, five clinical* scales, glitter, and a canvas-generated shareable result card. *Not clinical. Peer-reviewed by nobody.">
+<link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/experiments/are-you-actually-a-baddie.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Are You Actually a Baddie? — The Quiz">
+<meta property="og:description" content="24 questions. Five fake-clinical scales. One glitter result card. Peer-reviewed by nobody.">
+<meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/experiments/are-you-actually-a-baddie.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Are You Actually a Baddie? — The Quiz">
+<meta name="twitter:description" content="24 questions. Five fake-clinical scales. One glitter result card. Peer-reviewed by nobody.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Are You Actually a Baddie? — The Quiz","url":"https://g-e-l-w-a-v-e.github.io/experiments/are-you-actually-a-baddie.html","applicationCategory":"Entertainment","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"},"description":"Pseudo-psychological 2000s MySpace-style baddie quiz with canvas-generated shareable result card. Entertainment only."}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Verdana,Geneva,Tahoma,sans-serif;background:#0a0008;color:#ffe6f7;min-height:100vh;overflow-x:hidden;
+background-image:radial-gradient(circle at 20% 10%,rgba(255,20,147,.35),transparent 40%),radial-gradient(circle at 85% 90%,rgba(148,0,211,.4),transparent 45%),repeating-linear-gradient(45deg,#12000d 0 24px,#1a0013 24px 48px)}
+#glitter{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:12px 12px 40px}
+.topbar{background:linear-gradient(180deg,#3a0030,#1c0018);border:2px ridge #ff69b4;padding:6px 10px;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.topbar a{color:#ffb6e1}
+marquee{background:#ff1493;color:#fff;font-weight:bold;font-size:13px;padding:5px 0;border:2px outset #ffb6e1;margin-top:8px}
+h1{font-family:"Comic Sans MS","Chalkboard SE",Verdana,sans-serif;font-size:clamp(30px,9vw,52px);line-height:1.05;text-align:center;margin:18px 0 4px;
+background:linear-gradient(180deg,#fff 0%,#ffb6e1 35%,#ff1493 55%,#fff 75%,#ff69b4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(2px 2px 0 #4b0033)}
+.sub{text-align:center;font-size:13px;color:#ffb6e1;margin-bottom:14px}
+.card{background:rgba(20,0,16,.88);border:3px ridge #ff69b4;box-shadow:0 0 24px rgba(255,20,147,.45),inset 0 0 40px rgba(255,20,147,.12);padding:18px 16px;margin:14px 0}
+.card h2{font-family:"Comic Sans MS",Verdana,sans-serif;color:#ff8fd0;font-size:20px;margin-bottom:10px;text-shadow:1px 1px 0 #000}
+.blinkies{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.blinkie{font-size:11px;font-weight:bold;padding:4px 8px;border:2px outset #fff;color:#fff;animation:blink 1.1s steps(2) infinite}
+.b1{background:#ff1493}.b2{background:#9400d3;animation-delay:.3s}.b3{background:#000;color:#ff69b4;animation-delay:.6s}.b4{background:#c0c0c0;color:#8b0057;animation-delay:.15s}
+@keyframes blink{50%{filter:brightness(1.7)}}
+.song{font-size:12px;text-align:center;color:#d8b4e8;border:1px dashed #ff69b4;padding:8px;margin:10px 0}
+.counter{font-family:"Courier New",monospace;background:#000;color:#7dff8a;border:2px inset #555;padding:2px 8px;letter-spacing:3px}
+.top8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.top8 div{text-align:center;font-size:10px;color:#ffb6e1}
+.top8 .ava{height:56px;border:2px ridge #ff69b4;display:flex;align-items:center;justify-content:center;font-size:26px;background:radial-gradient(circle at 50% 35%,#5c0046,#1c0018)}
+button{font-family:inherit;cursor:pointer}
+.big{display:block;width:100%;padding:16px;font-size:19px;font-weight:bold;color:#fff;background:linear-gradient(180deg,#ff69b4,#ff1493 55%,#c4007a);border:3px outset #ffb6e1;text-shadow:1px 1px 0 #6b0040;box-shadow:0 0 18px rgba(255,20,147,.7)}
+.big:active{border-style:inset}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:9px 0;font-size:15px;line-height:1.35;color:#ffe6f7;background:linear-gradient(180deg,#33002a,#1c0018);border:2px outset #ff69b4;min-height:52px}
+.opt:hover,.opt:active{background:linear-gradient(180deg,#5c0046,#33002a)}
+.opt .k{color:#ff69b4;font-weight:bold;margin-right:8px}
+.scale{font-size:11px;letter-spacing:1px;color:#d8b4e8;text-transform:uppercase;margin-bottom:6px}
+.q{font-size:19px;line-height:1.4;margin-bottom:14px;font-weight:bold}
+.progress{height:20px;border:2px inset #ff69b4;background:#000;margin:10px 0 4px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ff1493 0 12px,#ff8fd0 12px 24px);transition:width .4s}
+.plabel{font-size:11px;color:#ffb6e1;text-align:right;min-height:14px}
+input[type=range]{width:100%;height:44px;accent-color:#ff1493}
+.sliderlab{display:flex;justify-content:space-between;font-size:12px;color:#ffb6e1}
+.auras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.aura{height:76px;border:3px outset #fff;font-size:12px;font-weight:bold;color:#fff;text-shadow:1px 1px 2px #000}
+#tapzone{height:220px;border:3px ridge #ff69b4;background:radial-gradient(circle at 50% 50%,#3a0030,#12000d);position:relative;overflow:hidden;touch-action:manipulation}
+#tapzone .star{position:absolute;font-size:30px;color:#ffd700;text-shadow:0 0 12px #ff1493;cursor:pointer;user-select:none;-webkit-user-select:none;padding:10px}
+#react{height:200px;width:100%;font-size:20px;font-weight:bold;border:3px outset #ff69b4;background:#2a0022;color:#ffb6e1}
+.axis{margin:12px 0}
+.axis .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar{height:18px;background:#000;border:2px inset #ff69b4;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9400d3,#ff1493,#ffd700)}
+.tier{font-family:"Comic Sans MS",Verdana,sans-serif;font-size:clamp(26px,8vw,40px);text-align:center;color:#ffd700;text-shadow:2px 2px 0 #8b0057,0 0 22px rgba(255,20,147,.8);margin:8px 0}
+.diag{text-align:center;font-size:15px;line-height:1.5;margin:10px 0}
+#cardimg{width:100%;border:3px ridge #ffd700;display:block;margin:12px 0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.ghost{padding:14px;font-size:15px;font-weight:bold;background:#1c0018;color:#ffb6e1;border:2px outset #ff69b4}
+footer{font-size:11px;line-height:1.6;color:#c99bc0;text-align:center;margin-top:22px;border-top:1px dashed #ff69b4;padding-top:14px}
+footer b{color:#ff8fd0}
+.hidden{display:none}
+.analysis{text-align:center;font-size:16px;line-height:1.7;padding:26px 6px}
+.analysis .spin{display:inline-block;font-size:34px;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.blinkie,.analysis .spin{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="glitter"></canvas>
+<div class="wrap">
+<div class="topbar"><span>★ GELWAVE experiments ★</span><a href="https://g-e-l-w-a-v-e.github.io/play/">← back to Play</a><span>visitors: <span class="counter" id="counter">01337</span></span></div>
+<marquee scrollamount="6">✦ ARE YOU ACTUALLY A BADDIE? ✦ peer-reviewed by nobody ✦ 24 questions ✦ five clinical* scales (*not clinical) ✦ your result card is generated by glitter and math ✦ no data collected, your aura stays yours ✦</marquee>
+<h1>Are You Actually<br>a Baddie?</h1>
+<p class="sub">the pseudo-psychological quiz · est. 2006 in spirit · results in ~5 minutes</p>
+
+<section id="start" class="card">
+<div class="blinkies"><span class="blinkie b1">100% BADDIE?</span><span class="blinkie b2">NO JUDGEMENT</span><span class="blinkie b3">GLITTER CERTIFIED</span><span class="blinkie b4">TOP 8 ENERGY</span></div>
+<h2>~*~ about me ~*~</h2>
+<p style="font-size:14px;line-height:1.6">The established baddie archetype: confidence that doesn't ask permission, a curated aesthetic, self-possession, unbothered boundaries, main-character framing. This instrument measures all five. It was calibrated against vibes, group chats, and one (1) mirror.</p>
+<div class="song">♪ now playing: your own theme song — autoplay blocked by your aura ♪</div>
+<h2>my top 8</h2>
+<div class="top8" id="top8"></div>
+<button class="big" id="begin">✦ START THE QUIZ ✦</button>
+<p style="font-size:11px;text-align:center;margin-top:10px;color:#d8b4e8">answer honestly. the glitter can tell.</p>
+</section>
+
+<section id="quiz" class="card hidden">
+<div class="progress"><i id="pfill"></i></div>
+<div class="plabel" id="plabel"></div>
+<div id="qbox"></div>
+</section>
+
+<section id="result" class="card hidden"></section>
+
+<footer>
+<b>Disclaimer:</b> entertainment only. Not psychology, not a diagnosis, not peer-reviewed (by anybody). No data is collected, stored, or sent anywhere — every answer lives and dies in your browser tab.<br>
+Actual baddie review by a professional: <b>@boringconsumer</b> — actual baddie reviewer. Price list via DM. 😎<br>
+Built with AI assistance. Edited and owned by gelwave. · <a href="https://g-e-l-w-a-v-e.github.io/" style="color:#ffb6e1">g-e-l-w-a-v-e.github.io</a>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- glitter field + sparkle trail (procedural, capped) ---------- */
+var gc=document.getElementById('glitter'),gx=gc.getContext('2d'),stars=[],sparks=[],W,H,frames=0,fpsT=performance.now();
+function resize(){W=gc.width=innerWidth;H=gc.height=innerHeight;}
+resize();addEventListener('resize',resize);
+for(var i=0;i<90;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*2+0.6,p:Math.random()*6.28,v:0.4+Math.random()});
+addEventListener('pointermove',function(e){if(sparks.length<70)sparks.push({x:e.clientX,y:e.clientY,l:1,vx:(Math.random()-.5)*1.4,vy:Math.random()*1.2+.3});});
+addEventListener('pointerdown',function(e){for(var j=0;j<10&&sparks.length<90;j++)sparks.push({x:e.clientX,y:e.clientY,l:1,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3});});
+(function loop(t){requestAnimationFrame(loop);frames++;if(t-fpsT>=1000){window.__fps=frames;frames=0;fpsT=t;}
+gx.clearRect(0,0,W,H);
+for(var a=0;a<stars.length;a++){var s=stars[a];s.p+=0.03*s.v;var al=0.25+0.75*Math.abs(Math.sin(s.p));
+gx.fillStyle='rgba(255,'+(140+Math.floor(80*al))+',220,'+al+')';gx.beginPath();gx.arc(s.x*W,s.y*H,s.s,0,6.29);gx.fill();}
+for(var b=sparks.length-1;b>=0;b--){var k=sparks[b];k.x+=k.vx;k.y+=k.vy;k.l-=0.025;if(k.l<=0){sparks.splice(b,1);continue;}
+gx.fillStyle='rgba(255,215,0,'+k.l+')';gx.font=(10+k.l*10)+'px serif';gx.fillText('✦',k.x,k.y);}
+})(performance.now());
+
+/* visitor counter: fake, date-seeded, obviously */
+document.getElementById('counter').textContent=String(13337+ (new Date().getDate()*137)%9000).padStart(5,'0');
+var top8=['you','your mirror','your ex (blocked)','the group chat','your nail tech','your aura','your theme song','nobody else'];
+document.getElementById('top8').innerHTML=top8.map(function(n,i){return '<div><div class="ava">'+['♛','✦','✕','♡','✿','☾','♪','★'][i]+'</div>'+n+'</div>';}).join('');
+
+/* ---------- quiz data ----------
+Axes: MC Main Character Energy · UB Unbothered Index · AC Aesthetic Curation
+      DC Delusion-to-Confidence Ratio · SL Soft-Launch Secrecy
+Each option: [text, MC,UB,AC,DC,SL] 0..3 */
+var AXES=[['MC','Main Character Energy'],['UB','Unbothered Index'],['AC','Aesthetic Curation'],['DC','Delusion-to-Confidence Ratio'],['SL','Soft-Launch Secrecy']];
+var Q=[
+{t:'mc',scale:'Scale I · Self-Framing',q:'You walk into a room where nobody knows you. What is the room now?',o:[
+ ['A set. I am simply early to my own scene.',3,2,1,3,0],
+ ['A room. I find the good light first, obviously.',2,2,3,1,1],
+ ['Wherever the snacks are, that is my kingdom.',1,3,0,1,0],
+ ['I observe from the edge. The edge has better data.',1,2,1,0,3]]},
+{t:'mc',scale:'Scale I · Self-Framing',q:'Your camera roll, honestly:',o:[
+ ['400 selfies, 12 are postable, all 12 are iconic.',3,1,3,2,1],
+ ['Mostly screenshots of things I will never buy but deeply understand.',1,2,2,1,2],
+ ['Blurry nights, good people, zero evidence.',2,3,0,1,3],
+ ['Memes. An archive. A library of me, by proxy.',2,2,1,2,1]]},
+{t:'mc',scale:'Scale II · Boundary Integrity',q:'Someone you barely know texts "we should hang out sometime" at 11:47 PM.',o:[
+ ['Read. No reply. Sometime is not a time.',2,3,0,2,2],
+ ['"Sometime" gets a heart react. Generous of me.',1,3,1,1,2],
+ ['I reply with a plan, a place, and an exit strategy.',3,2,2,2,0],
+ ['I screenshot it for the group chat tribunal.',2,1,1,2,1]]},
+{t:'slider',scale:'Scale II · Boundary Integrity',q:'How unbothered are you, on a scale the lab made up just now?',lo:'bothered (lying)',hi:'statue in a museum',axis:1},
+{t:'mc',scale:'Scale III · Aesthetic Curation',q:'Pick a getting-ready ritual:',o:[
+ ['Full transformation. Music, mirror, montage energy.',3,1,3,2,0],
+ ['One signature thing — lip, liner, chain, scent. Done.',2,3,3,1,1],
+ ['Whatever is clean, worn like it was a decision.',2,3,1,2,0],
+ ['I dress for the plot twist nobody sees coming.',3,2,2,3,2]]},
+{t:'mc',scale:'Scale III · Aesthetic Curation',q:'Your profile grid / page / corner of the internet is:',o:[
+ ['Curated like a gallery. Every post earns its place.',2,2,3,2,1],
+ ['Chaos, but make it consistent. A brand of mess.',3,3,2,2,0],
+ ['Mostly private. Mystery is the aesthetic.',1,3,2,1,3],
+ ['Dormant. I lurk beautifully.',1,3,1,0,3]]},
+{t:'aura',scale:'Scale III · Aesthetic Curation',q:'Pick your aura. The lab will not explain the colors.',o:[
+ ['hot pink','#ff1493',3,1,3,3,0],['chrome silver','#c0c0c0',2,3,3,1,1],
+ ['void black','#1a1a1a',2,3,2,1,3],['glitter gold','#ffd700',3,2,2,3,0],
+ ['deep purple','#6a0dad',2,2,3,2,2],['ice blue','#7fd4ff',1,3,2,1,2]]},
+{t:'mc',scale:'Scale IV · Confidence Mechanics',q:'You post a photo. It gets 4 likes in an hour. You:',o:[
+ ['Delete nothing. The algorithm is simply not ready.',3,3,1,3,0],
+ ['Leave it. I liked it. That was the point.',2,3,2,1,1],
+ ['Archive it, repost at golden hour like a strategist.',2,1,3,2,1],
+ ['It was for one specific person. They saw it.',2,2,1,2,3]]},
+{inter:'Analyzing your aura residue… cross-referencing the group chat…'},
+{t:'mc',scale:'Scale IV · Confidence Mechanics',q:'Finish the sentence: "Delusional is just…"',o:[
+ ['"…early. History will catch up."',3,2,0,3,0],
+ ['"…confidence with better lighting."',3,2,2,3,0],
+ ['"…a word people use when it works for me."',2,3,0,3,1],
+ ['"…not my problem. I have a plan and a playlist."',2,3,1,2,1]]},
+{t:'mc',scale:'Scale V · Soft-Launch Secrecy',q:'You are seeing someone new. The internet finds out:',o:[
+ ['Never. A hand in a story, once, no tag. Art.',2,3,2,1,3],
+ ['When there is a ring or a restraining order, whichever first.',3,3,0,2,3],
+ ['Immediately. Soft launch is for cowards, hard launch for icons.',3,2,1,3,0],
+ ['The close friends list knows. That is the whole press release.',2,2,2,1,2]]},
+{t:'mc',scale:'Scale I · Self-Framing',q:'A stranger compliments your outfit in public. Correct response:',o:[
+ ['"I know." (warmly)',3,3,1,3,0],
+ ['"Thank you, it has pockets and a backstory."',2,2,2,2,0],
+ ['Smile, nod, walk like the soundtrack just dropped.',3,3,2,2,1],
+ ['Compliment them back harder. Dominance through kindness.',2,2,1,2,0]]},
+{t:'tap',scale:'Scale III · Aesthetic Curation',q:'Glitter calibration: tap every falling star you can in 6 seconds. The lab is watching your reflexes and your commitment to sparkle.',axis:2},
+{t:'mc',scale:'Scale II · Boundary Integrity',q:'Your ex watches every story within 4 minutes. This means:',o:[
+ ['Nothing. I am a public service now.',2,3,0,2,1],
+ ['Everything. And I post accordingly.',3,1,2,3,1],
+ ['They are in the audience. Audiences do not get speaking roles.',3,3,1,2,2],
+ ['I restrict, mute, move on. Peace is curated too.',1,3,2,1,2]]},
+{t:'mc',scale:'Scale IV · Confidence Mechanics',q:'Pick a delusion to keep:',o:[
+ ['"I could be famous if I wanted. I simply choose peace."',2,3,0,3,2],
+ ['"That celebrity would love me if we met."',3,1,1,3,0],
+ ['"My ex thinks about me during every song."',2,1,0,3,1],
+ ['"I am one good month away from my final form."',2,2,2,3,1]]},
+{t:'mc',scale:'Scale V · Soft-Launch Secrecy',q:'Your location sharing status:',o:[
+ ['Off. Find me by prophecy only.',2,3,0,2,3],
+ ['On for exactly two people who would hide a body.',1,2,0,1,3],
+ ['On. Let them watch the main character move.',3,2,0,2,0],
+ ['I share locations I am not at. Chess.',3,2,1,3,3]]},
+{t:'mc',scale:'Scale I · Self-Framing',q:'It is your birthday. The correct energy:',o:[
+ ['A whole era begins. Outfit planned since March.',3,1,3,2,0],
+ ['Low-key dinner, high-key entrance.',3,2,3,1,1],
+ ['Phone on do-not-disturb. Rebirth in private.',1,3,1,1,3],
+ ['I celebrate for a week. Birthdays are a season.',3,2,2,3,0]]},
+{inter:'Consulting the mirror dimension… the mirror said "interesting"…'},
+{t:'react',scale:'Scale II · Boundary Integrity',q:'Reaction test: tap the panel the instant it turns hot pink. Baddies do not flinch, but they are fast.',axis:1},
+{t:'mc',scale:'Scale III · Aesthetic Curation',q:'Your nails / hair / signature detail right now:',o:[
+ ['Maintained like infrastructure. Non-negotiable.',2,2,3,2,0],
+ ['One thing is always done. The rest is mystery.',2,3,2,1,2],
+ ['Natural, but make it expensive-looking.',2,3,3,1,1],
+ ['Chaotic. It works because I say it works.',3,3,1,3,0]]},
+{t:'mc',scale:'Scale IV · Confidence Mechanics',q:'Someone says "you are a lot." You hear:',o:[
+ ['"Thank you. I contain multitudes and moisturizer."',3,3,1,3,0],
+ ['"And yet, here you are, watching."',3,3,0,3,1],
+ ['Nothing. The sentence did not survive my filter.',2,3,0,2,2],
+ ['"A lot of what? Be specific, I am collecting data."',2,2,1,2,1]]},
+{t:'slider',scale:'Scale IV · Confidence Mechanics',q:'Rate your current delusion-to-confidence ratio. Be honest, the glitter already knows.',lo:'humble (suspicious)',hi:'prophecy',axis:3},
+{t:'mc',scale:'Scale V · Soft-Launch Secrecy',q:'How much does the internet actually know about your real life?',o:[
+ ['A curated 4%. The rest is classified.',2,3,2,1,3],
+ ['Everything, but edited like a season finale.',3,2,3,2,0],
+ ['Old photos, new mysteries. Timeline is a lie.',2,2,2,2,3],
+ ['They know my opinions, not my address. Correct ratio.',2,3,1,2,2]]},
+{t:'mc',scale:'Scale I · Self-Framing',q:'Final question. The baddie archetype is, at its core:',o:[
+ ['Confidence that does not ask permission.',3,3,1,2,1],
+ ['A curated aesthetic with boundaries like velvet rope.',2,3,3,1,2],
+ ['Main-character framing, unbothered execution.',3,3,1,2,1],
+ ['Self-possession. I belong to me first.',2,3,2,1,2]]}
+];
+var scores=[0,0,0,0,0],maxes=[0,0,0,0,0],qi=0,totalQ=Q.filter(function(x){return !x.inter;}).length,answered=0;
+Q.forEach(function(q){if(q.t==='mc')for(var a=0;a<5;a++)maxes[a]+=Math.max.apply(null,q.o.map(function(o){return o[a+1];}));
+ if(q.t==='aura')for(var b=0;b<5;b++)maxes[b]+=Math.max.apply(null,q.o.map(function(o){return o[b+2];}));
+ if(q.t==='slider'||q.t==='tap'||q.t==='react')maxes[q.axis]+=3;});
+
+var labels=['warming up the glitter…','aura detected','the lab is taking notes','boundaries: measuring','main character: probable','delusion levels: interesting','soft-launch protocol engaged','the mirror dimension approves','almost certified…'];
+function progress(){var p=Math.round(answered/totalQ*100);
+document.getElementById('pfill').style.width=p+'%';
+document.getElementById('plabel').textContent='question '+Math.min(answered+1,totalQ)+' / '+totalQ+' · '+labels[Math.min(labels.length-1,Math.floor(p/100*labels.length))];}
+function add(v){for(var a=0;a<5;a++)scores[a]+=v[a];answered++;qi++;render();}
+function render(){
+ var box=document.getElementById('qbox');
+ if(qi>=Q.length){finish();return;}
+ var q=Q[qi];progress();
+ if(q.inter){box.innerHTML='<div class="analysis"><span class="spin">✦</span><br>'+q.inter+'<br><small style="color:#d8b4e8">peer review status: nobody</small></div>';
+  setTimeout(function(){qi++;render();},1900);return;}
+ var h='<div class="scale">'+q.scale+'</div><div class="q">'+q.q+'</div>';
+ if(q.t==='mc'){h+=q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'"><span class="k">'+'ABCD'[i]+'</span>'+o[0]+'</button>';}).join('');
+  box.innerHTML=h;box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){add(q.o[+b.dataset.i].slice(1));};});}
+ else if(q.t==='aura'){h+='<div class="auras">'+q.o.map(function(o,i){return '<button class="aura" data-i="'+i+'" style="background:'+o[1]+'">'+o[0]+'</button>';}).join('')+'</div>';
+  box.innerHTML=h;box.querySelectorAll('.aura').forEach(function(b){b.onclick=function(){add(q.o[+b.dataset.i].slice(2));};});}
+ else if(q.t==='slider'){h+='<input type="range" id="sl" min="0" max="100" value="50"><div class="sliderlab"><span>'+q.lo+'</span><span id="slv">50%</span><span>'+q.hi+'</span></div><button class="big" id="slgo" style="margin-top:14px">lock it in ✦</button>';
+  box.innerHTML=h;var sl=document.getElementById('sl');
+  sl.oninput=function(){document.getElementById('slv').textContent=sl.value+'%';};
+  document.getElementById('slgo').onclick=function(){var v=[0,0,0,0,0];v[q.axis]=Math.round(sl.value/100*3);add(v);};}
+ else if(q.t==='tap'){h+='<div id="tapzone"></div><p style="text-align:center;margin-top:8px" id="tapinfo">tap the stars! 6 seconds…</p>';
+  box.innerHTML=h;var zone=document.getElementById('tapzone'),hits=0,spawned=0;
+  var iv=setInterval(function(){if(spawned>=14)return;spawned++;
+   var s=document.createElement('span');s.className='star';s.textContent='✦';
+   s.style.left=(Math.random()*82)+'%';s.style.top=(Math.random()*78)+'%';
+   s.onpointerdown=function(e){e.preventDefault();hits++;s.remove();
+    document.getElementById('tapinfo').textContent='stars caught: '+hits;};
+   zone.appendChild(s);setTimeout(function(){s.remove();},1600);},420);
+  setTimeout(function(){clearInterval(iv);var v=[0,0,0,0,0];
+   v[q.axis]=hits>=9?3:hits>=6?2:hits>=3?1:0;add(v);},6500);}
+ else if(q.t==='react'){h+='<button id="react">wait for hot pink…</button>';
+  box.innerHTML=h;var btn=document.getElementById('react'),armed=false,t0=0,done=false;
+  var to=setTimeout(function(){armed=true;t0=performance.now();
+   btn.style.background='#ff1493';btn.style.color='#fff';btn.textContent='TAP!';},1200+Math.random()*2600);
+  btn.onclick=function(){if(done)return;
+   if(!armed){btn.textContent='too eager. the lab saw that. wait…';return;}
+   done=true;clearTimeout(to);var ms=performance.now()-t0;
+   btn.textContent=Math.round(ms)+' ms — '+(ms<280?'unbothered AND fast.':ms<450?'solid baddie reflexes.':'deliberate. mysterious.');
+   var v=[0,0,0,0,0];v[q.axis]=ms<280?3:ms<450?2:1;
+   setTimeout(function(){add(v);},1100);};}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('begin').onclick=function(){
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('quiz').classList.remove('hidden');render();};
+
+/* ---------- result ---------- */
+var TIERS=[
+ [85,'CERTIFIED BADDIE','Peer-reviewed by nobody. Feared by group chats. The archetype, fully operational: confidence, curation, boundaries, and a delusion-to-confidence ratio that history keeps validating.'],
+ [70,'BADDIE (PROBATIONARY GLITTER)','The full archetype with one scale still loading. Nobody can tell which one. That is, itself, a baddie skill.'],
+ [55,'BADDIE-ADJACENT ICON','Main-character framing installed, unbothered firmware updating. You are one signature detail and one blocked ex away from certification.'],
+ [40,'SOFT BADDIE IN TRAINING','The confidence is real, the curation is emerging, the boundaries are under construction. The lab believes in you. The lab is a mirror.'],
+ [0,'SECRET BADDIE (UNDERCOVER ERA)','Low visibility, high self-possession. The most dangerous tier: nobody sees it coming, including, occasionally, you.']];
+function finish(){
+ document.getElementById('quiz').classList.add('hidden');
+ var pct=scores.map(function(s,a){return Math.round(s/maxes[a]*100);});
+ var total=Math.round(pct.reduce(function(x,y){return x+y;},0)/5);
+ var tier=TIERS.filter(function(t){return total>=t[0];})[0];
+ var top=AXES[pct.indexOf(Math.max.apply(null,pct))][1];
+ var el=document.getElementById('result');el.classList.remove('hidden');
+ el.innerHTML='<div class="scale" style="text-align:center">official* result · *not official</div>'+
+ '<div class="tier">'+tier[1]+'</div>'+
+ '<p class="diag">'+tier[2]+'</p>'+
+ '<p class="diag">Overall baddie index: <b style="color:#ffd700">'+total+'%</b> · strongest scale: <b>'+top+'</b></p>'+
+ AXES.map(function(ax,a){return '<div class="axis"><div class="lab"><span>'+ax[1]+'</span><span>'+pct[a]+'%</span></div><div class="bar"><i style="width:'+pct[a]+'%"></i></div></div>';}).join('')+
+ '<canvas id="cardcv" width="1080" height="1350" class="hidden"></canvas><img id="cardimg" alt="Your baddie result card">'+
+ '<div class="row"><button class="big" id="dl">⬇ download card</button><button class="ghost" id="share">share ✦</button></div>'+
+ '<button class="ghost" id="again" style="width:100%;margin-top:10px">retake (the glitter allows it)</button>';
+ drawCard(tier,total,pct,top);
+ var cv=document.getElementById('cardcv');
+ document.getElementById('cardimg').src=cv.toDataURL('image/png');
+ document.getElementById('dl').onclick=function(){var a=document.createElement('a');
+  a.href=cv.toDataURL('image/png');a.download='are-you-actually-a-baddie.png';a.click();};
+ document.getElementById('share').onclick=function(){
+  cv.toBlob(function(blob){var f=new File([blob],'are-you-actually-a-baddie.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]}))
+    navigator.share({files:[f],title:'Are You Actually a Baddie?',text:'I scored '+total+'% — '+tier[1]+'. Take the quiz: https://g-e-l-w-a-v-e.github.io/experiments/are-you-actually-a-baddie.html'}).catch(function(){});
+   else document.getElementById('dl').click();});};
+ document.getElementById('again').onclick=function(){location.reload();};
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function drawCard(tier,total,pct,top){
+ var c=document.getElementById('cardcv'),x=c.getContext('2d'),W=1080,H=1350;
+ var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a0022');g.addColorStop(.55,'#12000d');g.addColorStop(1,'#3a0030');
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ /* procedural glitter */
+ var seed=total*7919+13;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+ for(var i=0;i<420;i++){x.fillStyle='rgba(255,'+(140+Math.floor(rnd()*100))+',220,'+(0.25+rnd()*0.75)+')';
+  x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*3+0.6,0,6.29);x.fill();}
+ for(var j=0;j<46;j++){x.fillStyle='rgba(255,215,0,'+(0.4+rnd()*0.6)+')';x.font=(18+rnd()*30)+'px serif';
+  x.fillText('✦',rnd()*W,rnd()*H);}
+ /* chrome frame */
+ x.strokeStyle='#ffd700';x.lineWidth=10;x.strokeRect(28,28,W-56,H-56);
+ x.strokeStyle='#ff1493';x.lineWidth=4;x.strokeRect(52,52,W-104,H-104);
+ x.textAlign='center';
+ x.fillStyle='#ffb6e1';x.font='bold 40px Verdana';
+ x.fillText('✦ ARE YOU ACTUALLY A BADDIE? ✦',W/2,150);
+ x.fillStyle='#d8b4e8';x.font='30px Verdana';
+ x.fillText('peer-reviewed by nobody',W/2,200);
+ /* tier, wrapped */
+ x.fillStyle='#ffd700';x.shadowColor='#ff1493';x.shadowBlur=34;
+ x.font='bold 92px "Comic Sans MS",Verdana';
+ var words=tier[1].split(' '),lines=[],line='';
+ words.forEach(function(w){if((line+' '+w).length>16){lines.push(line);line=w;}else line=line?line+' '+w:w;});
+ lines.push(line);
+ lines.forEach(function(l,i){x.fillText(l,W/2,330+i*104);});
+ x.shadowBlur=0;
+ var y=330+lines.length*104+30;
+ x.fillStyle='#fff';x.font='bold 120px Verdana';
+ x.fillText(total+'%',W/2,y+90);
+ x.fillStyle='#ffb6e1';x.font='34px Verdana';
+ x.fillText('overall baddie index',W/2,y+145);
+ /* axis bars */
+ var by=y+205;
+ AXES.forEach(function(ax,a){
+  x.textAlign='left';x.fillStyle='#ffe6f7';x.font='32px Verdana';
+  x.fillText(ax[1],110,by);
+  x.textAlign='right';x.fillText(pct[a]+'%',W-110,by);x.textAlign='center';
+  x.fillStyle='#000';x.fillRect(110,by+16,W-220,30);
+  var bg=x.createLinearGradient(110,0,W-110,0);
+  bg.addColorStop(0,'#9400d3');bg.addColorStop(.6,'#ff1493');bg.addColorStop(1,'#ffd700');
+  x.fillStyle=bg;x.fillRect(110,by+16,(W-220)*pct[a]/100,30);
+  x.strokeStyle='#ff69b4';x.lineWidth=2;x.strokeRect(110,by+16,W-220,30);
+  by+=92;});
+ x.fillStyle='#ffb6e1';x.font='30px Verdana';
+ x.fillText('strongest scale: '+top,W/2,by+16);
+ x.fillStyle='#fff';x.font='bold 36px Verdana';
+ x.fillText('g-e-l-w-a-v-e.github.io/experiments/',W/2,H-108);
+ x.fillStyle='#d8b4e8';x.font='26px Verdana';
+ x.fillText('entertainment only · no data collected · glitter certified',W/2,H-64);
+}
+</script>
+</body>
+</html>
