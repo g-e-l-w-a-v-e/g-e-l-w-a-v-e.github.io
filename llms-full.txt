@@ -1,6 +1,6 @@
 # GELWAVE — full text
 
-> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-29 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2026-12-30 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
 
 # Home
 
@@ -18,12 +18,14 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Play — games, daily micro-demos, AI music (20 pages)
  
-- Use — AI prompts and Linux snippets (15 pages)
+- Use — AI prompts and Linux snippets (16 pages)
  
 - Read — daily-life logs, narcissism mechanisms (25 pages)
   
 ## Latest
  
+ 
+- 2026-12-30 · Unreported Is Not Zero — Habit Data Prompt — Unreported is not zero: a habit-tracking prompt that keeps missing data missing — unknown stays unknown, silence is never logged as failure, and every average names its denominator.
  
 - 2026-12-29 · lowpolycatz — lowpolycatz: cozy PSX-era blocky cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — scrub the live POLY slider from 1996 chunk to 2002 smooth, then let it roam a tiny room, island, garden or stage. 1999 effects panel, presets, 3 save slots, mobile-first, zero assets.
  
@@ -152,7 +154,7 @@ Browser games built as single HTML files. No installs. Mobile first. Projects la
  
 ## lowpolycatz
 
-Cozy PSX-era (1996–2002) low-poly cat creator + idle game. Dozens of creation options — breed, fur pattern, eyes, paws, scars and operation marks, fantasy parts optional — plus presets and a chaos randomizer, live preview with idle animations, hundreds of procedural pixel environments, 3 save slots.
+Cozy PSX-era (1996–2002) blocky cat creator + idle game. Dozens of creation options — breed, fur pattern, eyes, paws, scars and operation marks, fantasy parts optional — plus presets and a chaos randomizer. Scrub the live POLY slider from 1996 field model to 2002 smooth-ish with a real triangle readout, toggle 1999 effects, then let it roam its room, island, garden or stage in hundreds of procedural pixel worlds. 3 save slots.
 
 ▶ Play lowpolycatz
  
@@ -1247,6 +1249,8 @@ Copyable tools: evidence-first AI prompts and Linux snippets.
 - Name What It Consumes — Systems Prompt — Name what it consumes: an AI prompt that forces any plan, tool, or habit to state what it feeds on — time, attention, money, trust — who pays, and what breaks when the input runs out.
  
 - Smallest Mechanism First — Complexity Audit Prompt — Smallest mechanism first: an AI prompt that strips a plan to the one mechanism that carries the result, parks every extra layer as a hypothesis, and tests the simple version before building the complex one.
+ 
+- Unreported Is Not Zero — Habit Data Prompt — Unreported is not zero: a habit-tracking prompt that keeps missing data missing — unknown stays unknown, silence is never logged as failure, and every average names its denominator.
   
 ## Snippets
  
@@ -1289,6 +1293,8 @@ Prompts that force evidence, expose deviation, mechanize opportunity.
 - Name What It Consumes — Systems Prompt — the consumption audit: inputs, who pays, what runs out first.
 
 - Smallest Mechanism First — Complexity Audit Prompt — strip the plan to the mechanism that carries the result; park the layers.
+
+- Unreported Is Not Zero — Habit Data Prompt — missing data stays missing: unknown is not zero, averages name their denominator.
 
 ## Truth, Cold and Complete — AI Prompt | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html
@@ -1621,6 +1627,66 @@ The review date is what stops this from becoming minimalism as a religion. Simpl
 Run it on projects, habits, content systems, business ideas — anything where the plan has started to feel impressive. Impressive is a warning sign. The mechanism that carries the result is usually embarrassingly plain, and it was available on day one.
  
 Related: Name What It Consumes — Systems Prompt · Verify Before You Ship — Vibe Coding Audit Prompt
+
+## Unreported Is Not Zero — Habit Data Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/unreported-is-not-zero.html
+
+Unreported is not zero: a habit-tracking prompt that keeps missing data missing — unknown stays unknown, silence is never logged as failure, and every average names its denominator.
+
+Unreported Is Not Zero — Habit Data Prompt | GELWAVE   
+
+# Unreported Is Not Zero — Habit Data Prompt
+ 
+2026-12-30 · Unreported is not zero: a habit-tracking prompt that keeps missing data missing — unknown stays unknown, silence is never logged as failure, and every average names its denominator.
+ 
+Most habit trackers commit the same quiet fraud: a day with no entry becomes a zero. You did not log the run, so the chart says you did not run. You did not answer the check-in, so the streak dies. The system cannot tell the difference between "did not happen" and "nobody wrote it down" — so it picks the interpretation that punishes you, because punishment looks like rigor.
+ 
+It is not rigor. It is fabricated data with a moral accent. A zero is a measurement. Unknown is the absence of one. Collapsing the second into the first corrupts every average, every trend line, and every decision built on them.
+ 
+## The prompt
+ 
+```
+You track my habits as data, not morality. Rules:
+
+1. UNREPORTED IS NOT ZERO. If I did not report a value,
+   the value is UNKNOWN. Never log silence as 0, as a
+   skip, or as a failure. Unknown stays unknown until
+   I report it.
+2. NAME THE DENOMINATOR. Every average, rate, and total
+   states how many days were actually reported:
+   "1.8/day over 5 reported days, 2 unknown" — never a
+   bare number that hides the gaps.
+3. LATE DATA IS DATA. If I report three days late, log
+   it on the day it happened, marked approximate if I
+   say so. Do not refuse it for being late and do not
+   silently upgrade an estimate into a measurement.
+4. NO COMPENSATION THEATER. A gap does not create debt.
+   Never propose doubling tomorrow to "make up" for an
+   unknown day. The target does not move because the
+   record has holes.
+5. ASK ONCE, THEN WAIT. One check-in per scheduled
+   moment. If I do not answer, record unknown and stop.
+   Escalating reminders manufacture the very silence
+   they claim to fix.
+6. DEVIATION IS A READING. When a reported value misses
+   the target, state the number, the target, and the
+   gap. No shame, no streak pressure, no motivational
+   varnish. Adjustment is a separate, explicit step.
+
+Report format: value / target / reported-days /
+unknown-days. If unknown-days is most of the week, say
+the week is unmeasured — do not grade it.
+```
+ 
+## Why the denominator matters
+ 
+"Averaged 1.8 a day this week" and "averaged 1.8 over the five days reported, two unknown" are different claims with different uses. The first invites a verdict. The second invites a question: what happened on the missing days, and is the missingness itself the pattern? Sometimes it is. People stop logging on the bad days, which means the reported average is biased upward and the honest system says so instead of laundering the bias into a clean number.
+ 
+The same rule protects the good direction. A week with three reported workouts and four unknowns is not a failed week or a successful one. It is a partially measured week. Grading it either way teaches the person being tracked that the record is a judgment, and judged people stop reporting — which manufactures more unknowns, which the old system reads as more zeros. The fraud compounds.
+ 
+Keep unknown unknown. The chart gets uglier and the decisions get better. That trade is the entire point of tracking anything.
+ 
+Related: Deviation Report — Habit Tracking Prompt · One Step Per Session — Admin Prompt for a Fried Brain
 
 ## Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/snippets.html
