@@ -101,7 +101,7 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
 - Games — Single-file browser games by GELWAVE: Lane 5 cashier sim — isometric pixel-art supermarket game, procedural customers, manual register, career mode.
  
-- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 310 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+- Lane 5 Docs — Lane 5 Cashier Sim documentation: architecture, 316 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
  
 - Lane 5 — The Prompt — The prompt used to build Lane 5 Cashier Sim, an isometric pixel-art supermarket game.
   
@@ -158,6 +158,12 @@ Cozy PSX-era (1996–2002) blocky cat creator + idle game. Dozens of creation op
 
 ▶ Play lowpolycatz
  
+## lowpolycatz 3.2 — blob-cat experiment
+
+Experimental branch: simplified rectangular-blob cat — big square head, huge anime eyes, stub legs, tail curl, squash-and-stretch. Same creator, rooms and idle game. Separate saves — your v3.1 cat is untouched.
+
+▶ Try the experiment
+ 
 ## PRESSURE DROP
 
 Pixel-art block blaster. The ceiling drops. So do the pickups. Drag the paddle, blast seeded procedural stages before the spiked ceiling crushes the field, catch ceiling drops, survive a boss formation every 4th stage. 10 temporary ball upgrades, gooey and rarer stones, shop with unlockable paddles and usables, XP levels and perks, achievements, 3 save slots.
@@ -166,7 +172,7 @@ Pixel-art block blaster. The ceiling drops. So do the pickups. Drag the paddle, 
  
 ## Lane 5 · Cashier Sim
 
-Isometric pixel-art supermarket diorama. Work the register: scan 310 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 88 achievements, 3 save slots.
+Isometric pixel-art supermarket diorama. Work the register: scan 316 procedurally drawn groceries, give exact change, survive holdups, shifts, Sunday closure and the nightly cleaning bot. Career, Arcade and Diorama modes, 90 achievements, 3 save slots.
 
 ▶ Play Lane 5 · The prompt that built it · Documentation + how the AI built it
 
@@ -175,10 +181,83 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/lowpolycatz.html
 
 lowpolycatz: cozy PSX-era blocky cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — scrub the live POLY slider from 1996 chunk to 2002 smooth, then let it roam a tiny room, island, garden or stage. 1999 effects panel, presets, 3 save slots, mobile-first, zero assets.
 
+lowpolycatz | GELWAVE   
+▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
+
+  
+
+ 
+ 
+NOW LOADING…🐾 
+mrrp! 
+   
+# lowpolycatz
+ 
+a tiny psx cat to keep · est. 1996 · v3.1 cat anatomy
+ 
+ 
+drag to spin your cat · tap it for purrs · saves live on this device
+    
+make your cat 📺 fx ▶ idle: auto 
+  
+▓ poly   1996 · field model 
+ 
+ 🎲 random 🌀 CHAOS reset ✓ this is my cat      
+ 
+
+♡ 0
+0 purrs/sec 
+
+cat
+meadow  📺 fx 
+tap floor: cat walks there · tap cat ♡ 
+🐾 roaming 
+ 🛒 shop ⌂ space 🌍 world ★ stats ✎ edit ⬇ card ☰ menu    
+ 
+⌂ make it cozypick a thing, tap a tile ✓ done 
+
+ 
+ 
+   
+ 
+
+## 🛒 cozy shop
+✕ close 
+  
+ 
+
+## 🌍 world
+✕ close 
+  
+ 
+
+## 📺 effects · 1999
+ ✕ close 
+  
+ 
+
+## ★ stats & milestones
+✕ close
+
 ## PRESSURE DROP | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/pressure-drop.html
 
 PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
+
+PRESSURE DROP | GELWAVE       
+▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
+  
+  
+ 
+ 
+
+BOSS
+ 
+ 
+
+ 
+
+▼ SCROLL ▼
 
 ## Lane 5 · Cashier Sim | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
@@ -188,12 +267,12 @@ Lane 5 Cashier Sim: isometric pixel-art supermarket game in one HTML file. Conve
 ## Lane 5 Docs | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-docs.html
 
-Lane 5 Cashier Sim documentation: architecture, 310 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
+Lane 5 Cashier Sim documentation: architecture, 316 items, career, traits, achievements, NPCs, economy, debug — plus how the AI built it.
 
 Lane 5 Docs | GELWAVE  
  
 # Lane 5 · Cashier Sim — Documentation
-Isometric pixel-art supermarket diorama. One HTML file, 90,851 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
+Isometric pixel-art supermarket diorama. One HTML file, 91,450 bytes, no build step, no image assets. Play: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html · Prompt: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5-prompt.html
 ## 1. What it is
 
 You work lane 5 of MEGA MART. Customers unload procedurally generated baskets onto a conveyor; you scan items in the laser zone, resolve holdups (unreadable barcodes, price checks, coupons, voids, ID checks, declined cards), take cash/card, and hand back exact change denomination by denomination. A full workday runs 07:00–21:00 with a 14:00 shift change, nightly cleaning bot, optional Sunday closure, daily Kassensturz (till reconciliation) and business reports.
@@ -246,7 +325,7 @@ build static scene · spr/person sprite painters · mk customer+basket generatio
 
 Wide mode adds ambient NPC shoppers with 6 behavior kinds (Quick Dash, Window Shopper, Price Checker, Phone Zombie, Family+kid, Bargain Hunter): wander aisles, pause at shelves with thought bubbles, queue to checkout, plus a restocking staffer with boxes. Incoming real customers walk the store to lane 5.
 
-## 6. Item catalog (310 items)
+## 6. Item catalog (316 items)
 
 ### Vegetables (30)
 
@@ -281,7 +360,7 @@ Zucchini$1.19l14×4
 Kale$2.49B11×11
 Leeks$1.79E9×13
 Parsnips$1.29k6×12
-### Fruit (26)
+### Fruit (27)
 
 ItemPriceSprite typeSize
 Apples$3.99a8×8
@@ -310,6 +389,7 @@ Strawberries$3.99s8×8
 Watermelon$5.99w14×8
 Passion Fruit$2.99a8×8
 Papaya$3.49p9×12
+Dragon Fruit$3.49a8×9
 ### Food / staples (28)
 
 ItemPriceSprite typeSize
@@ -341,7 +421,7 @@ Cola 6pk$5.99b10×8
 Greek Yogurt$1.49c6×7
 Ricotta$2.29c7×6
 Oat Milk$2.49t6×12
-### Bakery (23)
+### Bakery (24)
 
 ItemPriceSprite typeSize
 Apple Pie$6.99Y13×5
@@ -367,6 +447,7 @@ Marble Cake$5.99u11×7
 Almond Croissant$3.99x10×6
 Chocolate Croissant$3.49x10×6
 Vanilla Eclair$3.29l14×5
+Pistachio Croissant$3.99x10×6
 ### Meat & fish (28)
 
 ItemPriceSprite typeSize
@@ -398,7 +479,7 @@ Veal Cutlet$12.99y12×6
 Lamb Meatballs$7.49y12×6
 Chicken Thighs$6.99y12×6
 Pork Belly$8.49y12×6
-### Drinks (27)
+### Drinks (28)
 
 ItemPriceSprite typeSize
 Apple Juice$3.49t6×11
@@ -428,6 +509,7 @@ Tonic Water$1.99t5×11
 Peach Iced Tea$2.49t6×11
 Elderflower Soda$2.29c5×8
 Rhubarb Soda$2.29c5×8
+Blood Orange Soda$2.29c5×8
 ### Pantry / snacks (69)
 
 ItemPriceSprite typeSize
@@ -539,7 +621,7 @@ Trash Bags$6.47b8×9
 Vitamins$9.99j5×8
 Cotton Balls$2.49g8×8
 Lint Roller$3.99b6×10
-### General / gifts (23)
+### General / gifts (24)
 
 ItemPriceSprite typeSize
 Flowers$9.99F10×13
@@ -565,7 +647,8 @@ Picnic Blanket$24.99g13×8
 Travel Mug$14.99t6×11
 Watering Can$12.99t10×11
 Garden Gloves$9.99g10×8
-### Big-ticket (20)
+Kite$14.99g12×10
+### Big-ticket (22)
 
 ItemPriceSprite typeSize
 Blender$39.00b14×16
@@ -588,6 +671,8 @@ Bread Machine$99.99b14×13
 Space Heater$49.99b12×13
 Coffee Grinder$44.99b11×12
 Humidifier$59.99b12×13
+Electric Blanket$59.99b14×10
+Robot Mop$179.99r14×7
 ## 7. Holdups & register rules
 
 - Bad barcode: rescan. Price check: runner delay, then scan. Coupon: apply before payment or mistake. Void: customer changes mind mid-scan. ID check: beer/wine. Declined card → cash fallback. Wrong change: short = customer complains; over = handed back, reset. Any unresolved holdup at payment = register error, tip lost, flawless streak reset.
@@ -621,7 +706,7 @@ Imposter Syndrome-MENTALxp:.9-10% XP. Do they know you are faking it?
 Perfectionist~MENTALxp:1.15,kv:1.4+15% XP, but the till drifts more when you slip.
 Eager Beaver~SOCIALxp:1.2,tip:-12+20% XP, smaller tips. Overworked and proud.
 Hay Fever-PHYSICALpc:3,ebad:3Spring in the store. Sneezing, price checks, morning mishaps.
-## 9. Achievements (88 trophies)
+## 9. Achievements (90 trophies)
 
 Counters only count manual play (not diorama/auto). Secret achievements hidden until unlocked.
 
@@ -714,6 +799,8 @@ Orchard HaulScan 150 fruits. The orchard has been notified.catu ≥ 150220 XP
 Pantry BaronScan 250 pantry items. The shelves salute you.cats ≥ 250260 XP
 Crumb EmpireScan 150 bakery items. The crumb trail is now a highway.caty ≥ 150260 XP
 Gift MountainScan 150 general and gift items. Somewhere, wrapping paper weeps.catg ≥ 150260 XP
+Extended WarrantyScan 50 big-ticket items. The warranty department knows your voice.catx ≥ 50320 XP
+Butchers GuildScan 200 meat and fish items. The guild stamps your apron.catm ≥ 200320 XP
 ## 10. Reports (INFO)
 
 - Kassensturz per day (navigate ◀ ▶): customers, items, avg basket, float, cash/card split, expected/counted/difference, tips, errors, declines, coupons, wage/quota (career), customers-per-hour graph 07–21, sales-per-shift, cash-vs-card.
@@ -846,6 +933,16 @@ Achievements 86 → 88 trophies: Crumb Empire (caty ≥ 150) and Gift Mountain (
 No mistakes caught this wave: first headless run passed clean on both copies.
 
 Verified headlessly (source and published copy): JS syntax (node --check), 310 unique items / 88 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 310 items appearing (incl. all 6 new), all 310 sprites render, caty/catg counters unlock Crumb Empire and Gift Mountain.
+
+### 2026-12-30 — Content wave 10 (+6 items, +2 achievements)
+
+Catalog 310 → 316 items: Pistachio Croissant (bakery 23→24), Dragon Fruit (fruit 26→27), Blood Orange Soda (drinks 27→28, non-alcoholic — not age-restricted), Kite (general/gifts 23→24), Electric Blanket, Robot Mop (big-ticket 20→22). Targeted the thinnest categories; all reuse existing sprite painters, append-only.
+
+Achievements 88 → 90 trophies: Extended Warranty (catx ≥ 50) and Butchers Guild (catm ≥ 200), next-tier category trophies via the existing per-category counters.
+
+No mistakes caught this wave: first headless run passed clean on both copies.
+
+Verified headlessly (source and published copy): JS syntax (node --check), 316 unique items / 90 unique trophies, 2,000 generated baskets with zero logical-cart violations and all 316 items appearing (incl. all 6 new), all 316 sprites render, catx/catm counters unlock Extended Warranty and Butchers Guild.
 
 ## How the AI most likely built this — thought process & internal milestones
 
