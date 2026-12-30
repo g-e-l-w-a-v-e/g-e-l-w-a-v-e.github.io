@@ -3764,3 +3764,10 @@ Linux-native generalist. 20+ years IT, 15 years Linux. Former web designer/devel
 - Posts — daily life, snippets, prompts.
 
 ▓ GELWAVE — started for AI music. Rebuilt for everything.
+
+
+# Gram Tycoon: High Idle
+https://g-e-l-w-a-v-e.github.io/portfolio/gram-tycoon.html
+Gram Tycoon: High Idle — chill weed idle clicker in one HTML file. Tap the bud, build a THC-product empire (joints, bongs, carts, hash, rosin, cookies and edibles, tinctures, dispensary, orbital greenhouse), run seshes, collect and breed 48 strains, harvest Trichomes, ascend into an RPG skill tree. Mobile-first, offline, save in your browser.
+Tap the bud. Build the empire. Eat the cookie. Chill weed idle clicker: 27 THC-product buildings, sesh minigames, golden buds, 48 collectible/breedable strains, orders, gram market, research, rooms, prestige (Trichomes) and an Ascension RPG skill tree. Cookie-Clicker pacing over days, notification center instead of toast spam, single file, offline, local save.
+Documentation: in-game How to play (❓ button). Single HTML file, zero external requests, localStorage save with export/import.
