@@ -126,7 +126,7 @@ input[type=text]{width:100%;background:#17102e;border:3px solid #574b8a;color:#f
 .panelHead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;
  border-bottom:2px solid #3a2f5e}
 .panelHead h2{margin:0;font-size:18px;color:#ffd76a}
-.panelBody{overflow-y:auto;touch-action:pan-y;padding:12px 14px 24px;flex:1;min-height:0}
+.panelBody{overflow-y:auto;touch-action:pan-y;padding:12px 14px 24px;flex:1;min-height:0} .ogGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0} .ogSlot{border:2px solid #3a2f5e;border-radius:8px;padding:8px 2px;text-align:center;font-size:11px;color:#8f9bd8;background:rgba(255,255,255,.03)} .ogSlot.filled{border-color:#ffd76a;color:#ffd76a} #og100Panel{background:#140e26} .ogIntro{color:#e8ecff;font-size:13px;line-height:1.5;text-align:left}
 .shopItem{display:flex;gap:10px;align-items:center;border:2px solid #3a2f5e;background:#241a45;
  padding:10px;margin-bottom:8px}
 .shopItem .ic{font-size:26px;width:40px;text-align:center}
@@ -185,6 +185,7 @@ input[type=text]{width:100%;background:#17102e;border:3px solid #574b8a;color:#f
  <h1 id="title">lowpolycatz</h1>
  <p id="subtitle">a tiny psx cat to keep · est. 1996 · v3.2 blob cat · experiment</p>
  <div id="slots"></div>
+  <button class="btn ghost" data-panel="og100Panel">🍞 OG100 founding loaf council</button>
  <p id="startFoot">drag to spin your cat · tap it for purrs · saves live on this device · v3.2 experiment · saves separate from v3.1</p>
 </section>
 
@@ -251,6 +252,10 @@ input[type=text]{width:100%;background:#17102e;border:3px solid #574b8a;color:#f
  <div class="panelHead"><h2>📺 effects · 1999</h2><span class="hint" id="fxFps"></span>
   <button class="btn small ghost" data-close>✕ close</button></div>
  <div class="panelBody" id="fxBody"></div>
+</div>
+<div class="panel" id="og100Panel">
+ <div class="panelHead"><h2>🍞 OG100 founding loaf council</h2><button class="btn small ghost" data-close>✕ close</button></div>
+ <div class="panelBody" id="og100Body"></div>
 </div>
 <div class="panel" id="statsPanel">
  <div class="panelHead"><h2>★ stats &amp; milestones</h2><button class="btn small ghost" data-close>✕ close</button></div>
@@ -3016,6 +3021,24 @@ function refreshWorldPanel(){
   c.onclick=e=>{old&&old(e);refreshWorldPanel();updateHud();saveSlot()}});
  body.append(wrap);
 }
+/* OG100: first 100 OG real-cat followers, hardcoded preset/easter-egg blob cats.
+   Entries land here only after eligibility (>=2 weeks follow, >=10 signals) + consent.
+   Shape: {n:1,name:'cat name',account:'handle',trait:'one defining trait'} */
+const OG100_CATS=[];
+function refreshOg100(){
+ const body=$('#og100Body');body.innerHTML='';
+ const intro=el('div','ogIntro');
+ intro.innerHTML='The first 100 cats get <b>hardcoded</b> — preset / unlockable easter-egg blob cats based on a real cat, kept in the code as the game grows.<br><br>Real cat account · follow @lowpolycatz for at least 2 weeks · 10+ measurable signals (likes, comments, story replies, shares, saves, DMs). Spots are earned, not claimed, and only coded in with the owner\'s OK.<br><br><b>'+OG100_CATS.length+' / 100 spots filled.</b>';
+ body.append(intro);
+ const grid=el('div','ogGrid');
+ for(let i=1;i<=100;i++){
+  const c=OG100_CATS.find(x=>x.n===i);
+  const d=el('div','ogSlot'+(c?' filled':''),String(i).padStart(3,'0')+(c?'<br>'+c.name:'<br>·'));
+  if(c)d.title='@'+c.account+' — '+c.trait;
+  grid.append(d);
+ }
+ body.append(grid);
+}
 function refreshStats(){
  const body=$('#statsBody');body.innerHTML='';
  const rows=[['cat',cat.name+' · '+cat.title],['personality',cat.personality],
@@ -3189,6 +3212,7 @@ $$('[data-panel]').forEach(b=>b.onclick=()=>{
   if(id==='shopPanel')refreshShop();
   if(id==='worldPanel')refreshWorldPanel();
   if(id==='statsPanel')refreshStats();
+   if(id==='og100Panel')refreshOg100();
   if(id==='fxPanel')refreshFxPanel()}});
 $('#polySlider').addEventListener('input',e=>setPoly(parseFloat(e.target.value)));
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.panel').classList.remove('on'));
