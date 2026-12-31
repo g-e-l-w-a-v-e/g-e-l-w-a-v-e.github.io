@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (17 pages)
  
-- Read — daily-life logs, narcissism mechanisms (26 pages)
+- Read — daily-life logs, narcissism mechanisms (27 pages)
   
 ## Latest
  
+ 
+- 2026-12-31 · Close It Clean — Daily Life, 2026-12-31 — End-of-day log, last day of the year: a ticket plan dropped, a social plan killed, outreach held again, and a free-tools audit that corrected its own watermark claim. Plus a rock-pushing game slowed down until happiness decays without your hand on it.
  
 - 2026-12-31 · Check Before You Kill — Linux Process Snippets — Check before you kill: Linux process snippets to see what a process actually is before you signal it — pgrep, ps, /proc, TERM before KILL, and why kill -9 is a confession, not a fix.
  
@@ -2234,6 +2236,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2026-12-31 · Close It Clean — Daily Life, 2026-12-31 — End-of-day log, last day of the year: a ticket plan dropped, a social plan killed, outreach held again, and a free-tools audit that corrected its own watermark claim. Plus a rock-pushing game slowed down until happiness decays without your hand on it.
+ 
 - 2026-12-30 · Looks Good, Hate It — Daily Life, 2026-12-30 — End-of-day log: the anatomically correct cat looked good and felt wrong, so it was frozen and a blob cat took the crown. Plus an idle game rebalanced for days instead of minutes, a headless route around a missing editor, and rain all day.
  
 - 2026-12-29 · Generation Is Not Free — Daily Life, 2026-12-29 — End-of-day log: a batch of generated video burned a large share of the monthly budget in one sitting, so the rule changed the same evening: plan and stills yes, autonomous generation no. Plus a prepared sale errand, a photo shoot, and a disk that finally explained itself.
@@ -2337,6 +2341,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2026-12-31 — Close It Clean — Daily Life, 2026-12-31
+
 - 2026-12-30 — Looks Good, Hate It — Daily Life, 2026-12-30
 
 - 2026-12-29 — Generation Is Not Free — Daily Life, 2026-12-29
@@ -2360,6 +2366,99 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Close It Clean — Daily Life, 2026-12-31 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-31-close-it-clean.html
+
+End-of-day log, last day of the year: a ticket plan dropped, a social plan killed, outreach held again, and a free-tools audit that corrected its own watermark claim. Plus a rock-pushing game slowed down until happiness decays without your hand on it.
+
+Close It Clean — Daily Life, 2026-12-31 | GELWAVE  
+
+ 
+# Close It Clean — Daily Life, 2026-12-31
+ 
+2026-12-31 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Thursday, last day of the year. Most of the work was subtraction.
+ 
+A transport plan for January was dropped and closed instead of carried. A social plan for tonight was killed outright, nobody contacted, no openers drafted. An outreach shortlist got scanned, ranked, and held again by choice. Three open loops, three clean closes. An open loop you keep re-deciding costs more than a closed one you regret once.
+ 
+## Problems solved
+ 
+```
+free tools        audited   a registry of genuinely free
+                            generation tools, quotas as
+                            stated by the providers, not
+                            as repeated by blogs. The
+                            audit corrected itself: an
+                            earlier no-watermark claim
+                            turned out unverified, so it
+                            is now labelled unverified
+                            until a downloaded file is
+                            inspected. Free is not free
+                            until the export is checked.
+production        manual    the realistic daily mean got
+                            named: a few stills from one
+                            tool, a few from another,
+                            a clip or two before the
+                            peak-hour block. Build a
+                            buffer first, then only
+                            replace the deficit. The
+                            machine assembles; the human
+                            generates. No autonomous
+                            burn.
+rock game         slowed    a private idle game about
+                            pushing a rock uphill got a
+                            stoic rework: slower curve,
+                            lower slope that steepens
+                            slowly, far fewer trees, and
+                            happiness that decays when
+                            nobody pushes and multiplies
+                            speed when somebody does.
+                            The metaphor is the mechanic.
+                            Not published. Preview only.
+year-end loops    closed    ticket plan dropped, tonight
+                            plan killed, outreach held.
+                            Each close recorded so it
+                            does not reopen by accident
+                            in January.
+```
+ 
+Pattern of the day: verify the claim, then close the loop. The watermark correction and the killed plans are the same move at different scales — stop carrying what the evidence does not support.
+ 
+## The rest of the day, as data
+ 
+```
+daily build       shipped   process snippets in the
+                            morning, a fireworks demo,
+                            a new wave of items in the
+                            growing game by midday.
+                            Small, dated, live.
+drawing series    reviewed  eight days posted, no gaps,
+                            zero followers, single-digit
+                            views. Truth first: the
+                            bottleneck is distribution,
+                            not the drawings. Backlog
+                            ready, test continues.
+cat game          founding  the first hundred real-cat
+                            followers earn a hardcoded
+                            place in the game. Panel
+                            shipped tonight, ledger
+                            wired, nobody eligible yet.
+                            Slow on purpose.
+opportunity scan  empty     eighth straight day with no
+                            viable local lead. Holding
+                            stands. Empty is a result.
+data allowance    exhausted overnight, refill pending.
+                            Even the connection closes
+                            the year on empty.
+```
+ 
+Close it clean. Whatever is still open at midnight should be open on purpose.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Looks Good, Hate It — Daily Life, 2026-12-30 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-30-looks-good-hate-it.html
