@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voxel Landscape — DEMO DROP #012 | GELWAVE</title><meta name="description" content="Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-01-voxel-landscape.html">
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#1a0f1e;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
+#ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
+#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#ffd27d}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
+body.hide #ui{display:none}body.hide #bar{display:block;pointer-events:none}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);opacity:.6;pointer-events:auto}@media(prefers-reduced-motion:reduce){#ui p:after{content:" · reduced motion respected"}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Voxel Landscape","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-01-voxel-landscape.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#1a0f1e"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Voxel Landscape — DEMO DROP #012 | GELWAVE"><meta property="og:description" content="Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-01-voxel-landscape.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Voxel Landscape — DEMO DROP #012 | GELWAVE"><meta name="twitter:description" content="Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."></head><body>
+<canvas id="c" role="img" aria-label="Voxel Landscape — DEMO DROP #012 interactive canvas demo"></canvas><div id="ui"><div><h1>▓ Voxel Landscape</h1><p>Comanche-style voxel terrain at dawn. Drag to steer, hold to climb. New year, same 1992 engine.</p></div><div><a href="./">DEMOS</a></div></div>
+<div id="bar"><button id="act">BOOST</button><button id="seed">SEED <span id="sv"></span></button><button id="pause">PAUSE</button><button id="hide">HIDE UI</button></div>
+<script>
+"use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H;
+function fit(){W=Math.max(160,Math.round(innerWidth/3));H=Math.max(120,Math.round(innerHeight/3));cv.width=W;cv.height=H}addEventListener('resize',fit);fit();
+const DEFSEED=10112;let seed=(+new URLSearchParams(location.search).get('seed'))||DEFSEED;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(seed);document.getElementById('sv').textContent=seed;
+const P={x:0,y:0,down:false,px:0,py:0,dx:0};
+cv.addEventListener('pointerdown',e=>{P.down=true;P.px=e.clientX;P.py=e.clientY;P.dx=0});
+cv.addEventListener('pointermove',e=>{if(P.down)P.dx=e.clientX-P.px;P.px=e.clientX;P.py=e.clientY});
+addEventListener('pointerup',()=>P.down=false);addEventListener('pointercancel',()=>P.down=false);
+let paused=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'PLAY':'PAUSE'};
+document.getElementById('hide').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.textContent=h?'SHOW UI':'HIDE UI';e.target.setAttribute('aria-pressed',h)};
+document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;R=rng(seed);document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);init()};
+let boost=1;document.getElementById('act').onclick=e=>{boost=boost>1?1:2.6;e.target.textContent=boost>1?'CRUISE':'BOOST'};
+addEventListener('keydown',e=>{if(e.key=='h'||e.key=='H')document.getElementById('hide').click();if(e.key==' '&&!/BUTTON|INPUT/.test((e.target&&e.target.tagName)||'')){e.preventDefault();document.getElementById('pause').click()}});
+const N=256,MASK=N-1;let hgt=new Float32Array(N*N),col=new Uint8Array(N*N*3);
+function init(){R=rng(seed);const g=[];for(let o=0;o<5;o++){const s=4<<o,a=new Float32Array((s+1)*(s+1));for(let i=0;i<a.length;i++)a[i]=R();g.push({s,a})}
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){let v=0,amp=.55;for(const{s,a}of g){const fx=i/N*s,fz=j/N*s,x0=Math.floor(fx),z0=Math.floor(fz),tx=fx-x0,tz=fz-z0,sx=tx*tx*(3-2*tx),sz=tz*tz*(3-2*tz);
+const v00=a[z0*(s+1)+x0],v10=a[z0*(s+1)+x0+1],v01=a[(z0+1)*(s+1)+x0],v11=a[(z0+1)*(s+1)+x0+1];
+v+=amp*((v00+(v10-v00)*sx)*(1-sz)+(v01+(v11-v01)*sx)*sz);amp*=.55}
+v=Math.pow(Math.max(0,v-.18),1.35)*1.9;hgt[j*N+i]=v*110}
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const h=hgt[j*N+i],sl=Math.abs(h-hgt[j*N+((i+1)&MASK)])+Math.abs(h-hgt[((j+1)&MASK)*N+i]);let r,gg,b;
+if(h<7){r=38;gg=84;b=110}else if(h<16){r=196;gg=164;b=110}else if(h<44){r=64+h;gg=104+h*.7;b=52}else if(h<72){r=110;gg=88;b=74}else{r=238;gg=232;b=240}
+const sh=Math.max(.45,1-sl*.045),k=(j*N+i)*3;col[k]=r*sh;col[k+1]=gg*sh;col[k+2]=b*sh}}
+let camX=128,camY=128,ang=0,alt=70,tick=0;
+function frame(){tick++;const sp=(RM?.35:1)*boost*.55;ang+=P.dx*.00004;P.dx*=.9;
+camX+=Math.sin(ang)*sp;camY+=Math.cos(ang)*sp;
+const ground=hgt[((Math.round(camY)&MASK)*N)+(Math.round(camX)&MASK)];
+alt+=(((P.down?118:74)+ground*.35)-alt)*.03;
+const img=x.createImageData(W,H),d=img.data,horizon=Math.round(H*.42);
+for(let j=0;j<H;j++){const f=j/H;let r,gg,b;if(j<horizon){const t=j/horizon;r=26+190*t*t;gg=14+92*t*t;b=52+40*t}else{r=240;gg=150;b=84}
+for(let i=0;i<W;i++){const k=(j*W+i)*4;d[k]=r;d[k+1]=gg;d[k+2]=b;d[k+3]=255}}
+const sunX=W/2-Math.sin(ang)*W*.8,sunY=horizon-6;
+for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){if(i*i+j*j>72)continue;const px=Math.round(sunX+i),py=Math.round(sunY+j);if(px<0||px>=W||py<0||py>=H)continue;const k=(py*W+px)*4;d[k]=255;d[k+1]=214;d[k+2]=120}
+const ybuf=new Int16Array(W).fill(H),sin=Math.sin(ang),cos=Math.cos(ang);
+let dz=1.2,dd=.9;
+while(dz<300){const plx=camX-cos*dz*1.15-sin*dz,ply=camY+sin*dz*1.15-cos*dz;
+const prx=camX+cos*dz*1.15-sin*dz,pry=camY-sin*dz*1.15-cos*dz;
+const dx=(prx-plx)/W,dy=(pry-ply)/W,scale=H*1.15/dz,fog=Math.min(1,dz/300);
+for(let i=0;i<W;i++){const mx=Math.round(plx+dx*i)&MASK,my=Math.round(ply+dy*i)&MASK,idx=my*N+mx;
+const top=Math.round(horizon+(alt-hgt[idx])*scale*.012*H/10);
+if(top<ybuf[i]){const ck=idx*3,r=col[ck]+(240-col[ck])*fog*.75,gg=col[ck+1]+(150-col[ck+1])*fog*.75,b=col[ck+2]+(84-col[ck+2])*fog*.75;
+for(let j=Math.max(0,top);j<ybuf[i];j++){const k=(j*W+i)*4;d[k]=r;d[k+1]=gg;d[k+2]=b}
+ybuf[i]=Math.max(0,top)}}
+dz+=dd;dd*=1.035}
+x.putImageData(img,0,0);
+x.fillStyle='#fff';x.font='900 9px monospace';x.textAlign='center';x.fillText('VOXEL LANDSCAPE',W/2,12)}
+init();(function loop(){requestAnimationFrame(loop);if(paused)return;frame()})();
+</script></body></html>

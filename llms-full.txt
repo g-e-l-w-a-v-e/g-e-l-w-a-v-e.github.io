@@ -25,7 +25,11 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
 ## Latest
  
  
+- 2027-01-01 · Voxel Landscape — DEMO DROP #012 — Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
+ 
 - 2027-01-01 · Audit The Year, Not The Vibe — AI Prompt — Audit the year, not the vibe: an AI prompt that reviews a year from evidence instead of mood — what shipped, what it consumed, what stays unknown, and the one mechanism worth carrying forward.
+ 
+- 2026-12-31 · Fireworks Raster — DEMO DROP #011 — Fireworks Raster: chunky pixel fireworks over a dithered skyline. Tap to launch. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
  
 - 2026-12-31 · Close It Clean — Daily Life, 2026-12-31 — End-of-day log, last day of the year: a ticket plan dropped, a social plan killed, outreach held again, and a free-tools audit that corrected its own watermark claim. Plus a rock-pushing game slowed down until happiness decays without your hand on it.
  
@@ -123,6 +127,8 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
  
 - DEMO DROP — Daily Micro-Demos — DEMO DROP: one standalone micro-demo a day.
+ 
+- 2027-01-01 · Voxel Landscape — DEMO DROP #012 — Voxel Landscape: Comanche-style voxel terrain flying past at dawn.
  
 - 2026-12-31 · Fireworks Raster — DEMO DROP #011 — Fireworks Raster: chunky pixel fireworks over a dithered skyline.
  
@@ -1216,6 +1222,14 @@ Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded reproducib
  
 ▶ Run Fireworks Raster
  
+#012 · 2027-01-01 · OLD-SCHOOL
+ 
+## Voxel Landscape
+ 
+Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Seeded reproducible — add ?seed=42 to remix deterministically.
+ 
+▶ Run Voxel Landscape
+ 
 EXTRA · 2026-12-22 · PROCEDURAL
  
 ## Cigarette Viewer
@@ -1286,6 +1300,11 @@ Notification Rain: Notifications rain and pile up. Swipe / tap to dismiss. Stand
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2026-12-31-fireworks-raster.html
 
 Fireworks Raster: chunky pixel fireworks over a dithered skyline. Tap to launch. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
+
+## Voxel Landscape — DEMO DROP #012 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-01-voxel-landscape.html
+
+Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
 
 ## Cigarette Viewer — Procedural Raymarched Demo | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html
