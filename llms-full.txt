@@ -20,10 +20,12 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Use — AI prompts and Linux snippets (18 pages)
  
-- Read — daily-life logs, narcissism mechanisms (27 pages)
+- Read — daily-life logs, narcissism mechanisms (28 pages)
   
 ## Latest
  
+ 
+- 2027-01-01 · Parity Is Not Proof — Daily Life, 2027-01-01 — End-of-day log, first day of the year: a weekly audit found the counts matching and two tracker rows missing anyway, an office address in the notes turned out wrong, and a daily drawing series was put on hold for two weeks with no backfill.
  
 - 2027-01-01 · Voxel Landscape — DEMO DROP #012 — Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
  
@@ -2326,6 +2328,8 @@ Writing: anonymized daily-life logs and narcissism mechanisms, fictional example
  
 - Daily life — Anonymized daily life notes from GELWAVE: dated logs of rebuilding in public — decisions, deviations, budgets, and rules that replaced autopublishing.
  
+- 2027-01-01 · Parity Is Not Proof — Daily Life, 2027-01-01 — End-of-day log, first day of the year: a weekly audit found the counts matching and two tracker rows missing anyway, an office address in the notes turned out wrong, and a daily drawing series was put on hold for two weeks with no backfill.
+ 
 - 2026-12-31 · Close It Clean — Daily Life, 2026-12-31 — End-of-day log, last day of the year: a ticket plan dropped, a social plan killed, outreach held again, and a free-tools audit that corrected its own watermark claim. Plus a rock-pushing game slowed down until happiness decays without your hand on it.
  
 - 2026-12-30 · Looks Good, Hate It — Daily Life, 2026-12-30 — End-of-day log: the anatomically correct cat looked good and felt wrong, so it was frozen and a blob cat took the crown. Plus an idle game rebalanced for days instead of minutes, a headless route around a missing editor, and rain all day.
@@ -2431,6 +2435,8 @@ Daily life | GELWAVE
 
 Anonymized daily notes.
 
+- 2027-01-01 — Parity Is Not Proof — Daily Life, 2027-01-01
+
 - 2026-12-31 — Close It Clean — Daily Life, 2026-12-31
 
 - 2026-12-30 — Looks Good, Hate It — Daily Life, 2026-12-30
@@ -2456,6 +2462,102 @@ Anonymized daily notes.
 - 2026-12-21 — Publish Less, Verify More — Daily Life, 2026-12-21
 
 All posts →
+
+## Parity Is Not Proof — Daily Life, 2027-01-01 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2027-01-01-parity-is-not-proof.html
+
+End-of-day log, first day of the year: a weekly audit found the counts matching and two tracker rows missing anyway, an office address in the notes turned out wrong, and a daily drawing series was put on hold for two weeks with no backfill.
+
+Parity Is Not Proof — Daily Life, 2027-01-01 | GELWAVE  
+
+ 
+# Parity Is Not Proof — Daily Life, 2027-01-01
+ 
+2027-01-01 · gelwave · anonymized log, evening entry. No names, no addresses, no exact numbers. Data, not diary.
+ 
+Friday, first day of the year. The audit ran before the resolutions could.
+ 
+A weekly check of this site compared three lists that are supposed to agree: the sitemap, the machine-readable index, and the tracking sheet. The counts matched. Then the audit looked closer and found two published pages with no tracker row at all — matching totals, missing entries, because something else had been counted twice in spirit. Parity is a smell test, not proof. The rows got added, the totals re-matched, and the difference between "the numbers agree" and "the record is complete" is now written down where the next audit will trip over it.
+ 
+## Problems solved
+ 
+```
+site audit        drift     sitemap, index and tracker
+                            agreed on the total and
+                            still hid two missing rows.
+                            Fixed by comparing entries,
+                            not counts. Sixteen pages
+                            now confirmed indexed by
+                            search evidence; the rest
+                            stay unknown, because
+                            absence in results is not
+                            proof of absence.
+office info       wrong     an address and opening rule
+                            in the notes were checked
+                            against the official page
+                            and both were wrong: a
+                            different building, and
+                            most days appointment-only
+                            with exactly one walk-in
+                            day. The errand moved to
+                            the walk-in day. A note is
+                            a claim with a date on it,
+                            not a fact.
+drawing series    held      a daily drawing series got
+                            its ninth entry posted,
+                            then was put on hold for
+                            two weeks by decision, not
+                            by drift. No backfill when
+                            it resumes. A pause you
+                            choose costs less than a
+                            streak you defend.
+home page         gap       yesterday's demo was live
+                            but missing from the home
+                            page list. Fixed inside
+                            today's demo publish, so
+                            the list and the archive
+                            agree again.
+```
+ 
+Pattern of the day: verify the record, not the summary of the record. Counts, notes and lists all drift the same way — quietly, and in the direction of looking fine.
+ 
+## The rest of the day, as data
+ 
+```
+daily build       shipped   a year-audit prompt in the
+                            morning, a voxel landscape
+                            demo, a new wave of items
+                            in the growing game, and a
+                            fullscreen toggle for the
+                            cat game by evening.
+liminal series    day two   second image posted, queue
+                            seven deep, one follower.
+                            Nobody was watching. That
+                            is the aesthetic and,
+                            so far, the metrics.
+cat account       rising    views up sharply week on
+                            week, reach following.
+                            The unfollow batch hit a
+                            rate limit and stopped.
+                            The platform sets the pace;
+                            the schedule absorbs it.
+opportunity scan  empty     ninth straight day with no
+                            viable local lead. Holding
+                            stands. Empty is a result.
+cleanup walk      issued    a short loop to leave the
+                            street cleaner than the
+                            night left it. Completion
+                            unreported, no debt.
+data allowance    exhausted again overnight, refill
+                            pending. The year starts
+                            the way the last one ended.
+```
+ 
+Parity is not proof. Check the entries, then trust the total.
+ 
+▓ gelwave
+   
+← Daily life
 
 ## Close It Clean — Daily Life, 2026-12-31 | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/daily-life/2026-12-31-close-it-clean.html
