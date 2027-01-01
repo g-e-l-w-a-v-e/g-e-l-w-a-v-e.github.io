@@ -227,6 +227,7 @@ input[type=text]{width:100%;background:#17102e;border:3px solid #574b8a;color:#f
   <button class="btn ghost" id="editBtn">✎ edit</button>
   <button class="btn ghost" id="exportBtn">↗ share card</button>
   <button class="btn ghost" id="menuBtn">☰ menu</button>
+  <button class="btn ghost" id="fsBtn" title="fullscreen (F)">⛶ full</button>
  </div>
 </section>
 
@@ -3205,6 +3206,16 @@ $('#spaceBtn').onclick=()=>setCustomMode(true);
 $('#customDone').onclick=()=>setCustomMode(false);
 $('#menuBtn').onclick=()=>{saveSlot();showScreen('start')};
 $('#exportBtn').onclick=exportCard;
+/* fullscreen toggle (desktop/Steam-readiness); graceful where unsupported */
+function toggleFs(){try{
+ if(document.fullscreenElement){document.exitFullscreen()}
+ else if(document.documentElement.requestFullscreen){
+  const r=document.documentElement.requestFullscreen();
+  if(r&&r.catch)r.catch(()=>toast('fullscreen not available here'))}
+ else toast('fullscreen not available here');
+}catch(e){toast('fullscreen not available here')}}
+$('#fsBtn').onclick=toggleFs;
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))toggleFs()});
 $$('[data-panel]').forEach(b=>b.onclick=()=>{
  const id=b.dataset.panel,was=$('#'+id).classList.contains('on');
  $$('.panel').forEach(p=>p.classList.remove('on'));
