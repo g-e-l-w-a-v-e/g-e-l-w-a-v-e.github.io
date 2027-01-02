@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jelly Keyboard — DEMO DROP #013 | GELWAVE</title><meta name="description" content="Jelly Keyboard: a squishy on-screen keyboard where every key wobbles like jelly and types GELWAVE-core phrases. Tap the keys, screenshot your line. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-02-jelly-keyboard.html">
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#16121f;color:#eee;font-family:ui-monospace,Menlo,monospace}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;text-shadow:0 1px 4px #000}
+#ui h1{font-size:15px;letter-spacing:.08em}#ui p{font-size:11px;opacity:.85;margin-top:3px;max-width:70vw}#ui a{color:#ffb3d9;pointer-events:auto}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{pointer-events:auto;min-height:44px;padding:10px 14px;border:2px solid #ffffff55;background:#00000088;color:#fff;font:inherit;font-size:12px;border-radius:10px;cursor:pointer}button:active{transform:translateY(2px)}
+body.hide #ui{display:none}body.hide #bar button{display:none}body.hide #bar #hide{display:block;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);opacity:.6}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Jelly Keyboard","url":"https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-02-jelly-keyboard.html"}</script><meta name="robots" content="index,follow"><meta name="theme-color" content="#16121f"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Jelly Keyboard — DEMO DROP #013 | GELWAVE"><meta property="og:description" content="Jelly Keyboard: a squishy on-screen keyboard where every key wobbles like jelly and types GELWAVE-core phrases. Tap the keys, screenshot your line. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-02-jelly-keyboard.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Jelly Keyboard — DEMO DROP #013 | GELWAVE"><meta name="twitter:description" content="Jelly Keyboard: a squishy on-screen keyboard where every key wobbles like jelly and types GELWAVE-core phrases. Tap the keys, screenshot your line. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets."></head><body>
+<canvas id="c" role="img" aria-label="Jelly Keyboard — DEMO DROP #013 interactive canvas demo"></canvas><div id="ui"><div><h1>▓ Jelly Keyboard</h1><p>Every key wobbles. Type your name, screenshot your line.</p></div><div><a href="./">DEMOS</a></div></div>
+<div id="bar"><button id="phrase">PHRASE</button><button id="clear">CLEAR</button><button id="seed">SEED <span id="sv"></span></button><button id="hide">HIDE UI</button></div>
+<script>
+"use strict";const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
+function fit(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);layout()}addEventListener('resize',fit);
+const DEFSEED=20113;let seed=(+new URLSearchParams(location.search).get('seed'))||DEFSEED;
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+document.getElementById('sv').textContent=seed;
+const ROWS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫','␣'];
+const PHRASES=['truth cold complete','name what it consumes','smallest mechanism first','unreported is not zero','check before you kill','diff before you ship','parity is not proof','grey is enough','one step per session','verify before you ship'];
+let keys=[],typed='',hueBase=0;
+function layout(){const R=rng(seed);hueBase=R()*360;keys=[];
+const top=H*0.34,kh=Math.min(64,(H*0.52)/4);
+ROWS.forEach((row,r)=>{const n=row.length,kw=Math.min(56,(W-16)/Math.max(10,n)),total=kw*n,x0=(W-total)/2;
+[...row].forEach((ch,i)=>{keys.push({ch,cx:x0+kw*(i+.5),cy:top+kh*(r+.5),w:kw-6,h:kh-8,sx:1,sy:1,vx:0,vy:0,hue:(hueBase+r*38+i*14)%360,ph:R()*6.28})})})}
+fit();
+function press(k){k.vy-=0.55;k.vx+=(Math.random()-.5)*0.3;
+if(k.ch==='⌫')typed=typed.slice(0,-1);
+else if(k.ch==='␣')typed+=' ';
+else typed+=k.ch.toLowerCase();
+if(typed.length>90)typed=typed.slice(-90)}
+function hit(px,py){for(const k of keys)if(Math.abs(px-k.cx)<k.w/2+3&&Math.abs(py-k.cy)<k.h/2+3)return k;return null}
+cv.addEventListener('pointerdown',e=>{const k=hit(e.clientX,e.clientY);if(k)press(k)});
+addEventListener('keydown',e=>{if(e.key==='Backspace'){const k=keys.find(k=>k.ch==='⌫');if(k)press(k);e.preventDefault()}
+else if(e.key===' '){const k=keys.find(k=>k.ch==='␣');if(k)press(k);e.preventDefault()}
+else{const k=keys.find(k=>k.ch===e.key.toUpperCase());if(k)press(k)}});
+document.getElementById('phrase').onclick=()=>{typed=PHRASES[Math.floor(Math.random()*PHRASES.length)];keys.forEach((k,i)=>setTimeout(()=>{k.vy-=0.4},i*18))};
+document.getElementById('clear').onclick=()=>typed='';
+document.getElementById('seed').onclick=()=>{seed=(seed*9301+49297)%233280;document.getElementById('sv').textContent=seed;history.replaceState(null,'','?seed='+seed);layout()};
+document.getElementById('hide').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.textContent=h?'SHOW UI':'HIDE UI'};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0;
+function frame(){t+=RM?0.004:0.016;
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#16121f');g.addColorStop(1,'#241432');x.fillStyle=g;x.fillRect(0,0,W,H);
+// typed line
+x.fillStyle='#ffffff14';const bw=Math.min(W-24,560),bx=(W-bw)/2,by=H*0.16;
+x.beginPath();x.roundRect(bx,by,bw,54,14);x.fill();
+x.fillStyle='#fff';x.font='700 '+Math.min(22,Math.max(14,bw/26))+'px ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';
+const blink=Math.floor(t*1.6)%2?'▌':' ';
+x.fillText((typed||'type something')+blink,W/2,by+28,bw-20);
+for(const k of keys){
+// spring back to 1
+k.vx+=(1-k.sx)*0.22;k.vy+=(1-k.sy)*0.22;k.vx*=0.82;k.vy*=0.82;k.sx+=k.vx;k.sy+=k.vy;
+const wob=RM?0:Math.sin(t*2.2+k.ph)*0.012;
+const w=k.w*(k.sx+wob)*(k.ch==='␣'?5.2:1),h=k.h*(k.sy-wob);
+const squash=Math.max(0,1-k.sy);
+x.save();x.translate(k.cx,k.cy);
+x.fillStyle='hsla('+k.hue+',85%,'+(62+squash*22)+'%,0.92)';
+x.beginPath();x.roundRect(-w/2,-h/2,w,h,Math.min(16,h/2.4));x.fill();
+x.fillStyle='rgba(255,255,255,0.35)';
+x.beginPath();x.ellipse(-w*0.18,-h*0.22,w*0.26,h*0.16,-0.4,0,6.29);x.fill();
+x.fillStyle='#1c1026';x.font='900 '+Math.min(20,h*0.42)+'px ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';
+x.fillText(k.ch==='␣'?'space':k.ch,0,1);
+x.restore()}
+x.fillStyle='rgba(255,255,255,0.55)';x.font='11px ui-monospace,monospace';x.textAlign='center';
+x.fillText('DEMO DROP #013 · one HTML file · zero assets',W/2,H*0.30)}
+(function loop(){requestAnimationFrame(loop);frame()})();
+</script></body></html>

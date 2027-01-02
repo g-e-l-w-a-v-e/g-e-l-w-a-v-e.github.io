@@ -1,6 +1,6 @@
 # GELWAVE — full text
 
-> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2027-01-01 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
+> Full-text Markdown mirror of https://g-e-l-w-a-v-e.github.io/ for LLM indexing. Generated 2027-01-02 from the live pages. Summary index: https://g-e-l-w-a-v-e.github.io/llms.txt
 
 # Home
 
@@ -18,12 +18,16 @@ One person rebuilding in public: playable artifacts, copyable tools, honest writ
  
 - Play — games, daily micro-demos, AI music (20 pages)
  
-- Use — AI prompts and Linux snippets (18 pages)
+- Use — AI prompts and Linux snippets (19 pages)
  
 - Read — daily-life logs, narcissism mechanisms (28 pages)
   
 ## Latest
  
+ 
+- 2027-01-02 · Jelly Keyboard — DEMO DROP #013 — Jelly Keyboard: a squishy on-screen keyboard where every key wobbles like jelly and types GELWAVE-core phrases. Tap the keys, screenshot your line. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
+ 
+- 2027-01-02 · Diff Before You Ship — Vibe Coding Prompt — Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified.
  
 - 2027-01-01 · Parity Is Not Proof — Daily Life, 2027-01-01 — End-of-day log, first day of the year: a weekly audit found the counts matching and two tracker rows missing anyway, an office address in the notes turned out wrong, and a daily drawing series was put on hold for two weeks with no backfill.
  
@@ -130,6 +134,8 @@ Games, daily micro-demos, and AI music. Standalone HTML, mobile-first, zero asse
  
 - DEMO DROP — Daily Micro-Demos — DEMO DROP: one standalone micro-demo a day.
  
+- 2027-01-02 · Jelly Keyboard — DEMO DROP #013 — Jelly Keyboard: a squishy on-screen keyboard where every key wobbles like jelly.
+ 
 - 2027-01-01 · Voxel Landscape — DEMO DROP #012 — Voxel Landscape: Comanche-style voxel terrain flying past at dawn.
  
 - 2026-12-31 · Fireworks Raster — DEMO DROP #011 — Fireworks Raster: chunky pixel fireworks over a dithered skyline.
@@ -218,91 +224,15 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/gram-tycoon.html
 
 Gram Tycoon: High Idle — chill weed idle clicker in one HTML file. Tap the bud, build a THC-product empire (joints, bongs, carts, hash, rosin, cookies and edibles, tinctures, dispensary, orbital greenhouse), run seshes, collect and breed 48 strains, harvest Trichomes, ascend into an RPG skill tree. Mobile-first, offline, save in your browser.
 
-Gram Tycoon: High Idle | GELWAVE        
-▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave.
-
 ## lowpolycatz | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lowpolycatz.html
 
 lowpolycatz: cozy PSX-era blocky cat creator and idle game in one HTML file. Build your cat — breed, fur, eyes, paws, scars — scrub the live POLY slider from 1996 chunk to 2002 smooth, then let it roam a tiny room, island, garden or stage. 1999 effects panel, presets, 3 save slots, mobile-first, zero assets.
 
-lowpolycatz | GELWAVE   
-▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
-
-  
-
- 
- 
-NOW LOADING…🐾 
-mrrp! 
-   
-# lowpolycatz
- 
-a tiny psx cat to keep · est. 1996 · v3.1 cat anatomy
- 
- 
-drag to spin your cat · tap it for purrs · saves live on this device
-    
-make your cat 📺 fx ▶ idle: auto 
-  
-▓ poly   1996 · field model 
- 
- 🎲 random 🌀 CHAOS reset ✓ this is my cat      
- 
-
-♡ 0
-0 purrs/sec 
-
-cat
-meadow  📺 fx 
-tap floor: cat walks there · tap cat ♡ 
-🐾 roaming 
- 🛒 shop ⌂ space 🌍 world ★ stats ✎ edit ⬇ card ☰ menu    
- 
-⌂ make it cozypick a thing, tap a tile ✓ done 
-
- 
- 
-   
- 
-
-## 🛒 cozy shop
-✕ close 
-  
- 
-
-## 🌍 world
-✕ close 
-  
- 
-
-## 📺 effects · 1999
- ✕ close 
-  
- 
-
-## ★ stats & milestones
-✕ close
-
 ## PRESSURE DROP | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/pressure-drop.html
 
 PRESSURE DROP: pixel-art block blaster in one HTML file. The ceiling drops. So do the pickups. Seeded procedural stages, boss every 4th stage, 10 ball upgrades, shop and paddles, achievements, 3 save slots.
-
-PRESSURE DROP | GELWAVE       
-▓ GELWAVE · ← gamesWritten with AI assistance. Edited and owned by gelwave. 
-  
-  
- 
- 
-
-BOSS
- 
- 
-
- 
-
-▼ SCROLL ▼
 
 ## Lane 5 · Cashier Sim | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/lane-5.html
@@ -1315,6 +1245,14 @@ Chunky pixel fireworks over a dithered skyline. Tap to launch. Seeded reproducib
  
 ▶ Run Fireworks Raster
  
+#013 · 2027-01-02 · GEN Z
+ 
+## Jelly Keyboard
+ 
+A squishy on-screen keyboard where every key wobbles like jelly and types GELWAVE-core phrases. Tap the keys, screenshot your line. Seeded reproducible — add ?seed=42 to remix the palette.
+ 
+▶ Run Jelly Keyboard
+ 
 #012 · 2027-01-01 · OLD-SCHOOL
  
 ## Voxel Landscape
@@ -1399,6 +1337,11 @@ URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-01-voxel-landscape.
 
 Voxel Landscape: Comanche-style voxel terrain flying past at dawn. Drag to steer, hold to climb. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
 
+## Jelly Keyboard — DEMO DROP #013 | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/2027-01-02-jelly-keyboard.html
+
+Jelly Keyboard: a squishy on-screen keyboard where every key wobbles like jelly and types GELWAVE-core phrases. Tap the keys, screenshot your line. Standalone canvas demo, seeded (?seed=), mobile-first, zero assets.
+
 ## Cigarette Viewer — Procedural Raymarched Demo | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/portfolio/demos/cigarette-viewer.html
 
@@ -1482,6 +1425,8 @@ Copyable tools: evidence-first AI prompts and Linux snippets.
 - Unreported Is Not Zero — Habit Data Prompt — Unreported is not zero: a habit-tracking prompt that keeps missing data missing — unknown stays unknown, silence is never logged as failure, and every average names its denominator.
  
 - Audit The Year, Not The Vibe — AI Prompt — Audit the year, not the vibe: an AI prompt that reviews a year from evidence instead of mood — what shipped, what it consumed, what stays unknown, and the one mechanism worth carrying forward.
+ 
+- Diff Before You Ship — Vibe Coding Prompt — Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified.
   
 ## Snippets
  
@@ -1530,6 +1475,8 @@ Prompts that force evidence, expose deviation, mechanize opportunity.
 - Unreported Is Not Zero — Habit Data Prompt — missing data stays missing: unknown is not zero, averages name their denominator.
 
 - Audit The Year, Not The Vibe — AI Prompt — review a year from evidence, not mood: shipped, consumed, abandoned, one mechanism carried.
+
+- Diff Before You Ship — Vibe Coding Prompt — review the actual diff before shipping: scope creep, deletions, unverified tests, revert path.
 
 ## Truth, Cold and Complete — AI Prompt | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/truth-cold-complete.html
@@ -1969,6 +1916,54 @@ More record beats better prompting. Export the calendar, dump the notes folder, 
 Run it once, on the record. Then close the tab and carry the one mechanism.
  
 Related: Unreported Is Not Zero — Habit Data Prompt · Name What It Consumes — Systems Prompt
+
+## Diff Before You Ship — Vibe Coding Prompt | GELWAVE
+URL: https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html
+
+Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified.
+
+Diff Before You Ship — Vibe Coding Prompt | GELWAVE   
+
+# Diff Before You Ship — Vibe Coding Prompt
+ 
+2027-01-02 · Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified.
+ 
+Vibe coding fails at the seam between "it works on my screen" and "this is what actually changed." The model writes fast, the summary sounds clean, and the diff quietly contains a renamed function, a deleted guard, and a config value nobody asked for. The summary is not the change. The diff is the change. Read it before it ships, with a prompt that refuses to be reassured.
+ 
+## The prompt
+ 
+```
+Review this diff before I ship it. I will paste the diff and
+state, in one sentence, what I asked for.
+Rules:
+1. Scope first. List every file and hunk that does not serve
+   the stated ask. Scope creep is not a bonus; name it.
+2. Untouched layers. If I said a layer stays frozen, verify
+   it byte-for-byte, not by summary. Report the check you ran.
+3. Deletions are decisions. For every removed guard, test, or
+   fallback, state what now happens on the path it protected.
+4. Tests: separate "ran and passed", "ran and failed", and
+   "never ran". A green summary with no command output is
+   UNVERIFIED. Say so, in those words.
+5. Secrets and identity scan: keys, tokens, emails, absolute
+   local paths, names that should not be public. Mask findings.
+6. Revert path. One sentence: how is this undone in under a
+   minute, and what data does the undo lose?
+Verdict last, one of: SHIP / SHIP WITH NAMED GAPS / DO NOT SHIP.
+No praise. Evidence per claim, or the claim is dropped.
+```
+ 
+## Why the rules are shaped like this
+ 
+Rule 1 exists because models pad: a two-line fix arrives with a refactor, a rename, and a formatting pass across nine files, and every extra hunk is a place for a regression to hide. Rule 3 is the one that saves weekends — deleted error handling never announces itself; it waits for the first malformed input in production. Rule 4 kills the most common lie in AI-assisted work, the implied test run. "Should work" and "tested" are different countries. Rule 6 forces the exit to exist before the entrance is used: if undoing takes an afternoon, shipping was never a small decision.
+ 
+## Running it
+ 
+Paste the real diff, not the model's description of it: git diff output, or the file list plus changed hunks. State the ask in one sentence first — without it, scope cannot be judged and everything looks intentional. If the verdict is SHIP WITH NAMED GAPS, the gaps go in the commit message or the issue, where the next reader finds them, not in a chat window that scrolls away.
+ 
+Fast is fine. Unread is not. Diff first, then ship.
+ 
+Related: Verify Before You Ship · Smallest Mechanism First — Complexity Audit Prompt
 
 ## Snippets | GELWAVE
 URL: https://g-e-l-w-a-v-e.github.io/posts/snippets.html

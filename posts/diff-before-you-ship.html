@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diff Before You Ship — Vibe Coding Prompt | GELWAVE</title><meta name="description" content="Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified."><link rel="canonical" href="https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html">
+<link rel="alternate" type="application/rss+xml" title="GELWAVE RSS" href="https://g-e-l-w-a-v-e.github.io/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Diff Before You Ship — Vibe Coding Prompt", "description": "Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified.", "url": "https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html", "author": {"@type": "Person", "name": "GELWAVE"}, "datePublished": "2027-01-02"}</script><script>try{var t=localStorage.getItem("gelwave-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="../assets/term.css?v=3"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111"><meta property="og:site_name" content="GELWAVE"><meta property="og:type" content="article"><meta property="og:title" content="Diff Before You Ship — Vibe Coding Prompt | GELWAVE"><meta property="og:description" content="Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified."><meta property="og:url" content="https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Diff Before You Ship — Vibe Coding Prompt | GELWAVE"><meta name="twitter:description" content="Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified."></head><body><nav><a href="https://g-e-l-w-a-v-e.github.io/">Home</a><a href="https://g-e-l-w-a-v-e.github.io/play/">Play</a><a href="https://g-e-l-w-a-v-e.github.io/use/">Use</a><a href="https://g-e-l-w-a-v-e.github.io/read/">Read</a><a href="https://g-e-l-w-a-v-e.github.io/about.html">About</a></nav>
+<header><a href="https://g-e-l-w-a-v-e.github.io/">▓ GELWAVE</a> — 1985 terminal prompt/snippet garden</header><main><article><h1>Diff Before You Ship — Vibe Coding Prompt</h1>
+<p><time datetime="2027-01-02">2027-01-02</time> · Diff before you ship: a vibe-coding prompt that reviews the actual change before it goes live — scope creep, untouched layers, tests really run, and what stays unverified.</p>
+<p>Vibe coding fails at the seam between "it works on my screen" and "this is what actually changed." The model writes fast, the summary sounds clean, and the diff quietly contains a renamed function, a deleted guard, and a config value nobody asked for. The summary is not the change. The diff is the change. Read it before it ships, with a prompt that refuses to be reassured.</p>
+<h2>The prompt</h2>
+<pre>Review this diff before I ship it. I will paste the diff and
+state, in one sentence, what I asked for.
+Rules:
+1. Scope first. List every file and hunk that does not serve
+   the stated ask. Scope creep is not a bonus; name it.
+2. Untouched layers. If I said a layer stays frozen, verify
+   it byte-for-byte, not by summary. Report the check you ran.
+3. Deletions are decisions. For every removed guard, test, or
+   fallback, state what now happens on the path it protected.
+4. Tests: separate "ran and passed", "ran and failed", and
+   "never ran". A green summary with no command output is
+   UNVERIFIED. Say so, in those words.
+5. Secrets and identity scan: keys, tokens, emails, absolute
+   local paths, names that should not be public. Mask findings.
+6. Revert path. One sentence: how is this undone in under a
+   minute, and what data does the undo lose?
+Verdict last, one of: SHIP / SHIP WITH NAMED GAPS / DO NOT SHIP.
+No praise. Evidence per claim, or the claim is dropped.</pre>
+<h2>Why the rules are shaped like this</h2>
+<p>Rule 1 exists because models pad: a two-line fix arrives with a refactor, a rename, and a formatting pass across nine files, and every extra hunk is a place for a regression to hide. Rule 3 is the one that saves weekends — deleted error handling never announces itself; it waits for the first malformed input in production. Rule 4 kills the most common lie in AI-assisted work, the implied test run. "Should work" and "tested" are different countries. Rule 6 forces the exit to exist before the entrance is used: if undoing takes an afternoon, shipping was never a small decision.</p>
+<h2>Running it</h2>
+<p>Paste the real diff, not the model's description of it: <code>git diff</code> output, or the file list plus changed hunks. State the ask in one sentence first — without it, scope cannot be judged and everything looks intentional. If the verdict is SHIP WITH NAMED GAPS, the gaps go in the commit message or the issue, where the next reader finds them, not in a chat window that scrolls away.</p>
+<p>Fast is fine. Unread is not. Diff first, then ship.</p>
+<p>Related: <a href="verify-before-you-ship.html">Verify Before You Ship</a> · <a href="smallest-mechanism-first.html">Smallest Mechanism First — Complexity Audit Prompt</a></p>
+<nav aria-label="Share"><a href="https://twitter.com/intent/tweet?text=Diff%20Before%20You%20Ship%20%E2%80%94%20Vibe%20Coding%20Prompt&amp;url=https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html">Share on X</a> <a href="https://wa.me/?text=https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html">WhatsApp</a> <a href="mailto:?subject=Diff%20Before%20You%20Ship%20%E2%80%94%20Vibe%20Coding%20Prompt&amp;body=https://g-e-l-w-a-v-e.github.io/posts/diff-before-you-ship.html">Email</a></nav></article></main>
+<footer>Plain HTML. No tracking. · Crawlers welcome: <a href="https://g-e-l-w-a-v-e.github.io/llms.txt">llms.txt</a> · <a href="https://g-e-l-w-a-v-e.github.io/feed.xml">RSS</a></footer><script src="../assets/term.js?v=3" defer></script></body></html>
